@@ -55,10 +55,10 @@ bench = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/memless-db/memless"
-Documentation = "https://memless-db.github.io/memless/"
-Repository = "https://github.com/memless-db/memless"
-Issues = "https://github.com/memless-db/memless/issues"
+Homepage = "https://memless.racore.xyz/"
+Documentation = "https://memless.racore.xyz/docs.html"
+Repository = "https://github.com/racore-xyz/memless"
+Issues = "https://github.com/racore-xyz/memless/issues"
 
 [project.scripts]
 memless = "memless.cli:main"
