@@ -119,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "version":
-        print(json.dumps({"memless": "0.4.0", "core": "rust_abi3", "python": sys.version.split()[0]}, indent=2))
+        print(json.dumps({"memless": "0.4.1", "core": "rust_abi3", "python": sys.version.split()[0]}, indent=2))
         return 0
 
     db = _build_db(args)
