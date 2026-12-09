@@ -1,5 +1,5 @@
 <img width="128" height="128" alt="memless-logo" src="https://github.com/user-attachments/assets/8e3f2308-32db-4150-862c-1716b2590f43" /><p align="center">
-  ![Up<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
   <!-- Subtle cyan dashed temporal arc connecting top nodes -->
   <path d="M34 46 Q64 26 94 46" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round"/>
   <!-- Top-left indigo node -->
@@ -13,7 +13,7 @@
   <!-- Bottom-right cyan node -->
   <circle cx="94" cy="92" r="9" fill="#38BDF8"/>
 </svg>
-loading memless-logo.svg…]()
+
 
 </p>
 
