@@ -350,6 +350,35 @@
 
     .nav-signin:hover { opacity: 0.8; }
 
+    .nav-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 12px;
+      background: rgba(11, 13, 18, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .nav-github:hover { background: rgba(11, 13, 18, 0.92); border-color: rgba(255, 255, 255, 0.45); }
+    .nav-github svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+    .nav-gh-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding-left: 8px;
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fde047;
+      font-weight: 600;
+    }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -1375,17 +1404,24 @@
     .qs-copy:hover { background: var(--blue); color: var(--paper); border-color: var(--blue); }
 
     .qs-code {
-      padding: 20px;
+      padding: 20px 22px;
       font-family: var(--mono);
-      font-size: 12.6px;
+      font-size: 12.5px;
       line-height: 1.65;
-      color: var(--ink);
+      color: #e6edf3;
+      background: #0d1117;
       overflow-x: auto;
-      white-space: pre;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 0;
     }
 
-    .qs-code .c-muted { color: var(--muted); }
-    .qs-code .c-blue { color: var(--blue); }
+    .qs-code .c-muted, .ex-code .tok-cm { color: #8b949e; }
+    .qs-code .c-blue, .ex-code .tok-kw { color: #79c0ff; font-weight: 500; }
+    .qs-code .tok-str, .ex-code .tok-str { color: #a5d6ff; }
+    .qs-code .tok-fn, .ex-code .tok-fn { color: #d2a8ff; }
+    .qs-code .tok-num, .ex-code .tok-num { color: #ffa657; }
+    .qs-code .tok-cls, .ex-code .tok-cls { color: #7ee787; }
 
     .qs-foot {
       padding: 14px 18px;
@@ -1651,16 +1687,42 @@
     }
     .ex-title { font-size: 16px; font-weight: 600; color: var(--ink); margin-top: 4px; }
     .ex-desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .ex-code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #8b949e;
+    }
+    .ex-copy-btn {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #e6edf3;
+      background: #21262d;
+      border: 1px solid #30363d;
+      padding: 3px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .ex-copy-btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
     .ex-code {
       padding: 16px 18px;
       font-family: var(--mono);
       font-size: 12px;
-      line-height: 1.55;
-      color: var(--ink);
+      line-height: 1.6;
+      color: #e6edf3;
       overflow-x: auto;
-      white-space: pre;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
       flex: 1;
-      background: var(--paper);
+      background: #0d1117;
+      margin: 0;
     }
     .ex-foot {
       padding: 10px 18px;
@@ -1717,6 +1779,11 @@
           <a href="#benchmarks" class="nav-signin">Benchmarks</a>
           <a href="docs.html" class="nav-signin">/docs</a>
           <a href="#examples" class="nav-signin">Examples</a>
+          <a href="https://github.com/loayabdalslam/memless" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub repository loayabdalslam/memless">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>loayabdalslam/memless</span>
+            <span class="nav-gh-stars" data-gh-stars="loayabdalslam/memless">★ —</span>
+          </a>
           <a href="#quickstart" class="btn-primary">Get Started</a>
         </div>
       </nav>
@@ -1724,11 +1791,10 @@
       <div class="nav-drawer" id="navDrawer" role="menu">
         <a href="docs.html" role="menuitem">/docs — Architecture, Pros/Cons &amp; SDK <span>00</span></a>
         <a href="#features" role="menuitem">RustMemoryPalace &amp; Core <span>01</span></a>
-        <a href="#benchmarks" data-open-tab="deepseek" role="menuitem">DeepSeek E2E (deepseek-chat) <span>02</span></a>
-        <a href="#benchmarks" data-open-tab="longmem" role="menuitem">LongMemEval (479Q / 19.7 µs) <span>03</span></a>
-        <a href="#benchmarks" data-open-tab="hotpot" role="menuitem">HotpotQA GraphRAG (91.3% R@5) <span>04</span></a>
-        <a href="#benchmarks" data-open-tab="fb15k" role="menuitem">FB15k-237 Graph DB (8.08 B) <span>05</span></a>
-        <a href="#examples" role="menuitem">Mini-Projects (Memory &amp; RAG) <span>06</span></a>
+        <a href="#benchmarks" data-open-tab="longmem" role="menuitem">LongMemEval (479Q / 19.7 µs) <span>02</span></a>
+        <a href="#benchmarks" data-open-tab="hotpot" role="menuitem">HotpotQA GraphRAG (91.3% R@5) <span>03</span></a>
+        <a href="#benchmarks" data-open-tab="fb15k" role="menuitem">FB15k-237 Graph DB (8.08 B) <span>04</span></a>
+        <a href="#examples" role="menuitem">Mini-Projects (Memory &amp; RAG) <span>05</span></a>
       </div>
 
       <div class="hero-hint" id="heroHint">Move to tear the sky</div>
@@ -1923,19 +1989,14 @@
 
       <!-- ==================== 4. COMPREHENSIVE BENCHMARKS (BARS <-> REAL NUMBERS TABLE CONVERT MODE) ==================== -->
       <section class="bench-section mode-bars" id="benchmarks" aria-labelledby="benchHeading">
-        <div class="section-eyebrow reveal">Official Benchmarks · DeepSeek E2E · RustMemoryPalace · Compressed CSR</div>
+        <div class="section-eyebrow reveal">Official Benchmarks · RustMemoryPalace · Compressed CSR</div>
         <div class="bench-head reveal" style="transition-delay: 60ms;">
-          <h2 class="bench-title" id="benchHeading">Measured live on 3 Hugging Face benchmarks + DeepSeek E2E</h2>
-          <p class="bench-sub">Switch anytime between <strong>Visual Bar Charts</strong> and <strong>Real Numbers Tables</strong>. Every figure is read verbatim from <span class="mono">hf_llm_e2e_results.json</span> (<span class="mono">deepseek-chat</span>), <span class="mono">hf_longmemeval_results.json</span>, <span class="mono">hf_hotpotqa_results.json</span>, and <span class="mono">hf_fb15k237_results.json</span>.</p>
+          <h2 class="bench-title" id="benchHeading">Measured live on 3 Hugging Face benchmarks</h2>
+          <p class="bench-sub">Switch anytime between <strong>Visual Bar Charts</strong> and <strong>Real Numbers Tables</strong>. Every figure is read verbatim from <span class="mono">hf_longmemeval_results.json</span>, <span class="mono">hf_hotpotqa_results.json</span>, and <span class="mono">hf_fb15k237_results.json</span>.</p>
         </div>
 
-        <!-- Source dataset chips with real Hugging Face + DeepSeek icons -->
+        <!-- Source dataset chips with real Hugging Face icons -->
         <div class="dataset-pill-bar reveal" style="transition-delay: 85ms;">
-          <div class="dataset-chip">
-            <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
-            <span>DeepSeek · <span class="mono">deepseek-chat</span></span>
-            <span class="muted">· Live E2E LLM-Judge on 1,479Q</span>
-          </div>
           <div class="dataset-chip">
             <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="Hugging Face" />
             <span>xiaowu0162/longmemeval</span>
@@ -1957,11 +2018,11 @@
         <div class="kpi-grid reveal" style="transition-delay: 110ms;">
           <div class="kpi-cell">
             <div class="kpi-top">
-              <div class="kpi-val">86.7<em>%</em></div>
-              <img class="tech-icon" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
+              <div class="kpi-val">93.5<em>%</em></div>
+              <img class="tech-icon" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="LongMemEval" />
             </div>
-            <div class="kpi-label">DeepSeek E2E HotpotQA (1,000Q)</div>
-            <div class="kpi-note"><span class="mono">deepseek-chat</span> LLM-Judge: +18.6 pts over Vector RAG (68.1%) · 57.0% F1 · 0.0578 ms retrieval.</div>
+            <div class="kpi-label">LongMemEval Hit@10 (479Q)</div>
+            <div class="kpi-note">86.8% Hit@5 · 73.9% Recall@5 · 4,685.6 turns/s ingest · $0 LLM indexing tax.</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-top">
@@ -1977,7 +2038,7 @@
               <img class="tech-icon" src="https://cdn.simpleicons.org/rust/DEA584" alt="LongMemEval" />
             </div>
             <div class="kpi-label">LongMemEval p50 (5.2x vs Vector)</div>
-            <div class="kpi-note">93.5% Hit@10 · 86.8% Hit@5 · 71.4% <span class="mono">deepseek-chat</span> E2E (98.4% User) across 479Q.</div>
+            <div class="kpi-note">5.2x faster than Pure Vector RAG (0.1018 ms) · beats Vector RAG across all 6 categories.</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-top">
@@ -1992,8 +2053,8 @@
         <!-- Convert Mode Toolbar (Visual Bars <-> Real Numbers Table) -->
         <div class="convert-toolbar reveal" style="transition-delay: 130ms;">
           <div class="convert-meta">
-            <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
-            <span>View Mode: <strong id="convertModeLabel">Visual Bar Charts</strong> · Live E2E Judge: <strong class="mono">deepseek-chat</strong></span>
+            <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="Hugging Face" />
+            <span>View Mode: <strong id="convertModeLabel">Visual Bar Charts</strong> · Live Verified Hugging Face Suites</span>
           </div>
           <div class="convert-switch" role="group" aria-label="Convert benchmark view between visual bars and real numbers table">
             <button class="convert-btn active" id="btnModeBars" data-mode="bars" aria-pressed="true">
@@ -2007,245 +2068,28 @@
           </div>
         </div>
 
-        <!-- Benchmark 5-Tab Switcher -->
+        <!-- Benchmark 4-Tab Switcher -->
         <div class="bench-tabs reveal" role="tablist" aria-label="Benchmark Report Sections" style="transition-delay: 140ms;">
-          <button class="bench-tab active" role="tab" aria-selected="true" data-bpanel="deepseek">
-            <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="" />
-            <span>1. DeepSeek E2E</span>
-          </button>
-          <button class="bench-tab" role="tab" aria-selected="false" data-bpanel="longmem">
+          <button class="bench-tab active" role="tab" aria-selected="true" data-bpanel="longmem">
             <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="" />
-            <span>2. LongMemEval</span>
+            <span>1. LongMemEval</span>
           </button>
           <button class="bench-tab" role="tab" aria-selected="false" data-bpanel="hotpot">
             <img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="" />
-            <span>3. HotpotQA RAG</span>
+            <span>2. HotpotQA RAG</span>
           </button>
           <button class="bench-tab" role="tab" aria-selected="false" data-bpanel="fb15k">
             <img class="tech-icon-sm" src="https://cdn.simpleicons.org/rust/DEA584" alt="" />
-            <span>4. FB15k-237 DB</span>
+            <span>3. FB15k-237 DB</span>
           </button>
           <button class="bench-tab" role="tab" aria-selected="false" data-bpanel="landscape">
             <img class="tech-icon-sm" src="https://cdn.simpleicons.org/neo4j/4581C3" alt="" />
-            <span>5. Market &amp; 1T Scale</span>
+            <span>4. Market &amp; 1T Scale</span>
           </button>
         </div>
 
-        <!-- ==================== PANEL 1: DEEPSEEK E2E LLM-JUDGE (deepseek-chat, 1,479Q) ==================== -->
-        <div class="bench-panel active" id="bpanel-deepseek">
-          <!-- VISUAL BARS VIEW -->
-          <div data-view="bars">
-            <div class="bar-race-grid">
-              <div class="race-card">
-                <div class="race-head">
-                  <div class="race-title">HotpotQA E2E with DeepSeek (<span class="mono">deepseek-chat</span> · 1,000Q)</div>
-                  <img class="tech-icon" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
-                </div>
-                <div class="race-sub">End-to-end LLM-Judge accuracy, Answer F1 &amp; Exact Match on all 1,000 validation questions</div>
-
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless + deepseek-chat (LLM-Judge)</strong></span>
-                    <span class="mono"><strong>86.7%</strong><span class="viz-delta">+18.6</span></span>
-                  </div>
-                  <div class="race-track"><div class="race-bar primary" style="width: 86.7%;"></div></div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Vector RAG + deepseek-chat (LLM-Judge)</span></span>
-                    <span class="mono">68.1%</span>
-                  </div>
-                  <div class="race-track"><div class="race-bar" style="width: 68.1%;"></div></div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless Answer F1</strong></span>
-                    <span class="mono"><strong>57.0%</strong><span class="viz-delta">+14.0</span></span>
-                  </div>
-                  <div class="race-track"><div class="race-bar primary" style="width: 57.0%;"></div></div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Vector RAG Answer F1</span></span>
-                    <span class="mono">43.0%</span>
-                  </div>
-                  <div class="race-track"><div class="race-bar" style="width: 43.0%;"></div></div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless Exact Match (EM)</strong></span>
-                    <span class="mono"><strong>36.1%</strong><span class="viz-delta">+10.2</span></span>
-                  </div>
-                  <div class="race-track"><div class="race-bar primary" style="width: 36.1%;"></div></div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Vector RAG Exact Match (EM)</span></span>
-                    <span class="mono">25.9%</span>
-                  </div>
-                  <div class="race-track"><div class="race-bar" style="width: 25.9%;"></div></div>
-                </div>
-              </div>
-
-              <div class="race-card">
-                <div class="race-head">
-                  <div class="race-title">LongMemEval E2E with DeepSeek (<span class="mono">deepseek-chat</span> · 479Q)</div>
-                  <img class="tech-icon" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
-                </div>
-                <div class="race-sub">Per-category E2E LLM-Judge accuracy (Overall: 71.4% vs 70.8% · E2E p50: 676.8 ms vs 709.1 ms)</div>
-
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><strong>single-session-user (64Q)</strong></span>
-                    <span class="mono"><strong>98.4%</strong> vs 96.9%<span class="viz-delta">+1.5</span></span>
-                  </div>
-                  <div class="race-track"><div class="race-bar primary" style="width: 98.4%;"></div></div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><strong>knowledge-update (72Q)</strong></span>
-                    <span class="mono"><strong>87.5%</strong> vs 86.1%<span class="viz-delta">+1.4</span></span>
-                  </div>
-                  <div class="race-track"><div class="race-bar primary" style="width: 87.5%;"></div></div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><strong>single-session-assistant (56Q)</strong></span>
-                    <span class="mono"><strong>76.8%</strong> vs 73.2%<span class="viz-delta">+3.6</span></span>
-                  </div>
-                  <div class="race-track"><div class="race-bar primary" style="width: 76.8%;"></div></div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><strong>temporal-reasoning (132Q)</strong></span>
-                    <span class="mono"><strong>72.0%</strong> vs 68.9%<span class="viz-delta">+3.1</span></span>
-                  </div>
-                  <div class="race-track"><div class="race-bar primary" style="width: 72.0%;"></div></div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><strong>single-session-preference (30Q)</strong></span>
-                    <span class="mono"><strong>63.3%</strong> vs 46.7%<span class="viz-delta">+16.6</span></span>
-                  </div>
-                  <div class="race-track"><div class="race-bar primary" style="width: 63.3%;"></div></div>
-                </div>
-                <div class="race-row">
-                  <div class="race-meta">
-                    <span class="race-meta-left"><span>multi-session (125Q)</span></span>
-                    <span class="mono">47.2% vs 55.2%</span>
-                  </div>
-                  <div class="race-track"><div class="race-bar accent" style="width: 47.2%;"></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- REAL NUMBERS TABLE VIEW -->
-          <div data-view="table">
-            <div class="table-wrap">
-              <table class="bench-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Benchmark &amp; System</th>
-                    <th scope="col">LLM Model</th>
-                    <th scope="col">LLM-Judge Accuracy</th>
-                    <th scope="col">Answer F1 / EM</th>
-                    <th scope="col">Avg Prompt Tokens</th>
-                    <th scope="col">Retrieval p50</th>
-                    <th scope="col">E2E p50</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="row-highlight">
-                    <td>
-                      <span class="engine-cell">
-                        <svg class="tech-icon" aria-hidden="true"><use href="#memless-real-logo" /></svg>
-                        <strong>Memless E2E (HotpotQA · 1,000Q)</strong>
-                        <span class="badge-win">+18.6 pts</span>
-                      </span>
-                    </td>
-                    <td>
-                      <span class="engine-cell">
-                        <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
-                        <span class="mono">deepseek-chat</span>
-                      </span>
-                    </td>
-                    <td class="mono badge-pass"><strong>86.7%</strong></td>
-                    <td class="mono"><strong>57.0%</strong> F1 · <strong>36.1%</strong> EM</td>
-                    <td class="mono">775.9</td>
-                    <td class="mono"><strong>0.0578 ms</strong> (2.81x)</td>
-                    <td class="badge-muted">—</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="engine-cell">
-                        <img class="tech-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" />
-                        <span>Vector RAG E2E (HotpotQA · 1,000Q)</span>
-                      </span>
-                    </td>
-                    <td>
-                      <span class="engine-cell">
-                        <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
-                        <span class="mono">deepseek-chat</span>
-                      </span>
-                    </td>
-                    <td class="mono">68.1%</td>
-                    <td class="mono">43.0% F1 · 25.9% EM</td>
-                    <td class="mono">750.8</td>
-                    <td class="mono">0.1623 ms</td>
-                    <td class="badge-muted">—</td>
-                  </tr>
-                  <tr class="row-highlight">
-                    <td>
-                      <span class="engine-cell">
-                        <svg class="tech-icon" aria-hidden="true"><use href="#memless-real-logo" /></svg>
-                        <strong>Memless E2E (LongMemEval · 479Q)</strong>
-                        <span class="badge-win">4.52x Retr.</span>
-                      </span>
-                    </td>
-                    <td>
-                      <span class="engine-cell">
-                        <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
-                        <span class="mono">deepseek-chat</span>
-                      </span>
-                    </td>
-                    <td class="mono badge-pass"><strong>71.4%</strong></td>
-                    <td class="badge-muted">6 Categories</td>
-                    <td class="mono">1,090.3</td>
-                    <td class="mono"><strong>0.0280 ms</strong></td>
-                    <td class="mono"><strong>676.8 ms</strong></td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="engine-cell">
-                        <img class="tech-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" />
-                        <span>Vector RAG E2E (LongMemEval · 479Q)</span>
-                      </span>
-                    </td>
-                    <td>
-                      <span class="engine-cell">
-                        <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
-                        <span class="mono">deepseek-chat</span>
-                      </span>
-                    </td>
-                    <td class="mono">70.8%</td>
-                    <td class="badge-muted">6 Categories</td>
-                    <td class="mono">975.6</td>
-                    <td class="mono">0.1266 ms</td>
-                    <td class="mono">709.1 ms</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <p class="disclosure-note">
-            <strong>Live DeepSeek E2E Source:</strong> <span class="mono">benchmarks/hf_llm_e2e_results.json</span> — full end-to-end generation + LLM-Judge evaluation powered by <strong>DeepSeek (<span class="mono">deepseek-chat</span>)</strong> across all <strong>1,000 HotpotQA</strong> validation questions and all <strong>479 LongMemEval</strong> answerable conversations.
-          </p>
-        </div>
-
-        <!-- ==================== PANEL 2: LONGMEMEVAL (479Q / 10,960 TURNS) ==================== -->
-        <div class="bench-panel" id="bpanel-longmem">
+        <!-- ==================== PANEL 1: LONGMEMEVAL (479Q / 10,960 TURNS) ==================== -->
+        <div class="bench-panel active" id="bpanel-longmem">
           <!-- VISUAL BARS VIEW -->
           <div data-view="bars">
             <div class="bar-race-grid">
@@ -3093,15 +2937,24 @@
               <div class="ex-title">Bilingual Memory &amp; Time-Travel</div>
               <div class="ex-desc">Automatic contradiction resolution in English &amp; Arabic with historical <code>as_of</code> queries.</div>
             </div>
-            <pre class="ex-code">from datetime import datetime, timezone
-from memless import MemlessDB
+            <div class="ex-code-bar">
+              <span>python · examples/01_memory_bilingual_timetravel.py</span>
+              <button type="button" class="ex-copy-btn">Copy</button>
+            </div>
+            <pre class="ex-code"><span class="tok-kw">from</span> datetime <span class="tok-kw">import</span> datetime, timezone
+<span class="tok-kw">from</span> memless <span class="tok-kw">import</span> <span class="tok-cls">MemlessDB</span>
 
-with MemlessDB(":memory:") as db:
-  t1 = datetime(2026, 1, 15, tzinfo=timezone.utc)
-  t2 = datetime(2026, 5, 10, tzinfo=timezone.utc)
-  db.remember("أحمد يعمل في شركة النيل.", valid_from=t1)
-  db.remember("أحمد يعمل في شركة المستقبل.", valid_from=t2)
-  print(db.ask("أحمد يعمل في أي شركة؟").answer)</pre>
+<span class="tok-kw">with</span> <span class="tok-cls">MemlessDB</span>(<span class="tok-str">":memory:"</span>) <span class="tok-kw">as</span> db:
+    jan = datetime(<span class="tok-num">2026</span>, <span class="tok-num">1</span>, <span class="tok-num">15</span>, tzinfo=timezone.utc)
+    may = datetime(<span class="tok-num">2026</span>, <span class="tok-num">5</span>, <span class="tok-num">10</span>, tzinfo=timezone.utc)
+
+    db.<span class="tok-fn">remember</span>(<span class="tok-str">"أحمد يعمل في شركة النيل."</span>, valid_from=jan)
+    db.<span class="tok-fn">remember</span>(<span class="tok-str">"أحمد يعمل في شركة المستقبل."</span>, valid_from=may)
+
+    <span class="tok-fn">print</span>(db.<span class="tok-fn">ask</span>(<span class="tok-str">"أحمد يعمل في أي شركة؟"</span>).answer)
+    <span class="tok-cm"># Time-travel back to Feb 2026</span>
+    feb = datetime(<span class="tok-num">2026</span>, <span class="tok-num">2</span>, <span class="tok-num">1</span>, tzinfo=timezone.utc)
+    <span class="tok-fn">print</span>(db.<span class="tok-fn">ask</span>(<span class="tok-str">"أين كان يعمل أحمد؟"</span>, as_of=feb).answer)</pre>
             <div class="ex-foot">uv run python examples/01_memory_bilingual_timetravel.py</div>
           </article>
 
@@ -3111,14 +2964,28 @@ with MemlessDB(":memory:") as db:
               <div class="ex-title">RustMemoryPalace (0.017 ms)</div>
               <div class="ex-desc">Auto-discovers cross-document entity bridges and solves multi-hop queries without LLM indexing.</div>
             </div>
-            <pre class="ex-code">from memless._core import RustMemoryPalace
+            <div class="ex-code-bar">
+              <span>python · examples/02_multihop_graphrag.py</span>
+              <button type="button" class="ex-copy-btn">Copy</button>
+            </div>
+            <pre class="ex-code"><span class="tok-kw">from</span> memless._core <span class="tok-kw">import</span> <span class="tok-cls">RustMemoryPalace</span>
 
-p = RustMemoryPalace()
-p.add_locus("American History X", "Directed by Tony Kaye.", 1.0, False)
-p.add_locus("Tony Kaye", "Born in London, UK.", 2.0, False)
-p.build_entity_bridges()
-hits = p.query("Where was the director born?", top_k=2)
-print(hits)</pre>
+p = <span class="tok-cls">RustMemoryPalace</span>()
+p.<span class="tok-fn">add_locus</span>(
+    title=<span class="tok-str">"American History X"</span>,
+    content=<span class="tok-str">"Directed by Tony Kaye."</span>,
+    timestamp_order=<span class="tok-num">1.0</span>,
+    role_is_user=<span class="tok-kw">False</span>,
+)
+p.<span class="tok-fn">add_locus</span>(
+    title=<span class="tok-str">"Tony Kaye"</span>,
+    content=<span class="tok-str">"Born in London, United Kingdom."</span>,
+    timestamp_order=<span class="tok-num">2.0</span>,
+    role_is_user=<span class="tok-kw">False</span>,
+)
+p.<span class="tok-fn">build_entity_bridges</span>()
+hits = p.<span class="tok-fn">query</span>(<span class="tok-str">"Where was the director born?"</span>, top_k=<span class="tok-num">2</span>, enable_spreading=<span class="tok-kw">True</span>)
+<span class="tok-fn">print</span>(hits)</pre>
             <div class="ex-foot">uv run python examples/02_multihop_graphrag.py</div>
           </article>
 
@@ -3128,13 +2995,22 @@ print(hits)</pre>
               <div class="ex-title">Branching, Scopes &amp; Provenance</div>
               <div class="ex-desc">Team/Private ACLs, <code>fork_branch()</code> safe sandboxes, and <code>Run→Step→Tool→Decision</code> audit trails.</div>
             </div>
-            <pre class="ex-code">from memless import AgentContext, MemlessDB
+            <div class="ex-code-bar">
+              <span>python · examples/03_multiagent_branching_provenance.py</span>
+              <button type="button" class="ex-copy-btn">Copy</button>
+            </div>
+            <pre class="ex-code"><span class="tok-kw">from</span> memless <span class="tok-kw">import</span> <span class="tok-cls">AgentContext</span>, <span class="tok-cls">MemlessDB</span>
 
-with MemlessDB("agent.wal") as db:
-  ctx = AgentContext(agent_id="coder", namespaces=["team"])
-  db.fork_branch("exp_cache", context=ctx)
-  db.remember("Auth uses SQLiteCache.", context=ctx, branch_id="exp_cache")
-  db.discard_branch("exp_cache")</pre>
+<span class="tok-kw">with</span> <span class="tok-cls">MemlessDB</span>(<span class="tok-str">"agent.wal"</span>) <span class="tok-kw">as</span> db:
+    ctx = <span class="tok-cls">AgentContext</span>(agent_id=<span class="tok-str">"coder"</span>, namespaces=[<span class="tok-str">"platform"</span>])
+    run = db.<span class="tok-fn">start_run</span>(<span class="tok-str">"Reduce p99 latency"</span>, context=ctx)
+    step = db.<span class="tok-fn">record_step</span>(run.id, <span class="tok-str">"Profile DB"</span>, <span class="tok-str">"Checked queries"</span>, context=ctx)
+
+    db.<span class="tok-fn">fork_branch</span>(<span class="tok-str">"exp_cache"</span>, from_branch=<span class="tok-str">"main"</span>, context=ctx)
+    db.<span class="tok-fn">remember</span>(<span class="tok-str">"AuthService uses SQLiteCache."</span>, context=ctx, branch_id=<span class="tok-str">"exp_cache"</span>)
+    ans = db.<span class="tok-fn">ask</span>(<span class="tok-str">"What does AuthService use?"</span>, context=ctx, branch_id=<span class="tok-str">"exp_cache"</span>)
+    <span class="tok-fn">print</span>(ans.answer)
+    db.<span class="tok-fn">discard_branch</span>(<span class="tok-str">"exp_cache"</span>)</pre>
             <div class="ex-foot">uv run python examples/03_multiagent_branching_provenance.py</div>
           </article>
         </div>
@@ -3218,19 +3094,20 @@ uv run python -m benchmarks.hf_fb15k237_benchmark
 
 <span class="c-muted"># 3. Embedded Python SDK (Bi-Temporal + Branching)</span>
 <span class="c-blue">from</span> datetime <span class="c-blue">import</span> datetime, timezone
-<span class="c-blue">from</span> memless <span class="c-blue">import</span> MemlessDB
+<span class="c-blue">from</span> memless <span class="c-blue">import</span> <span class="tok-cls">MemlessDB</span>
 
-<span class="c-blue">with</span> MemlessDB(<span class="c-blue">"agent.wal"</span>) <span class="c-blue">as</span> db:
-    t1 = datetime(2026, 1, 10, tzinfo=timezone.utc)
-    t2 = datetime(2026, 4, 20, tzinfo=timezone.utc)
-    db.remember(<span class="c-blue">"OrderService uses Redis."</span>, valid_from=t1)
-    db.remember(<span class="c-blue">"OrderService switched from Redis to Dragonfly."</span>, valid_from=t2)
+<span class="c-blue">with</span> <span class="tok-cls">MemlessDB</span>(<span class="tok-str">"agent.wal"</span>) <span class="c-blue">as</span> db:
+    t1 = datetime(<span class="tok-num">2026</span>, <span class="tok-num">1</span>, <span class="tok-num">10</span>, tzinfo=timezone.utc)
+    t2 = datetime(<span class="tok-num">2026</span>, <span class="tok-num">4</span>, <span class="tok-num">20</span>, tzinfo=timezone.utc)
+    db.<span class="tok-fn">remember</span>(<span class="tok-str">"OrderService uses Redis."</span>, valid_from=t1)
+    db.<span class="tok-fn">remember</span>(<span class="tok-str">"OrderService switched from Redis to Dragonfly."</span>, valid_from=t2)
 
-    res = db.ask(<span class="c-blue">"What changed for OrderService and why?"</span>)
-    past = db.ask(<span class="c-blue">"What does OrderService use?"</span>, as_of=datetime(2026, 2, 1, tzinfo=timezone.utc))
+    res = db.<span class="tok-fn">ask</span>(<span class="tok-str">"What changed for OrderService and why?"</span>)
+    feb = datetime(<span class="tok-num">2026</span>, <span class="tok-num">2</span>, <span class="tok-num">1</span>, tzinfo=timezone.utc)
+    past = db.<span class="tok-fn">ask</span>(<span class="tok-str">"What does OrderService use?"</span>, as_of=feb)
 
 <span class="c-muted"># 4. FastAPI REST or Native MCP Server</span>
-uv run memless --db agent.wal serve --port 8080
+uv run memless --db agent.wal serve --port <span class="tok-num">8080</span>
 uv run memless --db agent.wal mcp</pre>
           <div class="qs-foot">
             <span class="engine-cell">
@@ -3263,9 +3140,11 @@ uv run memless --db agent.wal mcp</pre>
     <footer class="footer">
       <div class="footer-brand">
         <svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg>
-        <span>© 2026 Memless Labs · MIT Open Source · RustMemoryPalace v0.4</span>
+        <span>Built by <strong>Loaii abdalslam</strong> at <strong>Racore Labs</strong> · <a href="mailto:hi@racore.xyz">hi@racore.xyz</a> · <a href="mailto:loaiabdalslam@gmail.com">loaiabdalslam@gmail.com</a></span>
       </div>
       <div class="footer-links">
+        <a href="https://github.com/loayabdalslam/memless" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
         <a href="docs.html">/docs</a>
         <span>·</span>
         <a href="#features">Architecture</a>
@@ -4133,6 +4012,36 @@ uv run memless --db agent.wal mcp</pre>
         card.appendChild(vLabels);
         card.appendChild(inspectBox);
         selectBar(ranked[0] ? ranked[0].idx : 0);
+      });
+
+      /* ==================== EXAMPLE CARD COPY BUTTONS ==================== */
+      document.querySelectorAll(".ex-copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const pre = btn.closest(".ex-card").querySelector("pre");
+          if (!pre) return;
+          try {
+            await navigator.clipboard.writeText(pre.innerText);
+            const orig = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => (btn.textContent = orig), 1400);
+          } catch {}
+        });
+      });
+
+      /* ==================== LIVE GITHUB STARS IN NAVBAR ==================== */
+      document.querySelectorAll("[data-gh-stars]").forEach(async (el) => {
+        const repo = el.getAttribute("data-gh-stars");
+        if (!repo) return;
+        try {
+          const res = await fetch(`https://api.github.com/repos/${repo}`, {
+            headers: { Accept: "application/vnd.github+json" },
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (typeof data.stargazers_count === "number") {
+            el.textContent = `★ ${data.stargazers_count.toLocaleString()}`;
+          }
+        } catch {}
       });
     })();
   </script>
