@@ -1,0 +1,12 @@
+.env
+.venv/
+target/
+dist/
+__pycache__/
+*.pyc
+*.pyd
+*.so
+*.wal
+*.db
+benchmarks/data/
+benchmarks/agy_longmemeval_cache.json

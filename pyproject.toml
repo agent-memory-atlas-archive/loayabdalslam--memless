@@ -1,0 +1,74 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "memless"
+version = "0.2.0"
+description = "Hyper-compressed, Rust-powered Agentic Graph Database with Natural Language Querying (Arabic & English), bi-temporal memory, branching, and MCP server."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Memless Contributors" },
+]
+keywords = [
+    "graph-database",
+    "ai-agents",
+    "agent-memory",
+    "graphrag",
+    "natural-language-query",
+    "rust",
+    "mcp",
+    "bi-temporal",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Topic :: Database :: Database Engines/Servers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pydantic>=2.7.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "maturin>=1.7,<2.0",
+]
+bench = [
+    "networkx>=3.3",
+    "duckdb>=1.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/memless-db/memless"
+Documentation = "https://memless-db.github.io/memless/"
+Repository = "https://github.com/memless-db/memless"
+Issues = "https://github.com/memless-db/memless/issues"
+
+[project.scripts]
+memless = "memless.cli:main"
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
+module-name = "memless._core"
+python-source = "."
+include = ["LICENSE", "README.md", "assets/memless-logo.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
