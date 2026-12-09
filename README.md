@@ -1,18 +1,4 @@
-<img width="128" height="128" alt="memless-logo" src="https://github.com/user-attachments/assets/8e3f2308-32db-4150-862c-1716b2590f43" /><p align="center">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
-  <!-- Subtle cyan dashed temporal arc connecting top nodes -->
-  <path d="M34 46 Q64 26 94 46" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round"/>
-  <!-- Top-left indigo node -->
-  <circle cx="34" cy="46" r="10" fill="#818CF8"/>
-  <!-- Top-right violet node -->
-  <circle cx="94" cy="46" r="10" fill="#C084FC"/>
-  <!-- Center luminous ring node -->
-  <circle cx="64" cy="68" r="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="5"/>
-  <!-- Bottom-left cyan node -->
-  <circle cx="34" cy="92" r="9" fill="#38BDF8"/>
-  <!-- Bottom-right cyan node -->
-  <circle cx="94" cy="92" r="9" fill="#38BDF8"/>
-</svg>
+
 
 
 </p>
