@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memless Studio — Interactive Agentic Graph, Time-Travel &amp; Branching IDE</title>
+  <meta name="description" content="Memless Studio: Interactive Knowledge Graph Explorer, Natural Language Querying (Arabic &amp; English), Bi-Temporal Time-Travel, and Git-like Memory Branching." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' fill='none'%3E%3Ccircle cx='34' cy='46' r='10' fill='%23818CF8'/%3E%3Ccircle cx='94' cy='46' r='10' fill='%23C084FC'/%3E%3Ccircle cx='64' cy='68' r='12' fill='%23FFFFFF' stroke='%23818CF8' stroke-width='5'/%3E%3Ccircle cx='34' cy='92' r='9' fill='%2338BDF8'/%3E%3Ccircle cx='94' cy='92' r='9' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #ffffff;
+      --paper-soft: #fafbfc;
+      --ink: #0b0d12;
+      --muted: #5a6170;
+      --hairline: #e4e7ec;
+      --blue: #2b8bf2;
+      --blue-hover: #1978df;
+      --green: #127c44;
+      --purple: #7c3aed;
+      --amber: #b45309;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--mono); }
+
+    .sheet { max-width: 1440px; margin: 0 auto; border-left: 1px solid var(--hairline); border-right: 1px solid var(--hairline); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Navbar (matching index.html & docs.html) */
+    .studio-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 24px; border-bottom: 1px solid var(--hairline); background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 40;
+    }
+    .brand-box { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; }
+    .brand-logo-svg { width: 26px; height: 26px; }
+    .brand-version { font-family: var(--mono); font-size: 11px; color: var(--blue); background: rgba(43,139,242,0.1); padding: 2px 8px; }
+    .nav-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-link { font-size: 14px; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--blue); }
+    .nav-github { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--paper-soft); color: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 500; }
+    .nav-github:hover { border-color: var(--blue); color: var(--blue); }
+    .nav-github svg { width: 14px; height: 14px; fill: currentColor; }
+    .nav-gh-stars { padding-left: 7px; border-left: 1px solid var(--hairline); color: var(--amber); font-weight: 600; }
+
+    /* Connection Bar */
+    .conn-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 10px 24px; border-bottom: 1px solid var(--hairline); background: var(--paper-soft); font-size: 13px;
+    }
+    .conn-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px;
+      border: 1px solid var(--hairline); background: var(--paper); font-family: var(--mono); font-size: 12px; font-weight: 500;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+    .status-pill.live .status-dot { background: var(--green); }
+    .conn-input {
+      height: 32px; padding: 0 10px; border: 1px solid var(--hairline); background: var(--paper);
+      font-family: var(--mono); font-size: 12px; color: var(--ink); width: 220px;
+    }
+    .btn-sm {
+      height: 32px; padding: 0 12px; border: 1px solid var(--hairline); background: var(--paper);
+      font-size: 12.5px; font-weight: 500; color: var(--ink); cursor: pointer; font-family: var(--sans);
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .btn-sm:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-sm.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-sm.primary:hover { background: var(--blue-hover); color: #fff; }
+
+    /* Main 3-Column IDE Workspace */
+    .workspace {
+      display: grid; grid-template-columns: 280px 1fr 410px; flex: 1; min-height: 700px;
+    }
+    .pane { border-right: 1px solid var(--hairline); display: flex; flex-direction: column; min-width: 0; }
+    .pane:last-child { border-right: 0; }
+    .pane-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--hairline); background: var(--paper-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .pane-title { font-family: var(--mono); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .pane-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+
+    /* KPI Mini Grid */
+    .mini-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .mkpi { border: 1px solid var(--hairline); padding: 10px; background: var(--paper); }
+    .mkpi-val { font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1.05; color: var(--ink); }
+    .mkpi-lbl { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+
+    /* Section Groups in Left Sidebar */
+    .sb-group { margin-bottom: 18px; }
+    .sb-label { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .branch-item {
+      display: flex; align-items: center; justify-content: space-between; padding: 8px 10px;
+      border: 1px solid var(--hairline); margin-bottom: 6px; cursor: pointer; font-size: 13px; background: var(--paper);
+    }
+    .branch-item.active { border-color: var(--blue); background: #f4f9ff; font-weight: 600; }
+    .branch-badge { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .preset-btn {
+      width: 100%; text-align: left; padding: 9px 10px; border: 1px solid var(--hairline);
+      background: var(--paper); cursor: pointer; margin-bottom: 6px; transition: border-color 0.15s;
+    }
+    .preset-btn:hover { border-color: var(--blue); }
+    .preset-btn strong { display: block; font-size: 13px; color: var(--ink); }
+    .preset-btn span { font-size: 11.5px; color: var(--muted); }
+
+    /* Center Graph Canvas */
+    .graph-wrap { position: relative; flex: 1; background: radial-gradient(#e4e7ec 1px, transparent 1px) 0 0 / 20px 20px, #ffffff; min-height: 440px; overflow: hidden; }
+    svg#graphSvg { width: 100%; height: 100%; min-height: 440px; display: block; cursor: grab; }
+    svg#graphSvg:active { cursor: grabbing; }
+    .graph-legend {
+      position: absolute; bottom: 12px; left: 12px; display: flex; gap: 12px; flex-wrap: wrap;
+      background: rgba(255,255,255,0.94); border: 1px solid var(--hairline); padding: 6px 12px; font-size: 11.5px;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .inspector-box { border-top: 1px solid var(--hairline); padding: 12px 16px; background: var(--paper-soft); font-size: 12.5px; min-height: 128px; }
+    .inspector-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .ins-kv { border: 1px solid var(--hairline); background: var(--paper); padding: 6px 8px; }
+    .ins-k { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .ins-v { font-family: var(--mono); font-size: 11.5px; color: var(--ink); word-break: break-word; }
+
+    /* Right Console Tabs */
+    .tabs-bar { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--hairline); background: var(--paper-soft); }
+    .tab-btn {
+      padding: 11px 8px; border: 0; border-right: 1px solid var(--hairline); background: transparent;
+      font-size: 12.5px; font-weight: 500; color: var(--muted); cursor: pointer;
+    }
+    .tab-btn:last-child { border-right: 0; }
+    .tab-btn.active { background: var(--paper); color: var(--blue); font-weight: 600; box-shadow: inset 0 -2px 0 var(--blue); }
+    .tab-panel { display: none; padding: 16px; flex: 1; overflow-y: auto; }
+    .tab-panel.active { display: block; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid var(--hairline); padding: 8px 10px; font-family: var(--sans); font-size: 13px; background: var(--paper); color: var(--ink);
+    }
+    .field textarea { font-family: var(--sans); min-height: 76px; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .result-card { border: 1px solid var(--hairline); background: var(--paper-soft); padding: 12px; margin-top: 14px; }
+    .result-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--blue); margin-bottom: 6px; }
+    .result-answer { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.55; }
+    .trace-list { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--hairline); font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .trace-list div { padding: 2px 0; }
+
+    pre.json-out {
+      background: #0d1117; color: #e6edf3; padding: 12px; font-family: var(--mono); font-size: 11.5px;
+      line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 10px; border: 1px solid #30363d;
+    }
+
+    .footer {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 16px 24px; border-top: 1px solid var(--hairline); font-size: 13px; color: var(--muted);
+    }
+
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr; }
+      .pane { border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .nav-actions .nav-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <nav class="studio-nav" aria-label="Studio Navigation">
+      <a href="index.html" class="brand-box">
+        <svg class="brand-logo-svg" viewBox="0 0 128 128" fill="none">
+          <path d="M34 46 Q64 26 94 46" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+          <circle cx="34" cy="46" r="10" fill="#818CF8"/>
+          <circle cx="94" cy="46" r="10" fill="#C084FC"/>
+          <circle cx="64" cy="68" r="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="5"/>
+          <circle cx="34" cy="92" r="9" fill="#38BDF8"/>
+          <circle cx="94" cy="92" r="9" fill="#38BDF8"/>
+        </svg>
+        <span>Memless</span>
+        <span class="brand-version">/studio</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link">Landing</a>
+        <a href="docs.html" class="nav-link">/docs</a>
+        <a href="studio.html" class="nav-link active">Studio</a>
+        <a href="index.html#benchmarks" class="nav-link">Benchmarks</a>
+        <a href="https://github.com/loayabdalslam/memless" target="_blank" rel="noopener noreferrer" class="nav-github">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>loayabdalslam/memless</span>
+          <span class="nav-gh-stars" data-gh-stars="loayabdalslam/memless">★ —</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Connection / Engine Mode Bar -->
+    <div class="conn-bar">
+      <div class="conn-left">
+        <span class="status-pill" id="connPill"><span class="status-dot"></span><span id="connText">Sandbox Engine (In-Browser)</span></span>
+        <span class="mono" style="color:var(--muted);">API Endpoint:</span>
+        <input type="text" class="conn-input" id="apiBaseInput" value="http://127.0.0.1:8080" aria-label="Memless API Base URL" />
+        <button type="button" class="btn-sm primary" id="btnConnect">Connect Local Server</button>
+        <button type="button" class="btn-sm" id="btnSandbox">Use Browser Sandbox</button>
+      </div>
+      <div class="mono" style="font-size:11.5px; color:var(--muted);">
+        Run locally: <strong>uv run memless --db agent.wal studio</strong>
+      </div>
+    </div>
+
+    <!-- Main 3-Column IDE Workspace -->
+    <div class="workspace">
+      <!-- LEFT SIDEBAR: Stats, Branches & Presets -->
+      <aside class="pane">
+        <div class="pane-head">
+          <span class="pane-title">Explorer &amp; Branches</span>
+          <button type="button" class="btn-sm" id="btnRefresh">Refresh</button>
+        </div>
+        <div class="pane-body">
+          <div class="mini-kpis">
+            <div class="mkpi"><div class="mkpi-val" id="kpiNodes">0</div><div class="mkpi-lbl">Nodes</div></div>
+            <div class="mkpi"><div class="mkpi-val" id="kpiEdges">0</div><div class="mkpi-lbl">Edges</div></div>
+            <div class="mkpi"><div class="mkpi-val" id="kpiBranches">1</div><div class="mkpi-lbl">Branches</div></div>
+            <div class="mkpi"><div class="mkpi-val" id="kpiLatency">0.02</div><div class="mkpi-lbl">Query ms</div></div>
+          </div>
+
+          <div class="sb-group">
+            <div class="sb-label">Git-Like Memory Branches</div>
+            <div id="branchList"></div>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <input type="text" id="newBranchName" placeholder="exp_feature" style="flex:1; height:32px; padding:0 8px; border:1px solid var(--hairline); font-family:var(--mono); font-size:12px;" />
+              <button type="button" class="btn-sm primary" id="btnForkBranch">Fork</button>
+            </div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button type="button" class="btn-sm" id="btnMergeBranch" style="flex:1;">Merge -> main</button>
+              <button type="button" class="btn-sm" id="btnDiscardBranch" style="flex:1;">Discard</button>
+            </div>
+          </div>
+
+          <div class="sb-group">
+            <div class="sb-label">1-Click Demo Datasets (Sandbox)</div>
+            <button type="button" class="preset-btn" data-preset="bilingual">
+              <strong>1. Bilingual AR/EN + Time-Travel</strong>
+              <span>أحمد &amp; Sara job changes + as_of history</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="multihop">
+              <strong>2. Multi-Hop GraphRAG</strong>
+              <span>American History X → Tony Kaye → London</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="provenance">
+              <strong>3. Multi-Agent Provenance &amp; Cache</strong>
+              <span>Run → Step → ToolCall → Decision + Branch</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: Interactive SVG Knowledge Graph & Node/Edge Inspector -->
+      <section class="pane">
+        <div class="pane-head">
+          <span class="pane-title">Knowledge Graph Canvas · <span id="activeBranchTitle">main</span></span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <label style="font-size:12px; color:var(--muted); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="chkShowSuperseded" checked />
+              Show Superseded
+            </label>
+            <button type="button" class="btn-sm" id="btnRelayout">Relayout</button>
+          </div>
+        </div>
+        <div class="graph-wrap">
+          <svg id="graphSvg" viewBox="0 0 860 520" aria-label="Interactive Memless Knowledge Graph"></svg>
+          <div class="graph-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:#2b8bf2;"></span>Entity</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#127c44;"></span>Decision / Episode</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#7c3aed;"></span>Branch Fact</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#94a3b8;"></span>Superseded (Time-Travel)</span>
+          </div>
+        </div>
+        <div class="inspector-box" id="inspectorBox">
+          <div class="pane-title">Node / Edge Inspector</div>
+          <div style="color:var(--muted); margin-top:4px;">Click any node or edge in the graph above to inspect bi-temporal validity, branch scope, and provenance metadata.</div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Natural Language Ask, Ingest & DSL/API Console -->
+      <aside class="pane">
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-rtab="ask">Ask (NL)</button>
+          <button type="button" class="tab-btn" data-rtab="remember">Remember</button>
+          <button type="button" class="tab-btn" data-rtab="api">API / JSON</button>
+        </div>
+
+        <!-- TAB 1: ASK -->
+        <div class="tab-panel active" id="rtab-ask">
+          <div class="field">
+            <label for="askInput">Natural Language Question (Arabic or English)</label>
+            <textarea id="askInput">أحمد يعمل في أي شركة؟</textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="askStrategy">Strategy</label>
+              <select id="askStrategy">
+                <option value="auto">auto</option>
+                <option value="hybrid">hybrid (RustMemoryPalace)</option>
+                <option value="dsl">dsl (GraphDSL)</option>
+                <option value="multihop">multihop</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="askAsOf">Time-Travel (as_of)</label>
+              <input type="date" id="askAsOf" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; justify-content:space-between;">
+            <label style="font-size:12px; color:var(--muted); display:inline-flex; gap:6px; align-items:center;">
+              <input type="checkbox" id="askIncludeSuperseded" />
+              Include superseded facts
+            </label>
+            <button type="button" class="btn-sm primary" id="btnRunAsk">Run Query</button>
+          </div>
+
+          <div class="result-card" id="askResultBox">
+            <div class="result-meta"><span id="resStrategy">ready</span><span id="resLatency">0.00 ms</span></div>
+            <div class="result-answer" id="resAnswer">Click "Run Query" to query the active branch.</div>
+            <div class="trace-list" id="resTrace"></div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div class="sb-label">Quick Sample Queries</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn-sm quick-q" data-q="أحمد يعمل في أي شركة؟" data-asof="">أحمد يعمل في أي شركة؟</button>
+              <button type="button" class="btn-sm quick-q" data-q="Where does Sara work?" data-asof="2026-02-01">Sara (as_of 2026-02-01)</button>
+              <button type="button" class="btn-sm quick-q" data-q="Where was the director of American History X born?" data-asof="">Multi-Hop Director</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: REMEMBER -->
+        <div class="tab-panel" id="rtab-remember">
+          <div class="field">
+            <label for="remText">Natural Language Memory / Fact (AR or EN)</label>
+            <textarea id="remText">أحمد انتقل للعمل في شركة النجوم.</textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="remAgent">Agent ID</label>
+              <input type="text" id="remAgent" value="studio_agent" />
+            </div>
+            <div class="field">
+              <label for="remValidFrom">Valid From (World Time)</label>
+              <input type="date" id="remValidFrom" value="2026-06-15" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="remNs">Namespace</label>
+              <input type="text" id="remNs" value="default" />
+            </div>
+            <div class="field">
+              <label for="remVis">Visibility</label>
+              <select id="remVis">
+                <option value="team">team</option>
+                <option value="private">private</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn-sm primary" id="btnRunRemember" style="width:100%;">Ingest Memory &amp; Resolve Contradictions</button>
+          <pre class="json-out" id="remOutput">// Ingestion result will appear here</pre>
+        </div>
+
+        <!-- TAB 3: API / JSON -->
+        <div class="tab-panel" id="rtab-api">
+          <div class="sb-label">Live Graph Snapshot (Nodes &amp; Edges JSON)</div>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">When connected to a local FastAPI server (<code>memless serve</code>), every Studio action sends real HTTP requests to <code>/remember</code>, <code>/ask</code>, <code>/nodes</code>, <code>/edges</code>, and <code>/branches/*</code>.</p>
+          <pre class="json-out" id="apiJsonDump">{}</pre>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <div>Built by <strong>Loaii abdalslam</strong> at <strong>Racore Labs</strong> · <a href="mailto:hi@racore.xyz" style="color:var(--blue);">hi@racore.xyz</a> · <a href="mailto:loaiabdalslam@gmail.com" style="color:var(--blue);">loaiabdalslam@gmail.com</a></div>
+      <div class="mono">Memless Studio · v0.4.0 · memless.racore.xyz</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==================== LIVE GITHUB STARS ==================== */
+      document.querySelectorAll("[data-gh-stars]").forEach(async (el) => {
+        const repo = el.getAttribute("data-gh-stars");
+        if (!repo) return;
+        try {
+          const res = await fetch(`https://api.github.com/repos/${repo}`, { headers: { Accept: "application/vnd.github+json" } });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (typeof data.stargazers_count === "number") el.textContent = `★ ${data.stargazers_count.toLocaleString()}`;
+        } catch {}
+      });
+
+      /* ==================== STUDIO STATE ==================== */
+      const state = {
+        mode: "sandbox", // "sandbox" | "live"
+        apiBase: "http://127.0.0.1:8080",
+        activeBranch: "main",
+        branches: ["main"],
+        nodes: [],
+        edges: [],
+        selected: null,
+      };
+
+      const PRESETS = {
+        bilingual: {
+          branches: ["main", "hr_draft"],
+          nodes: [
+            { id: "n_sara", name: "Sara", type: "Entity", branch_id: "main" },
+            { id: "n_cairo", name: "CairoTech", type: "Entity", branch_id: "main" },
+            { id: "n_nileai", name: "NileAI", type: "Entity", branch_id: "main" },
+            { id: "n_ahmad", name: "أحمد", type: "Entity", branch_id: "main" },
+            { id: "n_nile", name: "شركة النيل", type: "Entity", branch_id: "main" },
+            { id: "n_future", name: "شركة المستقبل", type: "Entity", branch_id: "main" },
+            { id: "n_draft", name: "Racore Labs", type: "Entity", branch_id: "hr_draft" },
+          ],
+          edges: [
+            { id: "e1", source: "n_sara", target: "n_cairo", relation: "WORKS_AT", valid_from: "2026-01-15", valid_to: "2026-05-10", branch_id: "main", superseded: true, text: "Sara works at CairoTech." },
+            { id: "e2", source: "n_sara", target: "n_nileai", relation: "WORKS_AT", valid_from: "2026-05-10", valid_to: null, branch_id: "main", superseded: false, text: "Sara works at NileAI." },
+            { id: "e3", source: "n_ahmad", target: "n_nile", relation: "WORKS_AT", valid_from: "2026-01-15", valid_to: "2026-05-10", branch_id: "main", superseded: true, text: "أحمد يعمل في شركة النيل." },
+            { id: "e4", source: "n_ahmad", target: "n_future", relation: "WORKS_AT", valid_from: "2026-05-10", valid_to: null, branch_id: "main", superseded: false, text: "أحمد يعمل في شركة المستقبل." },
+            { id: "e5", source: "n_sara", target: "n_draft", relation: "ADVISES", valid_from: "2026-06-01", valid_to: null, branch_id: "hr_draft", superseded: false, text: "Sara advises Racore Labs." },
+          ],
+        },
+        multihop: {
+          branches: ["main"],
+          nodes: [
+            { id: "m_ahx", name: "American History X", type: "Entity", branch_id: "main" },
+            { id: "m_tony", name: "Tony Kaye", type: "Entity", branch_id: "main" },
+            { id: "m_london", name: "London, UK", type: "Entity", branch_id: "main" },
+            { id: "m_matrix", name: "The Matrix", type: "Entity", branch_id: "main" },
+            { id: "m_wach", name: "Wachowskis", type: "Entity", branch_id: "main" },
+          ],
+          edges: [
+            { id: "me1", source: "m_ahx", target: "m_tony", relation: "DIRECTED_BY", valid_from: "1998-01-01", valid_to: null, branch_id: "main", superseded: false, text: "American History X was directed by Tony Kaye." },
+            { id: "me2", source: "m_tony", target: "m_london", relation: "BORN_IN", valid_from: "1952-07-08", valid_to: null, branch_id: "main", superseded: false, text: "Tony Kaye was born in London, UK." },
+            { id: "me3", source: "m_matrix", target: "m_wach", relation: "DIRECTED_BY", valid_from: "1999-03-31", valid_to: null, branch_id: "main", superseded: false, text: "The Matrix was directed by the Wachowskis." },
+          ],
+        },
+        provenance: {
+          branches: ["main", "try_sqlite_cache"],
+          nodes: [
+            { id: "p_run", name: "Run: Reduce p99", type: "Decision", branch_id: "main" },
+            { id: "p_step", name: "Step: Profile DB", type: "Decision", branch_id: "main" },
+            { id: "p_tool", name: "pg_stat_statements", type: "Entity", branch_id: "main" },
+            { id: "p_dec", name: "Decision: Redis Cache", type: "Decision", branch_id: "main" },
+            { id: "p_auth", name: "AuthService", type: "Entity", branch_id: "main" },
+            { id: "p_sqlite", name: "SQLiteCache", type: "Entity", branch_id: "try_sqlite_cache" },
+          ],
+          edges: [
+            { id: "pe1", source: "p_run", target: "p_step", relation: "HAS_STEP", valid_from: "2026-06-01", valid_to: null, branch_id: "main", superseded: false, text: "Run Reduce p99 executed Profile DB." },
+            { id: "pe2", source: "p_step", target: "p_tool", relation: "CALLED_TOOL", valid_from: "2026-06-01", valid_to: null, branch_id: "main", superseded: false, text: "Profile DB called pg_stat_statements (p99=48ms)." },
+            { id: "pe3", source: "p_dec", target: "p_tool", relation: "INFLUENCED_BY", valid_from: "2026-06-01", valid_to: null, branch_id: "main", superseded: false, text: "Redis Cache decision influenced by pg_stat_statements." },
+            { id: "pe4", source: "p_auth", target: "p_dec", relation: "USES", valid_from: "2026-06-01", valid_to: null, branch_id: "main", superseded: false, text: "AuthService uses Redis Cache." },
+            { id: "pe5", source: "p_auth", target: "p_sqlite", relation: "USES", valid_from: "2026-06-02", valid_to: null, branch_id: "try_sqlite_cache", superseded: false, text: "AuthService uses SQLiteCache (branch experiment)." },
+          ],
+        },
+      };
+
+      function loadPreset(key) {
+        const p = PRESETS[key] || PRESETS.bilingual;
+        state.branches = [...p.branches];
+        state.activeBranch = "main";
+        state.nodes = p.nodes.map((n) => ({ ...n }));
+        state.edges = p.edges.map((e) => ({ ...e }));
+        layoutNodes();
+        renderAll();
+      }
+
+      function layoutNodes() {
+        const W = 860, H = 520, cx = W / 2, cy = H / 2;
+        const n = Math.max(1, state.nodes.length);
+        state.nodes.forEach((node, i) => {
+          const angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+          const rx = Math.min(310, 140 + n * 18);
+          const ry = Math.min(185, 100 + n * 12);
+          node.x = cx + rx * Math.cos(angle);
+          node.y = cy + ry * Math.sin(angle);
+        });
+      }
+
+      /* ==================== API / SANDBOX ADAPTER ==================== */
+      async function connectLiveServer() {
+        const base = document.getElementById("apiBaseInput").value.trim().replace(/\/+$/, "");
+        state.apiBase = base;
+        try {
+          const h = await fetch(`${base}/health`);
+          if (!h.ok) throw new Error("Health check failed");
+          state.mode = "live";
+          document.getElementById("connPill").classList.add("live");
+          document.getElementById("connText").textContent = `Live Rust Server (${base})`;
+          await refreshLiveGraph();
+        } catch (err) {
+          alert(`Could not reach ${base}/health.\nStart local server first:\nuv run memless --db agent.wal studio`);
+        }
+      }
+
+      async function refreshLiveGraph() {
+        if (state.mode !== "live") return;
+        const [nodesRes, edgesRes, brRes] = await Promise.all([
+          fetch(`${state.apiBase}/nodes?branch_id=${encodeURIComponent(state.activeBranch)}`).then((r) => r.json()),
+          fetch(`${state.apiBase}/edges?branch_id=${encodeURIComponent(state.activeBranch)}&include_superseded=true`).then((r) => r.json()),
+          fetch(`${state.apiBase}/branches`).then((r) => r.json()),
+        ]);
+        const rawNodes = Array.isArray(nodesRes) ? nodesRes : (nodesRes.nodes || []);
+        const rawEdges = Array.isArray(edgesRes) ? edgesRes : (edgesRes.edges || []);
+        const rawBranches = Array.isArray(brRes) ? brRes : (brRes.branches || ["main"]);
+        state.branches = rawBranches.map((b) => (typeof b === "string" ? b : b.branch_id || b.id || "main"));
+        if (!state.branches.includes("main")) state.branches.unshift("main");
+        state.nodes = rawNodes.map((n) => ({
+          id: n.id,
+          name: n.name || n.label || n.id,
+          type: n.node_type || n.type || "Entity",
+          branch_id: n.branch_id || "main",
+        }));
+        state.edges = rawEdges.map((e) => ({
+          id: e.id,
+          source: e.source_id || e.source,
+          target: e.target_id || e.target,
+          relation: e.relation || "RELATED_TO",
+          valid_from: e.valid_from || "",
+          valid_to: e.valid_to || null,
+          branch_id: e.branch_id || "main",
+          superseded: Boolean(e.invalidated_at || e.superseded_by || e.valid_to),
+          text: e.fact_text || `${e.relation}`,
+        }));
+        layoutNodes();
+        renderAll();
+      }
+
+      /* ==================== RENDERERS ==================== */
+      function renderAll() {
+        const showSup = document.getElementById("chkShowSuperseded").checked;
+        const visibleEdges = state.edges.filter((e) => {
+          const inBranch = e.branch_id === "main" || e.branch_id === state.activeBranch;
+          return inBranch && (showSup || !e.superseded);
+        });
+        const visibleNodes = state.nodes.filter((n) => n.branch_id === "main" || n.branch_id === state.activeBranch);
+
+        document.getElementById("kpiNodes").textContent = visibleNodes.length;
+        document.getElementById("kpiEdges").textContent = visibleEdges.length;
+        document.getElementById("kpiBranches").textContent = state.branches.length;
+        document.getElementById("activeBranchTitle").textContent = state.activeBranch;
+
+        // Branches list
+        const bList = document.getElementById("branchList");
+        bList.innerHTML = "";
+        state.branches.forEach((b) => {
+          const div = document.createElement("div");
+          div.className = `branch-item ${b === state.activeBranch ? "active" : ""}`;
+          div.innerHTML = `<span class="mono">${b}</span><span class="branch-badge">${b === "main" ? "base" : "fork"}</span>`;
+          div.onclick = async () => {
+            state.activeBranch = b;
+            if (state.mode === "live") await refreshLiveGraph();
+            else renderAll();
+          };
+          bList.appendChild(div);
+        });
+
+        // SVG Graph
+        const svg = document.getElementById("graphSvg");
+        const nodeMap = new Map(visibleNodes.map((n) => [n.id, n]));
+        let html = `
+          <defs>
+            <marker id="arr-active" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b8bf2" />
+            </marker>
+            <marker id="arr-sup" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+            </marker>
+            <marker id="arr-br" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+            </marker>
+          </defs>
+        `;
+
+        visibleEdges.forEach((e) => {
+          const s = nodeMap.get(e.source);
+          const t = nodeMap.get(e.target);
+          if (!s || !t) return;
+          const isBr = e.branch_id !== "main";
+          const stroke = e.superseded ? "#94a3b8" : isBr ? "#7c3aed" : "#2b8bf2";
+          const dash = e.superseded ? 'stroke-dasharray="5 4"' : "";
+          const marker = e.superseded ? "url(#arr-sup)" : isBr ? "url(#arr-br)" : "url(#arr-active)";
+          const mx = (s.x + t.x) / 2;
+          const my = (s.y + t.y) / 2 - 8;
+          html += `
+            <g class="g-edge" data-eid="${e.id}" style="cursor:pointer;">
+              <line x1="${s.x}" y1="${s.y}" x2="${t.x}" y2="${t.y}" stroke="${stroke}" stroke-width="2" ${dash} marker-end="${marker}" />
+              <rect x="${mx - 42}" y="${my - 9}" width="84" height="17" rx="3" fill="#ffffff" stroke="${stroke}" stroke-width="0.8" />
+              <text x="${mx}" y="${my + 3}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="${stroke}">${e.relation}</text>
+            </g>
+          `;
+        });
+
+        visibleNodes.forEach((n) => {
+          const fill = n.branch_id !== "main" ? "#7c3aed" : n.type === "Decision" ? "#127c44" : "#2b8bf2";
+          html += `
+            <g class="g-node" data-nid="${n.id}" style="cursor:pointer;">
+              <circle cx="${n.x}" cy="${n.y}" r="22" fill="#ffffff" stroke="${fill}" stroke-width="3" />
+              <circle cx="${n.x}" cy="${n.y}" r="7" fill="${fill}" />
+              <text x="${n.x}" y="${n.y + 37}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0b0d12">${n.name}</text>
+            </g>
+          `;
+        });
+
+        svg.innerHTML = html;
+
+        svg.querySelectorAll(".g-node").forEach((el) => {
+          el.addEventListener("click", () => {
+            const node = state.nodes.find((n) => n.id === el.getAttribute("data-nid"));
+            if (node) inspectItem("Node", node);
+          });
+        });
+        svg.querySelectorAll(".g-edge").forEach((el) => {
+          el.addEventListener("click", () => {
+            const edge = state.edges.find((e) => e.id === el.getAttribute("data-eid"));
+            if (edge) inspectItem("Edge", edge);
+          });
+        });
+
+        document.getElementById("apiJsonDump").textContent = JSON.stringify(
+          { mode: state.mode, activeBranch: state.activeBranch, nodes: visibleNodes.length, edges: visibleEdges.length, sampleNodes: visibleNodes.slice(0, 6), sampleEdges: visibleEdges.slice(0, 6) },
+          null,
+          2
+        );
+      }
+
+      function inspectItem(kind, obj) {
+        const box = document.getElementById("inspectorBox");
+        const entries = Object.entries(obj).filter(([k]) => k !== "x" && k !== "y").slice(0, 6);
+        box.innerHTML = `
+          <div class="pane-title">${kind} Inspector · <span style="color:var(--blue);">${obj.name || obj.relation || obj.id}</span></div>
+          <div class="inspector-grid">
+            ${entries.map(([k, v]) => `<div class="ins-kv"><div class="ins-k">${k}</div><div class="ins-v">${v === null ? "null (active)" : String(v)}</div></div>`).join("")}
+          </div>
+        `;
+      }
+
+      /* ==================== QUERY & INGEST ==================== */
+      async function runAsk() {
+        const q = document.getElementById("askInput").value.trim();
+        const strategy = document.getElementById("askStrategy").value;
+        const asOfVal = document.getElementById("askAsOf").value;
+        const includeSup = document.getElementById("askIncludeSuperseded").checked;
+        if (!q) return;
+
+        const t0 = performance.now();
+        if (state.mode === "live") {
+          const payload = {
+            question: q,
+            strategy,
+            branch_id: state.activeBranch,
+            as_of: asOfVal ? `${asOfVal}T00:00:00Z` : null,
+            include_superseded: includeSup,
+          };
+          const res = await fetch(`${state.apiBase}/ask`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          }).then((r) => r.json());
+          const ms = (performance.now() - t0).toFixed(2);
+          document.getElementById("kpiLatency").textContent = ms;
+          document.getElementById("resStrategy").textContent = `live · ${res.strategy_used || strategy}`;
+          document.getElementById("resLatency").textContent = `${ms} ms`;
+          document.getElementById("resAnswer").textContent = res.answer || JSON.stringify(res);
+          document.getElementById("resTrace").innerHTML = (res.reasoning_trace || []).map((t) => `<div>• ${t}</div>`).join("");
+          return;
+        }
+
+        // In-Browser Sandbox Solver
+        const ql = q.toLowerCase();
+        const candidates = state.edges.filter((e) => {
+          const inBr = e.branch_id === "main" || e.branch_id === state.activeBranch;
+          if (!inBr) return false;
+          if (asOfVal) {
+            const vf = e.valid_from || "0000-01-01";
+            const vt = e.valid_to || "9999-12-31";
+            return vf <= asOfVal && asOfVal < vt;
+          }
+          return includeSup || !e.superseded;
+        });
+
+        const tokens = ql.split(/[\s؟?,!.]+/).filter((w) => w.length > 1);
+        const scored = candidates.map((e) => {
+          const src = state.nodes.find((n) => n.id === e.source)?.name || "";
+          const tgt = state.nodes.find((n) => n.id === e.target)?.name || "";
+          const hay = `${src} ${tgt} ${e.relation} ${e.text}`.toLowerCase();
+          let score = 0;
+          tokens.forEach((tok) => { if (hay.includes(tok)) score += 1; });
+          if (e.branch_id === state.activeBranch && state.activeBranch !== "main") score += 0.5;
+          return { e, score, src, tgt };
+        }).sort((a, b) => b.score - a.score);
+
+        // Multi-hop check
+        const top = scored[0];
+        let answer = "No matching fact in current branch/time window.";
+        const trace = [];
+        if (top && top.score > 0) {
+          const hop2 = candidates.find((e2) => e2.source === top.e.target && e2.id !== top.e.id);
+          if (hop2 && (ql.includes("director") || ql.includes("born") || ql.includes("why"))) {
+            const hop2Tgt = state.nodes.find((n) => n.id === hop2.target)?.name || "";
+            answer = `${top.e.text} → ${hop2.text} (Answer: ${hop2Tgt})`;
+            trace.push(`Hop 1: ${top.src} —[${top.e.relation}]→ ${top.tgt}`);
+            trace.push(`Hop 2: ${top.tgt} —[${hop2.relation}]→ ${hop2Tgt}`);
+          } else {
+            answer = top.e.text;
+            trace.push(`Matched [${top.e.branch_id}] ${top.src} —[${top.e.relation}]→ ${top.tgt}`);
+          }
+          if (asOfVal) trace.push(`Bi-Temporal Window: as_of=${asOfVal}`);
+        }
+        const ms = (performance.now() - t0).toFixed(3);
+        document.getElementById("kpiLatency").textContent = ms;
+        document.getElementById("resStrategy").textContent = `sandbox · ${strategy}`;
+        document.getElementById("resLatency").textContent = `${ms} ms`;
+        document.getElementById("resAnswer").textContent = answer;
+        document.getElementById("resTrace").innerHTML = trace.map((t) => `<div>• ${t}</div>`).join("");
+      }
+
+      async function runRemember() {
+        const text = document.getElementById("remText").value.trim();
+        const agent_id = document.getElementById("remAgent").value.trim() || "studio_agent";
+        const valid_from = document.getElementById("remValidFrom").value || "2026-06-15";
+        const namespace = document.getElementById("remNs").value.trim() || "default";
+        const visibility = document.getElementById("remVis").value;
+        if (!text) return;
+
+        if (state.mode === "live") {
+          const res = await fetch(`${state.apiBase}/remember`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              text, agent_id, namespace, branch_id: state.activeBranch,
+              visibility, valid_from: `${valid_from}T00:00:00Z`,
+            }),
+          }).then((r) => r.json());
+          document.getElementById("remOutput").textContent = JSON.stringify(res, null, 2);
+          await refreshLiveGraph();
+          return;
+        }
+
+        // Sandbox ingestion + contradiction resolution
+        const sId = `n_${Date.now()}_s`;
+        const tId = `n_${Date.now()}_t`;
+        let srcName = "Entity", tgtName = text, rel = "REMEMBERS";
+        const arMatch = text.match(/^(.+?)\s+(?:يعمل في|انتقل للعمل في|يستخدم)\s+(.+?)\.?$/);
+        const enMatch = text.match(/^(.+?)\s+(?:works at|uses|switched to)\s+(.+?)\.?$/i);
+        if (arMatch) { srcName = arMatch[1].trim(); tgtName = arMatch[2].trim(); rel = "WORKS_AT"; }
+        else if (enMatch) { srcName = enMatch[1].trim(); tgtName = enMatch[2].trim(); rel = "WORKS_AT"; }
+
+        let srcNode = state.nodes.find((n) => n.name === srcName);
+        if (!srcNode) { srcNode = { id: sId, name: srcName, type: "Entity", branch_id: state.activeBranch }; state.nodes.push(srcNode); }
+        let tgtNode = state.nodes.find((n) => n.name === tgtName);
+        if (!tgtNode) { tgtNode = { id: tId, name: tgtName, type: "Entity", branch_id: state.activeBranch }; state.nodes.push(tgtNode); }
+
+        let supersededCount = 0;
+        state.edges.forEach((e) => {
+          if (e.source === srcNode.id && e.relation === rel && e.branch_id === state.activeBranch && !e.superseded) {
+            e.superseded = true;
+            e.valid_to = valid_from;
+            supersededCount++;
+          }
+        });
+
+        const newEdge = {
+          id: `e_${Date.now()}`,
+          source: srcNode.id,
+          target: tgtNode.id,
+          relation: rel,
+          valid_from,
+          valid_to: null,
+          branch_id: state.activeBranch,
+          superseded: false,
+          text,
+        };
+        state.edges.push(newEdge);
+        layoutNodes();
+        renderAll();
+        document.getElementById("remOutput").textContent = JSON.stringify(
+          { status: "ingested", branch: state.activeBranch, edge: newEdge, edges_superseded: supersededCount },
+          null,
+          2
+        );
+      }
+
+      /* ==================== UI WIRING ==================== */
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(`rtab-${btn.dataset.rtab}`).classList.add("active");
+        });
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mode = "sandbox";
+          document.getElementById("connPill").classList.remove("live");
+          document.getElementById("connText").textContent = "Sandbox Engine (In-Browser)";
+          loadPreset(btn.dataset.preset);
+        });
+      });
+
+      document.querySelectorAll(".quick-q").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("askInput").value = btn.dataset.q;
+          document.getElementById("askAsOf").value = btn.dataset.asof || "";
+          runAsk();
+        });
+      });
+
+      document.getElementById("btnConnect").addEventListener("click", connectLiveServer);
+      document.getElementById("btnSandbox").addEventListener("click", () => {
+        state.mode = "sandbox";
+        document.getElementById("connPill").classList.remove("live");
+        document.getElementById("connText").textContent = "Sandbox Engine (In-Browser)";
+        loadPreset("bilingual");
+      });
+      document.getElementById("btnRefresh").addEventListener("click", () => {
+        if (state.mode === "live") refreshLiveGraph();
+        else renderAll();
+      });
+      document.getElementById("btnRelayout").addEventListener("click", () => { layoutNodes(); renderAll(); });
+      document.getElementById("chkShowSuperseded").addEventListener("change", renderAll);
+      document.getElementById("btnRunAsk").addEventListener("click", runAsk);
+      document.getElementById("btnRunRemember").addEventListener("click", runRemember);
+
+      document.getElementById("btnForkBranch").addEventListener("click", async () => {
+        const name = document.getElementById("newBranchName").value.trim();
+        if (!name || state.branches.includes(name)) return;
+        if (state.mode === "live") {
+          await fetch(`${state.apiBase}/branches/fork`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ branch_id: name, from_branch: state.activeBranch }),
+          });
+          state.activeBranch = name;
+          await refreshLiveGraph();
+        } else {
+          state.branches.push(name);
+          state.activeBranch = name;
+          renderAll();
+        }
+        document.getElementById("newBranchName").value = "";
+      });
+
+      document.getElementById("btnMergeBranch").addEventListener("click", async () => {
+        if (state.activeBranch === "main") return;
+        const br = state.activeBranch;
+        if (state.mode === "live") {
+          await fetch(`${state.apiBase}/branches/merge`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ branch_id: br, into: "main" }),
+          });
+          state.activeBranch = "main";
+          await refreshLiveGraph();
+        } else {
+          state.nodes.forEach((n) => { if (n.branch_id === br) n.branch_id = "main"; });
+          state.edges.forEach((e) => { if (e.branch_id === br) e.branch_id = "main"; });
+          state.branches = state.branches.filter((b) => b !== br);
+          state.activeBranch = "main";
+          renderAll();
+        }
+      });
+
+      document.getElementById("btnDiscardBranch").addEventListener("click", async () => {
+        if (state.activeBranch === "main") return;
+        const br = state.activeBranch;
+        if (state.mode === "live") {
+          await fetch(`${state.apiBase}/branches/discard`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ branch_id: br, purge_data: true }),
+          });
+          state.activeBranch = "main";
+          await refreshLiveGraph();
+        } else {
+          state.nodes = state.nodes.filter((n) => n.branch_id !== br);
+          state.edges = state.edges.filter((e) => e.branch_id !== br);
+          state.branches = state.branches.filter((b) => b !== br);
+          state.activeBranch = "main";
+          renderAll();
+        }
+      });
+
+      // Boot with Bilingual AR/EN + Time-Travel preset
+      loadPreset("bilingual");
+    })();
+  </script>
+</body>
+</html>

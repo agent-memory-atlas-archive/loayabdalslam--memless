@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from memless.core.db import MemlessDB
@@ -69,6 +72,22 @@ def create_app(db: MemlessDB | None = None, db_path: str = "memless.db") -> Fast
     )
     database = db or MemlessDB(db_path=db_path)
     app.state.db = database
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=False,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    @app.get("/studio")
+    def studio_ui() -> FileResponse:
+        root = Path(__file__).resolve().parent.parent.parent
+        studio_path = root / "landing" / "studio.html"
+        if not studio_path.exists():
+            raise HTTPException(status_code=404, detail="Memless Studio HTML not found")
+        return FileResponse(studio_path, media_type="text/html")
 
     @app.get("/health")
     def health() -> dict[str, str]:

@@ -102,6 +102,10 @@ def main(argv: list[str] | None = None) -> int:
     p_srv.add_argument("--host", default="127.0.0.1")
     p_srv.add_argument("--port", type=int, default=8080)
 
+    p_studio = sub.add_parser("studio", help="Launch Memless Studio IDE + FastAPI server")
+    p_studio.add_argument("--host", default="127.0.0.1")
+    p_studio.add_argument("--port", type=int, default=8080)
+
     sub.add_parser("mcp", help="Run MCP server over stdio")
 
     args = parser.parse_args(argv)
@@ -156,8 +160,10 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(db.stats(), ensure_ascii=False, indent=2))
         return 0
 
-    if args.command == "serve":
+    if args.command in ("serve", "studio"):
         app = create_app(db=db)
+        if args.command == "studio":
+            print(f"Memless Studio running at http://{args.host}:{args.port}/studio")
         uvicorn.run(app, host=args.host, port=args.port)
         return 0
 
