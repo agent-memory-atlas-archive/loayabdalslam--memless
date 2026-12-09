@@ -1,11 +1,27 @@
-<p align="center">
-  <img src="assets/memless-logo.svg" alt="Memless Logo" width="116" height="116" />
+<img width="128" height="128" alt="memless-logo" src="https://github.com/user-attachments/assets/8e3f2308-32db-4150-862c-1716b2590f43" /><p align="center">
+  ![Up<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Subtle cyan dashed temporal arc connecting top nodes -->
+  <path d="M34 46 Q64 26 94 46" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <!-- Top-left indigo node -->
+  <circle cx="34" cy="46" r="10" fill="#818CF8"/>
+  <!-- Top-right violet node -->
+  <circle cx="94" cy="46" r="10" fill="#C084FC"/>
+  <!-- Center luminous ring node -->
+  <circle cx="64" cy="68" r="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="5"/>
+  <!-- Bottom-left cyan node -->
+  <circle cx="34" cy="92" r="9" fill="#38BDF8"/>
+  <!-- Bottom-right cyan node -->
+  <circle cx="94" cy="92" r="9" fill="#38BDF8"/>
+</svg>
+loading memless-logo.svg…]()
+
 </p>
 
 <h1 align="center">Memless</h1>
 <p align="center">
   <strong>Hyper-Compressed, Rust-Powered Agentic Graph Database with Natural Language Querying</strong>
-</p>
+</p><img width="2880" height="2040" alt="screenshot-hero" src="https://github.com/user-attachments/assets/eacef855-7ef0-4dd6-a8a3-d0745cc1f248" />
+
 
 <p align="center">
   <a href="https://pypi.org/project/memless/"><img src="https://img.shields.io/badge/PyPI-pip_install_memless-3776AB?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI" /></a>
@@ -26,7 +42,8 @@
 
 <p align="center">
   <a href="https://memless.racore.xyz/">
-    <img src="assets/screenshot-hero.png" alt="Memless Website Preview" width="100%" />
+<img width="2880" height="2040" alt="screenshot-hero" src="https://github.com/user-attachments/assets/507f2622-2ae0-4c9b-8c6e-97fc75cd8cca" />
+
   </a>
 </p>
 
@@ -53,7 +70,6 @@ pip install memless
 
 # Or run immediately with uvx:
 uvx memless demo      # Live bilingual (AR/EN) + time-travel + provenance demo
-uvx memless docs      # Launch Landing Page & /docs locally at http://127.0.0.1:8000
 uvx memless serve     # Start FastAPI REST server at http://127.0.0.1:8080
 uvx memless mcp       # Start native MCP stdio server for Claude / Cursor / Antigravity
 ```
@@ -71,7 +87,8 @@ uv run pytest -v
 
 <p align="center">
   <a href="https://memless.racore.xyz/#benchmarks">
-    <img src="assets/screenshot-benchmarks.png" alt="Memless Benchmarks Dashboard Screenshot" width="100%" />
+    <img width="2880" height="2040" alt="screenshot-benchmarks" src="https://github.com/user-attachments/assets/c190986e-0da8-4e32-9552-cd560676837f" />
+
   </a>
 </p>
 
@@ -147,7 +164,7 @@ flowchart TD
 
 ## Author & Labs
 
-Built by **Loaii abdalslam** at **Racore Labs**.
+Built by **Loaii abdalslam** at **Racore.xyz Labs**.
 
 - Email: `hi@racore.xyz` · `loaiabdalslam@gmail.com`
 - Website: [memless.racore.xyz](https://memless.racore.xyz/)
