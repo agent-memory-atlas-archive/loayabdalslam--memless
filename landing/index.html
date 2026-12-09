@@ -4040,6 +4040,15 @@ uv run memless --db agent.wal mcp</pre>
         const rows = Array.from(card.querySelectorAll(".race-row"));
         if (!rows.length) return;
 
+        const cardHeaderText = (
+          (card.querySelector(".race-title")?.textContent || "") +
+          " " +
+          (card.querySelector(".race-sub")?.textContent || "")
+        ).toLowerCase();
+        const isLowerBetterCard =
+          cardHeaderText.includes("lower is faster") ||
+          cardHeaderText.includes("lower is better");
+
         const items = rows.map((row) => {
           const leftEl = row.querySelector(".race-meta-left");
           const valEl = row.querySelector(".race-meta .mono, .race-meta > span:last-child");
@@ -4052,13 +4061,28 @@ uv run memless --db agent.wal mcp</pre>
           const labelText = (leftEl ? leftEl.textContent : "").trim();
           const valHtml = valEl ? valEl.innerHTML : "";
           const valText = (valEl ? valEl.textContent : "").trim();
-          return { wPct, isPrimary, isAccent, iconHtml, labelText, valHtml, valText };
+          // Parse first numeric value for accurate Lower-is-Better comparison
+          const numMatch = valText.replace(/,/g, "").match(/[\d.]+/);
+          const numVal = numMatch ? parseFloat(numMatch[0]) : wPct;
+          const rowLowerBetter =
+            isLowerBetterCard ||
+            /\b(ms|µs|us|mb|bytes|b\/edge)\b/i.test(valText);
+          return { wPct, numVal, rowLowerBetter, isPrimary, isAccent, iconHtml, labelText, valHtml, valText };
         });
 
-        // Rank top 3 by bar height percentage (primary/highest first)
+        // Rank top 3 accurately:
+        // - On Lower-is-Better cards, smallest numeric value wins #1!
+        // - On mixed-unit cards, primary winning rows or highest % / speed win.
         const ranked = items
-          .map((it, idx) => ({ idx, score: it.wPct + (it.isPrimary ? 0.01 : 0) }))
-          .sort((a, b) => b.score - a.score);
+          .map((it, idx) => {
+            if (isLowerBetterCard) {
+              return { idx, sortKey: -it.numVal + (it.isPrimary ? 1e-6 : 0) };
+            }
+            const merit = it.rowLowerBetter ? (100 / Math.max(it.numVal, 0.0001)) : it.wPct;
+            return { idx, sortKey: (it.isPrimary ? 1000 : 0) + merit };
+          })
+          .sort((a, b) => b.sortKey - a.sortKey);
+
         const rankMap = {};
         ranked.slice(0, 3).forEach((r, pos) => { rankMap[r.idx] = pos + 1; });
 
