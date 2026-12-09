@@ -1,0 +1,40 @@
+{
+  "dataset": "Hugging Face — xiaowu0162/longmemeval (ALL 479 answerable conversations)",
+  "runner": "Antigravity CLI (agy — gemini-4-hydrogen-low)",
+  "retrieval_config": "RustMemoryPalace Session-Diverse (top_k=24, max_per_session=4)",
+  "questions_evaluated": 479,
+  "answered_count": 479,
+  "judged_count": 479,
+  "memless_antigravity_e2e": {
+    "llm_judge_accuracy_pct": 92.1,
+    "avg_est_context_tokens": 2886.2,
+    "retrieval_p50_ms": 0.0201,
+    "retrieval_p95_ms": 0.0337
+  },
+  "per_category_accuracy": {
+    "knowledge-update": {
+      "count": 72,
+      "memless_accuracy_pct": 98.6
+    },
+    "multi-session": {
+      "count": 125,
+      "memless_accuracy_pct": 88.8
+    },
+    "single-session-assistant": {
+      "count": 56,
+      "memless_accuracy_pct": 82.1
+    },
+    "single-session-preference": {
+      "count": 30,
+      "memless_accuracy_pct": 90.0
+    },
+    "single-session-user": {
+      "count": 64,
+      "memless_accuracy_pct": 98.4
+    },
+    "temporal-reasoning": {
+      "count": 132,
+      "memless_accuracy_pct": 93.2
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "longmemeval_e2e_deepseek": {
+    "dataset": "Hugging Face — xiaowu0162/longmemeval (ALL 479 answerable conversations)",
+    "model": "deepseek-chat",
+    "questions_evaluated": 479,
+    "memless_e2e": {
+      "llm_judge_accuracy_pct": 71.4,
+      "avg_prompt_tokens": 1090.3,
+      "retrieval_p50_ms": 0.028,
+      "e2e_p50_ms": 676.8
+    },
+    "vector_rag_e2e": {
+      "llm_judge_accuracy_pct": 70.8,
+      "avg_prompt_tokens": 975.6,
+      "retrieval_p50_ms": 0.1266,
+      "e2e_p50_ms": 709.1
+    },
+    "per_category_accuracy": {
+      "knowledge-update": {
+        "count": 72,
+        "memless_accuracy_pct": 87.5,
+        "vector_rag_accuracy_pct": 86.1
+      },
+      "multi-session": {
+        "count": 125,
+        "memless_accuracy_pct": 47.2,
+        "vector_rag_accuracy_pct": 55.2
+      },
+      "single-session-assistant": {
+        "count": 56,
+        "memless_accuracy_pct": 76.8,
+        "vector_rag_accuracy_pct": 73.2
+      },
+      "single-session-preference": {
+        "count": 30,
+        "memless_accuracy_pct": 63.3,
+        "vector_rag_accuracy_pct": 46.7
+      },
+      "single-session-user": {
+        "count": 64,
+        "memless_accuracy_pct": 98.4,
+        "vector_rag_accuracy_pct": 96.9
+      },
+      "temporal-reasoning": {
+        "count": 132,
+        "memless_accuracy_pct": 72.0,
+        "vector_rag_accuracy_pct": 68.9
+      }
+    }
+  },
+  "hotpotqa_e2e_deepseek": {
+    "dataset": "Hugging Face — hotpotqa/hotpot_qa (ALL 1000 validation multi-hop questions)",
+    "model": "deepseek-chat",
+    "questions_evaluated": 1000,
+    "memless_e2e": {
+      "llm_judge_accuracy_pct": 86.7,
+      "answer_f1_pct": 57.0,
+      "exact_match_pct": 36.1,
+      "avg_prompt_tokens": 775.9,
+      "retrieval_p50_ms": 0.0578
+    },
+    "vector_rag_e2e": {
+      "llm_judge_accuracy_pct": 68.1,
+      "answer_f1_pct": 43.0,
+      "exact_match_pct": 25.9,
+      "avg_prompt_tokens": 750.8,
+      "retrieval_p50_ms": 0.1623
+    }
+  }
+}

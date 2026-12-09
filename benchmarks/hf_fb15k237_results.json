@@ -1,0 +1,79 @@
+{
+  "dataset": {
+    "source": "Hugging Face — KGraph/FB15k-237",
+    "url": "https://huggingface.co/datasets/KGraph/FB15k-237",
+    "entities": 14541,
+    "relations": 237,
+    "triples": 310116
+  },
+  "graph_benchmark": {
+    "memless_compressed_csr": {
+      "ingest_and_compress_ms": 41.73,
+      "edges_per_sec": 7431684.0,
+      "disk_size_mb": 2.39,
+      "bytes_per_edge": 8.08,
+      "bfs_2hop_p50_ms": 0.007,
+      "shortest_path_p50_ms": 0.721,
+      "time_travel_disk_seek_p50_ms": 0.029
+    },
+    "memless_sharded_rust": {
+      "num_shards": 16,
+      "ingest_and_compact_ms": 45.68,
+      "edges_per_sec": 6789206.1,
+      "disk_size_mb": 11.94,
+      "bytes_per_edge": 40.38,
+      "bfs_2hop_p50_ms": 0.006,
+      "shortest_path_p50_ms": 0.427,
+      "time_travel_ram_p50_ms": 0.0005
+    },
+    "duckdb_sql": {
+      "ingest_ms": 115.53,
+      "edges_per_sec": 2684343.2,
+      "disk_size_mb": 8.01,
+      "bytes_per_edge": 27.09,
+      "bfs_2hop_p50_ms": 7.213,
+      "shortest_path_p50_ms": 11.199,
+      "time_travel_p50_ms": 1.222
+    },
+    "networkx_ram_only": {
+      "ingest_ms": 659.53,
+      "edges_per_sec": 470210.1,
+      "disk_size_mb": 0.0,
+      "bfs_2hop_p50_ms": 0.195,
+      "shortest_path_p50_ms": 0.072,
+      "time_travel_p50_ms": 0.0124
+    },
+    "memless_1bit_binary_vectors": {
+      "num_entities": 14541,
+      "build_ms": 0.19,
+      "memory_mb_1bit": 0.55,
+      "popcnt_top10_p50_ms": 0.045
+    }
+  },
+  "agentic_nl_qa": {
+    "sample_fb15k237_entities": [
+      "Dominican Republic",
+      "Republic",
+      "Mighty Morphin Power Rangers",
+      "Wendee Lee",
+      "Drama",
+      "American History X"
+    ],
+    "memless_accuracy": "8/8 (100.0%)",
+    "vector_rag_accuracy": "1/8 (12.5%)",
+    "memless_avg_ms": 2.73,
+    "vector_rag_avg_ms": 0.15
+  },
+  "distributed_cluster_3node": {
+    "nodes": 3,
+    "replication_factor": 2,
+    "stress_test": {
+      "cluster_ops_per_sec": 8065.0,
+      "concurrent_threads": 16,
+      "distinct_agent_ops": 8000,
+      "elapsed_ms": 1983.97,
+      "total_rpcs_completed": 16000,
+      "virtual_agent_id_space": "1,000,000,000,000 (1 Trillion)"
+    }
+  }
+}

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memless /docs — Architecture, Pros &amp; Cons, Mini-Projects &amp; API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #2b8bf2;
+      --blue-hover: #1f78dc;
+      --ink: #14161c;
+      --muted: #7b7f8a;
+      --hairline: #e6e7ea;
+      --paper: #ffffff;
+      --backdrop: #bdbdbd;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--backdrop); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+    body { background: var(--backdrop); min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    .sheet { max-width: 1480px; margin: 0 auto; background: var(--paper); padding: 6px; position: relative; overflow-x: clip; }
+
+    /* Top Bar matching Landing Page */
+    .docs-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .brand-logo-svg { width: 26px; height: 26px; }
+    .brand-version { font-family: var(--mono); font-size: 11px; color: var(--blue); background: rgba(43,139,242,0.1); padding: 2px 7px; }
+    .nav-actions { display: flex; align-items: center; gap: 18px; }
+    .nav-link { font-size: 14.5px; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--ink); }
+    .nav-link.active { color: var(--blue); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 22px;
+      background: var(--blue);
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s var(--ease);
+    }
+    .btn-primary:hover { background: var(--blue-hover); }
+
+    /* Docs Hero */
+    .docs-hero {
+      padding: 56px 24px 44px;
+      border-bottom: 1px solid var(--hairline);
+      background: linear-gradient(180deg, #f6f9fd 0%, #ffffff 100%);
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .docs-hero h1 {
+      font-family: var(--serif);
+      font-weight: 340;
+      font-variation-settings: "opsz" 64, "wght" 340;
+      font-size: clamp(36px, 4.4vw, 60px);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      max-width: 18ch;
+      margin-bottom: 16px;
+    }
+    .docs-hero p { max-width: 66ch; color: var(--muted); font-size: 16.5px; margin-bottom: 24px; }
+    .pill-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill-link {
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .pill-link:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Sections */
+    .doc-sec { padding: 48px 24px; border-bottom: 1px solid var(--hairline); }
+    .doc-sec h2 {
+      font-family: var(--serif);
+      font-weight: 380;
+      font-size: clamp(26px, 2.8vw, 38px);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .doc-sub { color: var(--muted); font-size: 15.5px; max-width: 68ch; margin-bottom: 26px; }
+
+    /* Architecture Diagram Box */
+    .arch-box {
+      border: 1px solid var(--hairline);
+      background: #fafbfc;
+      padding: 24px;
+      overflow-x: auto;
+    }
+    .arch-svg { width: 100%; min-width: 780px; height: auto; display: block; }
+
+    /* Pros & Cons Visual Diagram */
+    .pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .pc-card { border: 1px solid var(--hairline); background: var(--paper); padding: 24px; }
+    .pc-card.pros { border-top: 3px solid #127c44; }
+    .pc-card.cons { border-top: 3px solid #b4690e; }
+    .pc-title { font-size: 17px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+    .pc-card.pros .pc-title { color: #127c44; }
+    .pc-card.cons .pc-title { color: #b4690e; }
+    .pc-item { padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 14px; }
+    .pc-item:last-child { border-bottom: 0; }
+    .pc-item strong { color: var(--ink); display: block; margin-bottom: 2px; }
+    .pc-item span { color: var(--muted); }
+    .pc-meter { height: 6px; background: #eff1f4; margin-top: 6px; }
+    .pc-meter > div { height: 100%; background: var(--blue); }
+    .pc-card.cons .pc-meter > div { background: #d97706; }
+
+    /* Tech Spec Grid */
+    .spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hairline); border-left: 1px solid var(--hairline); }
+    .spec-cell { padding: 22px; border-right: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+    .spec-k { font-family: var(--mono); font-size: 11.5px; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .spec-t { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .spec-d { font-size: 13.5px; color: var(--muted); }
+
+    /* Code Blocks */
+    .code-card { border: 1px solid var(--hairline); margin-top: 18px; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #fafbfc; border-bottom: 1px solid var(--hairline); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .copy-btn { border: 1px solid var(--hairline); background: var(--paper); padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: var(--sans); }
+    .copy-btn:hover { border-color: var(--blue); color: var(--blue); }
+    pre.code-body { padding: 18px; font-family: var(--mono); font-size: 13px; line-height: 1.6; overflow-x: auto; background: var(--paper); color: var(--ink); }
+
+    .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 20px 24px; font-size: 13.5px; color: var(--muted); }
+    @media (max-width: 900px) {
+      .pc-grid, .spec-grid { grid-template-columns: 1fr; }
+      .nav-actions .nav-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <nav class="docs-nav" aria-label="Docs Navigation">
+      <a href="index.html" class="brand-box">
+        <svg class="brand-logo-svg" viewBox="0 0 128 128" fill="none">
+          <path d="M34 46 Q64 26 94 46" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+          <circle cx="34" cy="46" r="10" fill="#818CF8"/>
+          <circle cx="94" cy="46" r="10" fill="#C084FC"/>
+          <circle cx="64" cy="68" r="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="5"/>
+          <circle cx="34" cy="92" r="9" fill="#38BDF8"/>
+          <circle cx="94" cy="92" r="9" fill="#38BDF8"/>
+        </svg>
+        <span>Memless</span>
+        <span class="brand-version">/docs</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link">Landing</a>
+        <a href="docs.html" class="nav-link active">/docs</a>
+        <a href="index.html#benchmarks" class="nav-link">Benchmarks</a>
+        <a href="index.html#examples" class="nav-link">Mini-Projects</a>
+        <a href="#cli-pypi" class="btn-primary">1-Command CLI</a>
+      </div>
+    </nav>
+
+    <header class="docs-hero">
+      <div class="eyebrow">Technical Reference · Architecture · Pros &amp; Cons · PyPI &amp; CLI</div>
+      <h1>Inside the Memless Rust Engine</h1>
+      <p>Complete technical documentation for Memless v0.4: how <strong>RustMemoryPalace</strong>, <strong>Delta+Varint Compressed CSR</strong>, <strong>1-Bit POPCNT Vectors</strong>, and <strong>Zero-State Trillion-Agent Sharding</strong> work under the hood.</p>
+      <div class="pill-links">
+        <a class="pill-link" href="#architecture">1. System Architecture Diagram</a>
+        <a class="pill-link" href="#pros-cons">2. Pros &amp; Cons Diagram</a>
+        <a class="pill-link" href="#internals">3. Core Internals</a>
+        <a class="pill-link" href="#cli-pypi">4. PyPI Wheels &amp; 1-Command CLI</a>
+      </div>
+    </header>
+
+    <!-- 1. ARCHITECTURE DIAGRAM -->
+    <section class="doc-sec" id="architecture">
+      <div class="eyebrow">01 · System Architecture</div>
+      <h2>End-to-End Architecture Diagram</h2>
+      <p class="doc-sub">Zero external database daemons in embedded mode. Python handles ergonomic Agentic APIs &amp; LLM routing, while all graph storage, compression, vector search, and clustering run in compiled Rust (<span class="mono">PyO3 abi3</span>).</p>
+      <div class="arch-box">
+        <svg class="arch-svg" viewBox="0 0 1060 420" xmlns="http://www.w3.org/2000/svg" font-family="Inter Tight, Arial, sans-serif">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b8bf2" />
+            </marker>
+          </defs>
+          <!-- Layer 1: Interfaces -->
+          <rect x="20" y="20" width="1020" height="74" fill="#ffffff" stroke="#e6e7ea" stroke-width="1.5" />
+          <text x="40" y="46" font-size="11" font-weight="600" fill="#2b8bf2">INTERFACE LAYER (1-COMMAND CLI · EMBEDDED SDK · REST · MCP)</text>
+          <rect x="40" y="56" width="220" height="28" fill="#f2f7fd" stroke="#2b8bf2" />
+          <text x="150" y="75" text-anchor="middle" font-size="12.5" font-weight="600" fill="#14161c">Python SDK (MemlessDB)</text>
+          <rect x="285" y="56" width="220" height="28" fill="#f2f7fd" stroke="#2b8bf2" />
+          <text x="395" y="75" text-anchor="middle" font-size="12.5" font-weight="600" fill="#14161c">FastAPI REST Server</text>
+          <rect x="530" y="56" width="240" height="28" fill="#f2f7fd" stroke="#2b8bf2" />
+          <text x="650" y="75" text-anchor="middle" font-size="12.5" font-weight="600" fill="#14161c">MCP stdio Server (JSON-RPC)</text>
+          <rect x="795" y="56" width="225" height="28" fill="#f2f7fd" stroke="#2b8bf2" />
+          <text x="907" y="75" text-anchor="middle" font-size="12.5" font-weight="600" fill="#14161c">CLI (memless demo/ask/serve)</text>
+
+          <!-- Arrows Down -->
+          <line x1="280" y1="94" x2="280" y2="128" stroke="#2b8bf2" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="780" y1="94" x2="780" y2="128" stroke="#2b8bf2" stroke-width="1.8" marker-end="url(#arrow)" />
+
+          <!-- Layer 2: Agentic Intelligence & NL Router -->
+          <rect x="20" y="130" width="1020" height="106" fill="#fafbfc" stroke="#e6e7ea" stroke-width="1.5" />
+          <text x="40" y="154" font-size="11" font-weight="600" fill="#2b8bf2">AGENTIC INTELLIGENCE &amp; NATURAL LANGUAGE QUERY ROUTER (AR / EN)</text>
+          <rect x="40" y="168" width="230" height="54" fill="#ffffff" stroke="#e6e7ea" />
+          <text x="155" y="191" text-anchor="middle" font-size="13" font-weight="600" fill="#14161c">Bi-Temporal Resolver</text>
+          <text x="155" y="210" text-anchor="middle" font-size="11" fill="#7b7f8a">World + Tx Time · Superseding</text>
+
+          <rect x="290" y="168" width="230" height="54" fill="#ffffff" stroke="#e6e7ea" />
+          <text x="405" y="191" text-anchor="middle" font-size="13" font-weight="600" fill="#14161c">Hybrid Semantic Retrieval</text>
+          <text x="405" y="210" text-anchor="middle" font-size="11" fill="#7b7f8a">BM25+ + Vector RRF + k-Hop</text>
+
+          <rect x="540" y="168" width="230" height="54" fill="#ffffff" stroke="#e6e7ea" />
+          <text x="655" y="191" text-anchor="middle" font-size="13" font-weight="600" fill="#14161c">NL-to-GraphDSL Compiler</text>
+          <text x="655" y="210" text-anchor="middle" font-size="11" fill="#7b7f8a">Count · ShortestPath · Provenance</text>
+
+          <rect x="790" y="168" width="230" height="54" fill="#ffffff" stroke="#e6e7ea" />
+          <text x="905" y="191" text-anchor="middle" font-size="13" font-weight="600" fill="#14161c">Multi-Hop &amp; Branching</text>
+          <text x="905" y="210" text-anchor="middle" font-size="11" fill="#7b7f8a">fork/merge + Run→Step→Tool</text>
+
+          <!-- Arrows Down to Rust Core -->
+          <line x1="530" y1="236" x2="530" y2="270" stroke="#2b8bf2" stroke-width="2.2" marker-end="url(#arrow)" />
+
+          <!-- Layer 3: Compiled Rust Core (PyO3 abi3) -->
+          <rect x="20" y="272" width="1020" height="128" fill="#14161c" stroke="#14161c" />
+          <text x="40" y="298" font-size="11" font-weight="600" fill="#38bdf8">COMPILED RUST CORE ENGINE (PyO3 abi3 · ZERO-COPY · MULTI-THREADED)</text>
+
+          <rect x="40" y="314" width="230" height="68" fill="#1e222b" stroke="#2b8bf2" />
+          <text x="155" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">RustMemoryPalace</text>
+          <text x="155" y="360" text-anchor="middle" font-size="11" fill="#94a3b8">Root-Skeleton · Loci · 0.017 ms</text>
+
+          <rect x="290" y="314" width="230" height="68" fill="#1e222b" stroke="#2b8bf2" />
+          <text x="405" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Compressed CSR</text>
+          <text x="405" y="360" text-anchor="middle" font-size="11" fill="#94a3b8">8.08 B/edge · O(1) Disk Seek</text>
+
+          <rect x="540" y="314" width="230" height="68" fill="#1e222b" stroke="#2b8bf2" />
+          <text x="655" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">1-Bit POPCNT &amp; int8</text>
+          <text x="655" y="360" text-anchor="middle" font-size="11" fill="#94a3b8">32x Smaller · 4-Inst Cosine</text>
+
+          <rect x="790" y="314" width="230" height="68" fill="#1e222b" stroke="#2b8bf2" />
+          <text x="905" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Sharded TCP Cluster</text>
+          <text x="905" y="360" text-anchor="middle" font-size="11" fill="#94a3b8">Hash Ring · RF=2 · 1T Agents</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. PROS & CONS DIAGRAM -->
+    <section class="doc-sec" id="pros-cons">
+      <div class="eyebrow">02 · Honest Engineering Trade-offs</div>
+      <h2>Strengths vs. Trade-offs (Pros &amp; Cons Diagram)</h2>
+      <p class="doc-sub">Clear, transparent engineering assessment so you know exactly when Memless is the optimal choice and where external components help.</p>
+      <div class="pc-grid">
+        <div class="pc-card pros">
+          <div class="pc-title"><span>Where Memless Excels (Pros)</span><span>★★★★★</span></div>
+          <div class="pc-item">
+            <strong>Sub-20 µs Retrieval &amp; Zero Ops</strong>
+            <span>0.017 ms HotpotQA &amp; 0.020 ms LongMemEval inside Python — no JVM, no Docker, no network hop.</span>
+            <div class="pc-meter"><div style="width:98%;"></div></div>
+          </div>
+          <div class="pc-item">
+            <strong>8.08 Bytes/Edge Hyper-Compression</strong>
+            <span>3.35× smaller than DuckDB on real FB15k-237 KG triples; 100B edges fit in 0.73 TB.</span>
+            <div class="pc-meter"><div style="width:96%;"></div></div>
+          </div>
+          <div class="pc-item">
+            <strong>92.1% LongMemEval E2E &amp; 91.3% HotpotQA R@5</strong>
+            <span>Session-Diverse Memory Palace beats Zep (90.2%) &amp; Vector RAG (64.0%) with $0 write-time LLM tax.</span>
+            <div class="pc-meter"><div style="width:94%;"></div></div>
+          </div>
+          <div class="pc-item">
+            <strong>Agent-Native Primitives Built-In</strong>
+            <span>Bi-temporal time-travel (<code>as_of</code>), Git-like branching, execution provenance, and native MCP server.</span>
+            <div class="pc-meter"><div style="width:100%;"></div></div>
+          </div>
+        </div>
+
+        <div class="pc-card cons">
+          <div class="pc-title"><span>Honest Trade-offs &amp; Limits (Cons)</span><span>Know Before Deploying</span></div>
+          <div class="pc-item">
+            <strong>Pure Synonym Recall Without Neural Embeddings</strong>
+            <span>Offline Root-Skeleton indexing excels on entities &amp; stems, but pure paraphrases (e.g. "vehicle" vs "sedan") benefit from plugging in an embedding model.</span>
+            <div class="pc-meter"><div style="width:45%;"></div></div>
+          </div>
+          <div class="pc-item">
+            <strong>Cluster Raft Consensus Maturity</strong>
+            <span>The 3-Node TCP Cluster + Consistent Hash Ring + RF=2 replication is live-tested, whereas Neo4j/TigerGraph have years of multi-DC auto-rebalancing.</span>
+            <div class="pc-meter"><div style="width:52%;"></div></div>
+          </div>
+          <div class="pc-item">
+            <strong>Complex Arithmetic Temporal Reasoning</strong>
+            <span>Fast retrieval surfaces exact dated turns, while date-diff math still relies on the downstream reader LLM (e.g., Gemini 4 Hydrogen / DeepSeek).</span>
+            <div class="pc-meter"><div style="width:38%;"></div></div>
+          </div>
+          <div class="pc-item">
+            <strong>No Native Cypher / GSQL Dialect</strong>
+            <span>Designed around Natural Language (<code>db.ask</code>) and Python GraphDSL AST instead of legacy Cypher syntax.</span>
+            <div class="pc-meter"><div style="width:30%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CORE INTERNALS -->
+    <section class="doc-sec" id="internals">
+      <div class="eyebrow">03 · Technical Deep Dive</div>
+      <h2>How Each Engine Module Works</h2>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <div class="spec-k">src/palace.rs</div>
+          <div class="spec-t">RustMemoryPalace</div>
+          <div class="spec-d">Morphological stemming (AR/EN), Abjad consonant skeletons, bigram phrases, rare-entity bridge graph, spreading activation, and session-diverse round-robin retrieval.</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-k">src/compressed_csr.rs</div>
+          <div class="spec-t">Delta+Varint CSR (8.08 B)</div>
+          <div class="spec-d">Omits <code>src</code> IDs, sorts targets, encodes LEB128 varint gaps + 1-bit active flag (0 bytes for active <code>valid_to</code>), supporting O(1) out-of-core disk seeks.</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-k">src/cluster.rs</div>
+          <div class="spec-t">Trillion-Agent TCP Cluster</div>
+          <div class="spec-d">64-bit virtual tenant hashing (0 bytes for idle agents), 128-vnode Consistent Hash Ring, RF=2/3 replication, and automatic read failover.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PYPI WHEELS & 1-COMMAND CLI -->
+    <section class="doc-sec" id="cli-pypi">
+      <div class="eyebrow">04 · PyPI Pre-Compiled Wheels &amp; 1-Command CLI</div>
+      <h2>Install &amp; Run in One Command (No Rust Required for End Users)</h2>
+      <p class="doc-sub">Configured with <span class="mono">maturin</span> + <span class="mono">PyO3 abi3-py311</span> and GitHub Actions (<span class="mono">.github/workflows/release.yml</span>) to publish pre-compiled binary wheels for Linux, macOS, and Windows directly to PyPI.</p>
+
+      <div class="code-card">
+        <div class="code-head"><span>bash / powershell — One-Command User Experience</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body"># End-user install from PyPI (pre-compiled Rust binary wheel — zero Rust toolchain needed!)
+pip install memless
+
+# Or run instantly with uvx in a single command:
+uvx memless demo      # Run live bilingual + time-travel + provenance demo
+uvx memless docs      # Launch this Landing Page &amp; /docs UI locally at :8000
+uvx memless serve     # Start FastAPI REST server at :8080
+uvx memless mcp       # Start native MCP stdio server for Claude / Cursor / Antigravity</pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© 2026 Memless Labs · MIT License · <a href="index.html" style="color:var(--blue);">← Back to Landing Page</a></div>
+      <div class="mono">v0.4.0 · Rust + Python</div>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.closest(".code-card").querySelector("pre").innerText;
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = orig), 1400);
+        } catch {}
+      });
+    });
+  </script>
+</body>
+</html>

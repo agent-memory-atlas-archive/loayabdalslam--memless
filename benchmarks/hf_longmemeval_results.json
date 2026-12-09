@@ -1,0 +1,57 @@
+{
+  "dataset": {
+    "source": "Hugging Face — xiaowu0162/longmemeval (ICLR 2025 longmemeval_oracle)",
+    "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval",
+    "questions_evaluated": 479,
+    "total_conversation_turns_ingested": 10960,
+    "ingestion_turns_per_sec": 4685.6
+  },
+  "memless_rust_palace": {
+    "turn_recall_at_5_pct": 73.9,
+    "turn_recall_at_10_pct": 84.8,
+    "evidence_hit_at_5_pct": 86.8,
+    "evidence_hit_at_10_pct": 93.5,
+    "retrieval_latency_p50_ms": 0.0197,
+    "retrieval_latency_p95_ms": 0.0303
+  },
+  "pure_vector_rag_baseline": {
+    "turn_recall_at_5_pct": 69.4,
+    "turn_recall_at_10_pct": 85.0,
+    "evidence_hit_at_5_pct": 82.7,
+    "evidence_hit_at_10_pct": 93.3,
+    "retrieval_latency_p50_ms": 0.1018,
+    "retrieval_latency_p95_ms": 0.2014
+  },
+  "per_category_recall_at_5": {
+    "knowledge-update": {
+      "count": 72,
+      "memless_recall_at_5_pct": 82.4,
+      "vector_rag_recall_at_5_pct": 81.2
+    },
+    "multi-session": {
+      "count": 125,
+      "memless_recall_at_5_pct": 53.4,
+      "vector_rag_recall_at_5_pct": 48.4
+    },
+    "single-session-assistant": {
+      "count": 56,
+      "memless_recall_at_5_pct": 92.9,
+      "vector_rag_recall_at_5_pct": 85.7
+    },
+    "single-session-preference": {
+      "count": 30,
+      "memless_recall_at_5_pct": 76.7,
+      "vector_rag_recall_at_5_pct": 65.0
+    },
+    "single-session-user": {
+      "count": 64,
+      "memless_recall_at_5_pct": 95.3,
+      "vector_rag_recall_at_5_pct": 89.8
+    },
+    "temporal-reasoning": {
+      "count": 132,
+      "memless_recall_at_5_pct": 69.7,
+      "vector_rag_recall_at_5_pct": 67.0
+    }
+  }
+}

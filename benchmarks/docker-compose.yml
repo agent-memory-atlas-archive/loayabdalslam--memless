@@ -1,0 +1,51 @@
+# Spin up the self-hostable Graph Databases from Integrate.io's
+# "Best Graph Databases for AI Agents" list for live head-to-head benchmarking:
+#   docker compose -f benchmarks/docker-compose.yml up -d
+#
+# Note: HydraDB and Amazon Neptune are cloud-only managed services (configure via env vars).
+# TigerGraph requires >= 8GB RAM and an Enterprise/Community image; uncomment below if needed.
+
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: memless_bench_neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/memlessbench
+      - NEO4J_server_memory_heap_max__size=1G
+
+  memgraph:
+    image: memgraph/memgraph:latest
+    container_name: memless_bench_memgraph
+    ports:
+      - "7688:7687"
+
+  falkordb:
+    image: falkordb/falkordb:latest
+    container_name: memless_bench_falkordb
+    ports:
+      - "6379:6379"
+
+  arangodb:
+    image: arangodb:3.12
+    container_name: memless_bench_arangodb
+    ports:
+      - "8529:8529"
+    environment:
+      - ARANGO_ROOT_PASSWORD=memlessbench
+
+  dgraph:
+    image: dgraph/standalone:latest
+    container_name: memless_bench_dgraph
+    ports:
+      - "8080:8080"
+      - "9080:9080"
+
+  # tigergraph:
+  #   image: tigergraph/community:latest
+  #   container_name: memless_bench_tigergraph
+  #   ports:
+  #     - "9000:9000"
+  #     - "14240:14240"

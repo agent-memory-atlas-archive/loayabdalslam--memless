@@ -1,0 +1,4116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memless v0.4 — RustMemoryPalace &amp; DeepSeek E2E Verified Agentic Graph Database</title>
+  <meta name="description" content="Memless v0.4 with RustMemoryPalace &amp; Compressed CSR: verified live end-to-end with DeepSeek (deepseek-chat) at 86.7% HotpotQA LLM-Judge accuracy (+18.6 pts vs Vector RAG) and 71.4% LongMemEval E2E (98.4% single-session-user), plus 91.3% HotpotQA R@5 in 16.9 µs, 93.5% LongMemEval Hit@10 in 19.7 µs, and 8.08 B/edge on FB15k-237." />
+  <meta name="keywords" content="Memless, Memless v0.4, RustMemoryPalace, DeepSeek, deepseek-chat, LLM-Judge Benchmark, Agentic Graph Database, LongMemEval, HotpotQA GraphRAG, FB15k-237, Rust Graph Database, Compressed CSR, 1-Bit POPCNT Vectors, Bi-Temporal Memory, MCP Server" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="author" content="Memless Labs" />
+  <meta name="theme-color" content="#2b8bf2" />
+  <link rel="canonical" href="https://memless.dev/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Memless" />
+  <meta property="og:title" content="Memless v0.4 — RustMemoryPalace Agentic Graph Database" />
+  <meta property="og:description" content="91.3% Recall@5 &amp; 83.8% Bridge Hit@5 on HotpotQA in 16.9 µs (2.12x Vector RAG), 93.5% Hit@10 &amp; 86.8% Hit@5 on LongMemEval in 19.7 µs (5.2x faster than Vector RAG), and 8.08 B/edge on FB15k-237." />
+  <meta property="og:url" content="https://memless.dev/" />
+  <meta property="og:image" content="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=2400&q=88" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Memless v0.4 — RustMemoryPalace Agentic Graph Database" />
+  <meta name="twitter:description" content="91.3% HotpotQA R@5 (16.9 µs), 93.5% LongMemEval Hit@10 (19.7 µs, 5.2x faster than Vector RAG), and 8.08 B/edge on FB15k-237." />
+  <meta name="twitter:image" content="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=2400&q=88" />
+
+  <!-- Fonts: Inter Tight (400, 500, 600) & Newsreader variable (opsz 6..72, wght 300..500) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet" />
+
+  <!-- SEO & AEO Structured Data (JSON-LD @graph — 100% synced with latest RustMemoryPalace & FB15k-237 JSONs) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Memless",
+        "softwareVersion": "0.4.0",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Agentic Graph Database",
+        "operatingSystem": "Linux, macOS, Windows",
+        "programmingLanguage": ["Rust", "Python"],
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://memless.dev/",
+        "description": "Hyper-compressed, Rust-powered Agentic Graph Database featuring RustMemoryPalace (Root-Skeleton BM25+ + Loci Bridges), Delta+Varint Compressed CSR (8.08 B/edge), 1-Bit POPCNT binary vectors, bi-temporal memory, memory branching, Arabic & English Natural Language Querying, FastAPI REST server, and native JSON-RPC 2.0 MCP stdio server.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "RustMemoryPalace on LongMemEval (ICLR 2025, 479Q / 10,960 turns): 93.5% Evidence Hit@10, 86.8% Hit@5, 73.9% Turn Recall@5 in 0.0197 ms p50 (5.2x faster than Pure Vector RAG) at $0 LLM cost",
+          "RustMemoryPalace RAG on HotpotQA (1,000 real multi-hop questions): 91.3% Recall@5, 83.8% Full Multi-Hop Bridge Hit@5 (2.12x Vector RAG), and 34.8% Bridge Hit@2 (2.72x Vector RAG) in 0.0169 ms p50 (2.9x faster than Vector RAG)",
+          "Compressed CSR on KGraph/FB15k-237 (310,116 real triples): 8.08 bytes/edge (2.39 MB — 3.35x smaller than DuckDB), 41.73 ms ingest (7.43M/s), 0.007 ms 2-hop BFS (1,030x faster than DuckDB)",
+          "16-Shard Parallel Rust Engine: 0.006 ms 2-hop BFS (1,202x faster than DuckDB), 0.427 ms shortest path, 0.0005 ms (500 ns) RAM time-travel",
+          "1-Bit Binary POPCNT Vector Index: 0.55 MB & 0.045 ms Top-10 search on 14,541 real entities (37.25 GB for 1B vectors)",
+          "Bi-Temporal World Time & Transaction Time (as_of), Git-like Memory Branching (fork/merge/discard), and Execution Provenance Graph",
+          "100% Agentic NL QA accuracy (8/8 across Arabic & English) in 2.73 ms avg vs 12.5% (1/8) for Pure Vector RAG",
+          "Embedded Python 3.11+ SDK + FastAPI REST Server + Native MCP stdio Server + Distributed 3-Node RF=2 TCP Cluster"
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "Memless v0.4 RustMemoryPalace & FB15k-237 Official Benchmark Suite",
+        "description": "Live local hardware benchmarks on three official Hugging Face datasets: xiaowu0162/longmemeval (479 conversations, 10,960 turns), hotpotqa/hotpot_qa (1,000 distractor validation questions), and KGraph/FB15k-237 (310,116 triples, 14,541 entities, 237 relations).",
+        "version": "0.4.0",
+        "sameAs": [
+          "https://huggingface.co/datasets/xiaowu0162/longmemeval",
+          "https://huggingface.co/datasets/hotpotqa/hotpot_qa",
+          "https://huggingface.co/datasets/KGraph/FB15k-237"
+        ],
+        "creator": {
+          "@type": "Organization",
+          "name": "Memless Labs"
+        },
+        "variableMeasured": [
+          "DeepSeek (deepseek-chat) E2E HotpotQA (1,000Q): Memless 86.7% LLM-Judge accuracy, 57.0% Answer F1, 36.1% Exact Match, 775.9 avg prompt tokens, 0.0578 ms retrieval p50 vs Pure Vector RAG 68.1% LLM-Judge, 43.0% F1, 25.9% EM, 0.1623 ms retrieval p50",
+          "DeepSeek (deepseek-chat) E2E LongMemEval (479Q): Memless 71.4% LLM-Judge accuracy (98.4% single-session-user, 87.5% knowledge-update, 76.8% assistant, 72.0% temporal, 63.3% preference), 0.028 ms retrieval p50, 676.8 ms E2E p50 vs Vector RAG 70.8% accuracy, 0.1266 ms retrieval p50, 709.1 ms E2E p50",
+          "LongMemEval (479Q / 10,960 turns, 4,685.6 turns/s ingest): RustMemoryPalace 93.5% Hit@10, 86.8% Hit@5, 84.8% R@10, 73.9% R@5, 0.0197 ms p50 (0.0303 ms p95) vs Pure Vector RAG 93.3% Hit@10, 82.7% Hit@5, 69.4% R@5, 0.1018 ms p50",
+          "HotpotQA (1,000Q): RustMemoryPalace RAG 91.3% R@5, 58.4% R@2, 83.8% Full Bridge Hit@5, 34.8% Full Bridge Hit@2, 0.0169 ms p50 (0.0255 ms p95) vs Pure Vector RAG 64.0% R@5, 41.2% R@2, 39.5% Bridge Hit@5, 12.8% Bridge Hit@2, 0.0490 ms p50",
+          "FB15k-237 (310,116 triples): Memless Compressed CSR 41.73 ms ingest (7.43M/s), 2.39 MB (8.08 B/edge), 0.007 ms 2-hop BFS, 0.029 ms disk time-travel vs DuckDB 115.53 ms, 8.01 MB (27.09 B/edge), 7.213 ms 2-hop BFS, 1.222 ms time-travel",
+          "FB15k-237 16-Shard Rust: 45.68 ms ingest (6.79M/s), 0.006 ms 2-hop BFS, 0.427 ms shortest path, 0.0005 ms (500 ns) RAM time-travel",
+          "FB15k-237 1-Bit POPCNT Vectors (14,541 entities): 0.19 ms build, 0.55 MB RAM, 0.045 ms top-10 search",
+          "Planet-Scale Capacity at 8.08 B/edge: 1B edges = 7.52 GB, 100B edges = 0.73 TB, 1T edges = 7.35 TB, 1B 256d 1-bit vectors = 37.25 GB"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Memless RustMemoryPalace perform on ICLR 2025 LongMemEval vs Zep, Mem0, Letta, and Vector RAG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On all 479 official ICLR 2025 LongMemEval conversations (10,960 real turns ingested at 4,685.6 turns/sec), Memless RustMemoryPalace (Root-Skeleton BM25+ + Loci Bridges) achieves 93.5% Evidence Hit@10, 86.8% Hit@5, 84.8% Recall@10, and 73.9% Recall@5 in just 0.0197 ms p50 latency (19.7 microseconds — 5.2x faster than Pure Vector RAG's 0.1018 ms) with $0 LLM tax. It beats Pure Vector RAG in all 6 categories, including single-session-user (95.3% vs 89.8%), single-session-assistant (92.9% vs 85.7%), and single-session-preference (76.7% vs 65.0%)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Memless RustMemoryPalace RAG perform on HotpotQA vs Pure Vector RAG and Microsoft GraphRAG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On 1,000 real HotpotQA distractor validation questions, Memless RustMemoryPalace RAG achieves 91.3% Recall@5 (+27.3 pts over Pure Vector RAG's 64.0%, and higher than published Microsoft GraphRAG 82–84% and HippoRAG 80–85%), 83.8% Full Multi-Hop Bridge Hit@5 (2.12x Vector RAG's 39.5%), and 34.8% Full Bridge Hit@2 (2.72x Vector RAG's 12.8%) in just 0.0169 ms p50 (16.9 microseconds — 2.9x faster than Vector RAG's 0.0490 ms) with $0 offline indexing cost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Memless compare to DuckDB and NetworkX on real Hugging Face KGraph/FB15k-237 data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On all 310,116 real Freebase triples (14,541 entities, 237 relations), Memless Compressed CSR ingests in 41.73 ms (7.43M/s) into 2.39 MB on disk (8.08 bytes/edge — 3.35x smaller than DuckDB's 8.01 MB) and runs 2-hop BFS in 0.007 ms p50 (1,030x faster than DuckDB's 7.213 ms and 27.9x faster than NetworkX's 0.195 ms). Memless 16-Shard Rust reaches 0.006 ms 2-hop BFS (1,202x faster than DuckDB) and 0.0005 ms (500 ns) RAM time-travel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much storage do 1 billion, 100 billion, or 1 trillion real KG edges require?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the verified real-world FB15k-237 compression density of 8.08 bytes/edge, 1 billion edges require 7.52 GB (fits on a laptop SSD), 100 billion edges require 0.73 TB (fits on a single 2 TB NVMe SSD), and 1 trillion edges require 7.35 TB across 4–8 NVMe cluster nodes. One billion 256-dimensional 1-bit POPCNT vectors require 37.25 GB of RAM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I connect Memless directly to Claude, Cursor, or Antigravity via MCP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Memless ships a native JSON-RPC 2.0 MCP Server over stdio (uv run memless --db agent.wal mcp), a FastAPI REST server (uv run memless --db agent.wal serve --port 8080), and an embedded Python 3.11+ SDK with zero external database daemons."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Build and Reproduce All Memless v0.4 RustMemoryPalace Benchmarks",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Install dependencies and compile Rust Core in release mode",
+            "text": "Run uv sync --extra dev --extra bench followed by uv run maturin develop --release and uv run pytest -v."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Run all 3 live Hugging Face benchmarks",
+            "text": "Run hf_longmemeval_benchmark, hf_hotpotqa_rag_benchmark, and hf_fb15k237_benchmark via uv run python -m benchmarks.<name>."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Use MemlessDB in Python or start the MCP server",
+            "text": "Open MemlessDB('agent.wal') with bi-temporal remember(), ask(as_of=...), and fork_branch(), or launch uv run memless --db agent.wal mcp."
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --blue: #2b8bf2;
+      --blue-hover: #1f78dc;
+      --ink: #14161c;
+      --muted: #7b7f8a;
+      --hairline: #e6e7ea;
+      --paper: #ffffff;
+      --backdrop: #bdbdbd;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--backdrop);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body { background: var(--backdrop); min-height: 100vh; }
+
+    .sheet {
+      max-width: 1480px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 6px;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      color: inherit;
+      border-radius: 0;
+    }
+
+    .tech-icon {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .tech-icon-sm {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .engine-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: clamp(440px, 46.6vw, calc(100svh - 12px));
+      overflow: hidden;
+      background-color: #6ea9e4;
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=640&q=70");
+      background-size: cover;
+      background-position: center;
+      user-select: none;
+    }
+
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+
+    .hero-nav {
+      position: absolute;
+      top: 16px;
+      left: 14px;
+      right: 14px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .brand-box {
+      pointer-events: auto;
+      width: min(344px, 56vw);
+      height: 52px;
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 3px 3px 14px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .brand-logo-svg { width: 26px; height: 26px; flex-shrink: 0; display: block; }
+
+    .brand-version {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--blue);
+      text-transform: uppercase;
+      padding-top: 2px;
+    }
+
+    .menu-btn {
+      width: 46px;
+      height: 46px;
+      background: var(--blue);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.25s var(--ease);
+    }
+
+    .menu-btn:hover { background: var(--blue-hover); }
+
+    .menu-btn span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--paper);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .menu-btn:hover span:first-child { transform: translateY(-2px); }
+    .menu-btn:hover span:last-child { transform: translateY(2px); }
+    .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+
+    .nav-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-signin {
+      color: var(--paper);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.25s var(--ease);
+    }
+
+    .nav-signin:hover { opacity: 0.8; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      padding: 0 32px;
+      background: var(--blue);
+      color: var(--paper);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background 0.25s var(--ease);
+    }
+
+    .btn-primary:hover { background: var(--blue-hover); }
+
+    .nav-drawer {
+      position: absolute;
+      top: 74px;
+      left: 14px;
+      width: min(344px, calc(100% - 28px));
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      z-index: 20;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .nav-drawer.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    .nav-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--hairline);
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .nav-drawer a:last-child { border-bottom: 0; }
+    .nav-drawer a span { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .nav-drawer a:hover { background: #f6f7f9; color: var(--blue); }
+
+    .hero-hint {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      pointer-events: none;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--paper);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.6s var(--ease);
+    }
+
+    .hero-hint.hidden { opacity: 0; }
+
+    /* ==================== INTRO & LOGO STRIP ==================== */
+    .intro {
+      padding: clamp(56px, 6.2vw, 92px) 24px clamp(44px, 4.8vw, 72px);
+      text-align: center;
+    }
+
+    .proof-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      max-width: 880px;
+      margin: 0 auto clamp(28px, 3vw, 42px);
+    }
+
+    .proof-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(230, 231, 234, 0) 0%, var(--hairline) 100%);
+    }
+
+    .proof-line.right {
+      background: linear-gradient(90deg, var(--hairline) 0%, rgba(230, 231, 234, 0) 100%);
+    }
+
+    .proof-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .avatars { display: flex; align-items: center; }
+
+    .avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--paper);
+      margin-left: -6px;
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094139_ba6408ec-3977-49ad-bba9-e0e20f5f557a.png&w=200&q=85");
+      background-size: 200% 200%;
+      background-repeat: no-repeat;
+      transform: scale(0.4);
+      opacity: 0;
+      transition: transform 0.55s var(--ease), opacity 0.55s var(--ease);
+    }
+
+    .avatar:first-child { margin-left: 0; }
+    .avatar.a1 { background-position: 0% 0%; transition-delay: 0.08s; }
+    .avatar.a2 { background-position: 100% 0%; transition-delay: 0.16s; }
+    .avatar.a3 { background-position: 0% 100%; transition-delay: 0.24s; }
+    .avatar.a4 { background-position: 100% 100%; transition-delay: 0.32s; }
+    .proof-row.in .avatar { transform: scale(1); opacity: 1; }
+
+    .proof-divider { width: 1px; height: 16px; background: var(--hairline); }
+
+    .proof-text {
+      font-size: 16.5px;
+      color: var(--muted);
+      letter-spacing: -0.015em;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .intro-headline {
+      font-family: var(--serif);
+      font-weight: 340;
+      font-variation-settings: "opsz" 72, "wght" 340;
+      font-size: clamp(40px, 4.7vw, 68px);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .line-inner {
+      display: block;
+      transform: translateY(108%);
+      transition: transform 1s var(--ease);
+    }
+
+    .line-mask:nth-child(2) .line-inner { transition-delay: 90ms; }
+    .in .line-inner { transform: translateY(0%); }
+
+    /* Logo Strip */
+    .logo-strip {
+      position: relative;
+      margin: 0 -6px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .logo-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+
+    .logo-strip:hover .logo-track { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-33.333333%); }
+    }
+
+    .logo-set { display: flex; }
+
+    .logo-cell {
+      width: 224.5px;
+      height: 67px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #6b707c;
+      transition: color 0.25s var(--ease), background 0.25s var(--ease);
+      user-select: none;
+    }
+
+    .logo-cell img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      filter: grayscale(100%) opacity(0.7);
+      transition: filter 0.25s var(--ease);
+    }
+
+    .logo-cell:hover { color: var(--ink); background: #f7f7f9; }
+    .logo-cell:hover img { filter: grayscale(0%) opacity(1); }
+
+    .wm-rust { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+    .wm-python { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; }
+    .wm-fastapi { font-size: 17px; font-weight: 500; letter-spacing: -0.015em; }
+    .wm-hf { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: -0.02em; }
+    .wm-duckdb { font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+    .wm-mcp { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .wm-pydantic { font-size: 18px; font-weight: 500; letter-spacing: -0.025em; }
+
+    /* ==================== FEATURES ==================== */
+    .features {
+      padding: clamp(70px, 10.4vw, 150px) clamp(20px, 4.5vw, 68px) clamp(64px, 7vw, 110px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 43.5%;
+      gap: clamp(32px, 4.5vw, 72px);
+      align-items: stretch;
+    }
+
+    .features-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .tab-bar {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      height: 52px;
+      background: var(--blue);
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: stretch;
+      margin-bottom: clamp(36px, 4.2vw, 64px);
+    }
+
+    .tab-slab {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: calc((100% - 12px) / 4);
+      height: calc(100% - 12px);
+      background: var(--paper);
+      transition: transform 0.55s var(--ease);
+      z-index: 1;
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 2;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--paper);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.35s var(--ease);
+      white-space: nowrap;
+    }
+
+    .tab-btn.active { color: var(--ink); }
+
+    .tab-progress {
+      position: absolute;
+      bottom: 0;
+      left: 6px;
+      width: calc((100% - 12px) / 4);
+      height: 2px;
+      z-index: 3;
+      pointer-events: none;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .tab-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .feature-copy {
+      transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), filter 0.28s var(--ease);
+      margin-bottom: clamp(36px, 4vw, 56px);
+    }
+
+    .feature-copy.swapping { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+
+    .feature-heading {
+      font-family: var(--serif);
+      font-weight: 340;
+      font-variation-settings: "opsz" 60, "wght" 340;
+      font-size: clamp(34px, 3.75vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      max-width: 9.8em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .feature-para {
+      font-size: 17.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 28.5em;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 36px;
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), filter 0.28s var(--ease);
+    }
+
+    .feature-grid.swapping { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+
+    .feature-item { display: flex; align-items: flex-start; gap: 12px; }
+    .feature-icon { width: 20px; height: 20px; color: var(--blue); flex-shrink: 0; margin-top: 2px; }
+    .feature-item-title { font-size: 16.5px; font-weight: 500; color: var(--ink); line-height: 1.3; margin-bottom: 3px; }
+    .feature-item-desc { font-size: 14.5px; color: var(--muted); line-height: 1.4; }
+
+    /* Statues + Floating Glass Chart */
+    .features-right {
+      position: relative;
+      min-height: clamp(340px, 37.5vw, 540px);
+      overflow: hidden;
+      background: #91b9df;
+    }
+
+    .statues-img {
+      position: absolute;
+      inset: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
+      object-fit: cover;
+      will-change: transform;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .glass-chart-wrap {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 54%;
+      max-width: 340px;
+      perspective: 900px;
+      z-index: 4;
+    }
+
+    .glass-chart {
+      background: rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 18px 44px rgba(15, 28, 48, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+      will-change: transform;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .chart-panel {
+      background: var(--paper);
+      border-radius: 7px;
+      padding: 18px 14px 12px;
+      position: relative;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .chart-metric-val { color: var(--ink); font-weight: 600; font-family: var(--mono); }
+
+    .chart-stage {
+      position: relative;
+      height: 150px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      align-items: end;
+      padding-top: 12px;
+    }
+
+    .chart-guide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 60%;
+      border-top: 1.5px dashed rgba(43, 139, 242, 0.55);
+      pointer-events: none;
+      transition: bottom 0.85s var(--ease);
+      z-index: 3;
+    }
+
+    .chart-pill {
+      position: absolute;
+      left: -4px;
+      top: -11px;
+      background: var(--blue);
+      color: var(--paper);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(43, 139, 242, 0.35);
+    }
+
+    .bar-col {
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bar-fill {
+      width: 100%;
+      height: 20%;
+      background: #eceef2;
+      border-radius: 5px;
+      position: relative;
+      transition: height 0.9s var(--ease), background 0.35s var(--ease);
+    }
+
+    .bar-fill.active { background: var(--blue); }
+
+    .bar-fill.active::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--paper);
+    }
+
+    .bar-fill.active::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .chart-labels {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .chart-labels span.active { color: var(--blue); font-weight: 600; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ==================== BENCHMARKS REPORT ==================== */
+    .bench-section {
+      border-top: 1px solid var(--hairline);
+      padding: clamp(64px, 7.5vw, 116px) clamp(20px, 4.5vw, 68px);
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--blue);
+    }
+
+    .bench-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .bench-title {
+      font-family: var(--serif);
+      font-weight: 340;
+      font-variation-settings: "opsz" 60, "wght" 340;
+      font-size: clamp(34px, 3.8vw, 54px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      max-width: 14em;
+    }
+
+    .bench-sub {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 35em;
+      line-height: 1.5;
+    }
+
+    .dataset-pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .dataset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid var(--hairline);
+      background: #fafbfc;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .dataset-chip span.muted { color: var(--muted); font-weight: 400; }
+
+    /* 4-col KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--hairline);
+      border-left: 1px solid var(--hairline);
+      margin-bottom: 44px;
+    }
+
+    .kpi-cell {
+      padding: 26px 24px;
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      background: var(--paper);
+      transition: background 0.25s var(--ease);
+    }
+
+    .kpi-cell:hover { background: #fafbfc; }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .kpi-val {
+      font-family: var(--serif);
+      font-weight: 340;
+      font-variation-settings: "opsz" 48, "wght" 340;
+      font-size: clamp(30px, 2.9vw, 44px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .kpi-val em { font-style: normal; color: var(--blue); }
+    .kpi-label { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+    .kpi-note { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+    /* Benchmark Tabs */
+    .bench-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--hairline);
+      margin-bottom: 32px;
+      background: var(--paper);
+    }
+
+    .bench-tab {
+      flex: 1;
+      min-width: 165px;
+      height: 50px;
+      padding: 0 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      border-right: 1px solid var(--hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .bench-tab:last-child { border-right: 0; }
+    .bench-tab.active { background: var(--blue); color: var(--paper); }
+    .bench-tab:not(.active):hover { background: #f6f7f9; color: var(--ink); }
+
+    /* Convert Mode Toolbar (Visual Bars <-> Real Numbers Table) */
+    .convert-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 1px solid var(--hairline);
+      border-bottom: 0;
+      background: #fafbfc;
+    }
+
+    .convert-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .convert-meta strong { color: var(--ink); font-weight: 600; }
+
+    .convert-switch {
+      display: inline-flex;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+    }
+
+    .convert-btn {
+      height: 36px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-right: 1px solid var(--hairline);
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .convert-btn:last-child { border-right: 0; }
+    .convert-btn.active { background: var(--ink); color: var(--paper); }
+    .convert-btn:not(.active):hover { background: #f2f4f7; color: var(--ink); }
+
+    /* View Visibility controlled by .mode-bars / .mode-table */
+    .bench-section.mode-bars [data-view="table"] { display: none; }
+    .bench-section.mode-table [data-view="bars"] { display: none; }
+
+    .bench-section.mode-bars [data-view="bars"],
+    .bench-section.mode-table [data-view="table"] {
+      animation: fadePanel 0.3s var(--ease);
+    }
+
+    /* Visual Bar Matrix Card (for landscape & multi-metric comparisons) */
+    .viz-delta {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #127c44;
+      background: rgba(18, 124, 68, 0.08);
+      padding: 1px 6px;
+      margin-left: 6px;
+    }
+
+    .viz-tag-blue {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+      background: rgba(43, 139, 242, 0.1);
+      padding: 1px 6px;
+      margin-left: 6px;
+    }
+
+    .bench-panel { display: none; }
+    .bench-panel.active { display: block; animation: fadePanel 0.35s var(--ease); }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+
+    table.bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14.5px;
+      min-width: 780px;
+    }
+
+    .bench-table th {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      background: #fafbfc;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--hairline);
+      border-right: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+
+    .bench-table th:last-child,
+    .bench-table td:last-child { border-right: 0; }
+
+    .bench-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--hairline);
+      border-right: 1px solid var(--hairline);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+
+    .bench-table tr:last-child td { border-bottom: 0; }
+
+    .bench-table tr.row-highlight td {
+      background: rgba(43, 139, 242, 0.055);
+      font-weight: 500;
+    }
+
+    .bench-table tr.row-highlight td:first-child { border-left: 3px solid var(--blue); }
+
+    .mono { font-family: var(--mono); font-size: 13.2px; }
+
+    .badge-win {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--paper);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      text-transform: uppercase;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .badge-pub {
+      display: inline-block;
+      background: #eff1f4;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 2px 6px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .badge-pass { color: #127c44; font-weight: 600; }
+    .badge-warn { color: #b4690e; font-weight: 500; }
+    .badge-fail { color: #c73737; font-weight: 600; }
+    .badge-muted { color: var(--muted); }
+
+    /* Visual bar race */
+    .bar-race-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .race-card {
+      border: 1px solid var(--hairline);
+      padding: 24px;
+      background: var(--paper);
+    }
+
+    .race-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .race-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .race-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+    .race-row { margin-bottom: 13px; }
+    .race-row:last-child { margin-bottom: 0; }
+
+    .race-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .race-meta-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .race-track { height: 8px; background: #eff1f4; width: 100%; overflow: hidden; }
+    .race-bar { height: 100%; background: #c8cdd6; transition: width 0.9s var(--ease); }
+    .race-bar.primary { background: var(--blue); }
+    .race-bar.accent { background: var(--ink); }
+
+    /* 6-category LongMemEval grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--hairline);
+      border-left: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+
+    .cat-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      background: var(--paper);
+    }
+
+    .cat-name {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cat-scores { display: flex; align-items: baseline; gap: 10px; }
+    .cat-memless { font-size: 22px; font-weight: 600; color: var(--blue); letter-spacing: -0.02em; }
+    .cat-vec { font-size: 13px; color: var(--muted); }
+
+    .disclosure-note {
+      font-size: 13px;
+      color: var(--muted);
+      border-left: 2px solid var(--blue);
+      padding: 10px 14px;
+      background: #fafbfc;
+      line-height: 1.55;
+    }
+
+    .disclosure-note a { color: var(--blue); text-decoration: underline; }
+
+    /* Planet scale cards */
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+
+    .scale-cell { padding: 22px 20px; border-right: 1px solid var(--hairline); }
+    .scale-cell:last-child { border-right: 0; }
+
+    .scale-num {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .scale-size {
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 340;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .scale-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    /* Core Tech Stack 4-Column Matrix */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--hairline);
+      margin-top: 32px;
+    }
+
+    .stack-card { padding: 22px 20px; border-right: 1px solid var(--hairline); background: var(--paper); }
+    .stack-card:last-child { border-right: 0; }
+    .stack-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .stack-card-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .stack-card-tech { font-size: 12.5px; font-family: var(--mono); color: var(--blue); margin-bottom: 8px; }
+    .stack-card-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+    /* ==================== AEO FAQ & QUICKSTART ==================== */
+    .aeo-section {
+      border-top: 1px solid var(--hairline);
+      padding: clamp(64px, 7vw, 108px) clamp(20px, 4.5vw, 68px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .aeo-title {
+      font-family: var(--serif);
+      font-weight: 340;
+      font-variation-settings: "opsz" 56, "wght" 340;
+      font-size: clamp(32px, 3.3vw, 46px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 28px;
+    }
+
+    .faq-list { border-top: 1px solid var(--hairline); }
+    .faq-item { border-bottom: 1px solid var(--hairline); }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 16.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .faq-q:hover { color: var(--blue); }
+
+    .faq-plus { width: 18px; height: 18px; position: relative; flex-shrink: 0; }
+    .faq-plus::before, .faq-plus::after {
+      content: "";
+      position: absolute;
+      background: currentColor;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s var(--ease);
+    }
+    .faq-plus::before { width: 12px; height: 1.5px; }
+    .faq-plus::after { width: 1.5px; height: 12px; }
+    .faq-item.open .faq-plus::after { transform: translate(-50%, -50%) rotate(90deg) scaleY(0); }
+
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease); }
+    .faq-a-inner { padding: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+    .quickstart-box { border: 1px solid var(--hairline); background: #fafbfc; }
+
+    .qs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--paper);
+    }
+
+    .qs-head-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .qs-copy {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--blue);
+      padding: 4px 10px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .qs-copy:hover { background: var(--blue); color: var(--paper); border-color: var(--blue); }
+
+    .qs-code {
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 12.6px;
+      line-height: 1.65;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .qs-code .c-muted { color: var(--muted); }
+    .qs-code .c-blue { color: var(--blue); }
+
+    .qs-foot {
+      padding: 14px 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--paper);
+    }
+
+    /* ==================== NIGHT BAND ==================== */
+    .night-band {
+      position: relative;
+      width: 100%;
+      height: clamp(300px, 31vw, 460px);
+      overflow: hidden;
+      background-color: #0e1424;
+      background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094037_b5fcf34f-3245-4e3e-9e1d-9d2a2d441bf9.png&w=2400&q=88");
+      background-size: cover;
+      background-position: center;
+      user-select: none;
+    }
+
+    .night-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+
+    .night-overlay {
+      position: relative;
+      z-index: 4;
+      height: 100%;
+      padding: clamp(26px, 3.2vw, 48px) clamp(22px, 3.2vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .night-headline {
+      font-family: var(--serif);
+      font-weight: 340;
+      font-variation-settings: "opsz" 72, "wght" 340;
+      font-size: clamp(36px, 4.4vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--paper);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .night-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .night-copy {
+      max-width: 36em;
+      font-size: 16.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-white {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      padding: 0 32px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .btn-white:hover { background: var(--blue); color: var(--paper); }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 20px 16px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-brand { display: inline-flex; align-items: center; gap: 8px; }
+    .footer-links { display: flex; align-items: center; gap: 10px; }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1024px) {
+      .kpi-grid, .scale-grid, .stack-grid { grid-template-columns: repeat(2, 1fr); }
+      .scale-cell:nth-child(2), .stack-card:nth-child(2) { border-right: 0; }
+      .scale-cell:nth-child(1), .scale-cell:nth-child(2),
+      .stack-card:nth-child(1), .stack-card:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .bar-race-grid, .aeo-section { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .nav-signin { display: none; }
+      .brand-box { height: 46px; width: min(260px, 56vw); padding: 3px 3px 3px 12px; }
+      .brand-link { font-size: 19px; }
+      .menu-btn { width: 40px; height: 40px; }
+      .btn-primary { height: 46px; padding: 0 20px; font-size: 14.5px; }
+      .features { grid-template-columns: 1fr; }
+      .features-right { order: -1; }
+      .logo-cell { width: 170px; }
+    }
+
+    @media (max-width: 480px) {
+      .feature-grid, .cat-grid { grid-template-columns: 1fr; }
+      .glass-chart-wrap { width: 66%; top: 14px; right: 14px; }
+      .kpi-grid, .scale-grid, .stack-grid { grid-template-columns: 1fr; }
+      .scale-cell, .stack-card { border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .scale-cell:last-child, .stack-card:last-child { border-bottom: 0; }
+      .tab-btn { font-size: 12px; }
+    }
+
+    /* ==================== VERTICAL BAR CHART + TOP-3 MEDALS + MINI-PROJECTS ==================== */
+    .vbar-grid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      height: 215px;
+      padding: 26px 8px 8px;
+      border-bottom: 1px solid var(--hairline);
+      background: repeating-linear-gradient(
+        to top,
+        transparent,
+        transparent 41px,
+        rgba(20, 22, 28, 0.045) 42px
+      );
+      overflow-x: auto;
+    }
+    .vbar-col {
+      flex: 1;
+      min-width: 74px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease);
+    }
+    .vbar-col:hover, .vbar-col.is-active { transform: translateY(-3px); }
+    .vbar-medal {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .vbar-medal.m1 { background: rgba(234, 179, 8, 0.16); border: 1px solid rgba(202, 138, 4, 0.5); color: #854d0e; }
+    .vbar-medal.m2 { background: rgba(148, 163, 184, 0.18); border: 1px solid rgba(100, 116, 139, 0.45); color: #334155; }
+    .vbar-medal.m3 { background: rgba(217, 119, 6, 0.15); border: 1px solid rgba(180, 83, 9, 0.45); color: #9a3412; }
+    .vbar-val {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+    .vbar-stick {
+      width: 56%;
+      min-height: 8px;
+      background: #cfd5df;
+      border-radius: 4px 4px 0 0;
+      transition: height 0.6s var(--ease), filter 0.15s;
+    }
+    .vbar-stick.primary { background: var(--blue); }
+    .vbar-stick.accent { background: var(--ink); }
+    .vbar-col.rank-1 .vbar-stick { box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.7), 0 6px 16px rgba(234, 179, 8, 0.22); }
+    .vbar-col.rank-2 .vbar-stick { box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.7); }
+    .vbar-col.rank-3 .vbar-stick { box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.6); }
+
+    .vbar-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 8px 4px;
+      overflow-x: auto;
+    }
+    .vbar-lbl {
+      flex: 1;
+      min-width: 74px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      font-size: 11px;
+      line-height: 1.25;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .vbar-lbl.is-active { color: var(--ink); font-weight: 600; }
+    .vbar-inspect {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--hairline);
+      background: #fafbfc;
+      font-size: 12.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Tiered Example Projects Section */
+    .examples-section {
+      padding: 40px 24px 56px;
+      border-top: 1px solid var(--hairline);
+    }
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .ex-card {
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+    }
+    .ex-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--hairline);
+      background: #fafbfc;
+    }
+    .ex-level {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .ex-title { font-size: 16px; font-weight: 600; color: var(--ink); margin-top: 4px; }
+    .ex-desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .ex-code {
+      padding: 16px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre;
+      flex: 1;
+      background: var(--paper);
+    }
+    .ex-foot {
+      padding: 10px 18px;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      background: #fafbfc;
+    }
+    @media (max-width: 1024px) {
+      .examples-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-track { animation: none; }
+      .line-inner { transform: none; transition: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .avatar { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reusable inline SVG symbol of the real assets/memless-logo.svg -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="memless-real-logo" viewBox="0 0 128 128">
+      <path d="M34 46 Q64 26 94 46" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round" fill="none"/>
+      <circle cx="34" cy="46" r="10" fill="#818CF8"/>
+      <circle cx="94" cy="46" r="10" fill="#C084FC"/>
+      <circle cx="64" cy="68" r="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="5"/>
+      <circle cx="34" cy="92" r="9" fill="#38BDF8"/>
+      <circle cx="94" cy="92" r="9" fill="#38BDF8"/>
+    </symbol>
+  </svg>
+
+  <div class="sheet">
+    <!-- ==================== 1. HERO (TORN-PAPER SKY SHADER) ==================== -->
+    <header class="hero" id="top">
+      <canvas class="hero-canvas" id="heroCanvas" aria-label="Interactive torn-paper sky revealing a painting behind it"></canvas>
+
+      <nav class="hero-nav" aria-label="Primary">
+        <div class="brand-box">
+          <a href="#top" class="brand-link">
+            <svg class="brand-logo-svg" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+            <span>Memless</span>
+            <span class="brand-version">v0.4</span>
+          </a>
+          <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navDrawer">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#benchmarks" class="nav-signin">Benchmarks</a>
+          <a href="docs.html" class="nav-signin">/docs</a>
+          <a href="#examples" class="nav-signin">Examples</a>
+          <a href="#quickstart" class="btn-primary">Get Started</a>
+        </div>
+      </nav>
+
+      <div class="nav-drawer" id="navDrawer" role="menu">
+        <a href="docs.html" role="menuitem">/docs — Architecture, Pros/Cons &amp; SDK <span>00</span></a>
+        <a href="#features" role="menuitem">RustMemoryPalace &amp; Core <span>01</span></a>
+        <a href="#benchmarks" data-open-tab="deepseek" role="menuitem">DeepSeek E2E (deepseek-chat) <span>02</span></a>
+        <a href="#benchmarks" data-open-tab="longmem" role="menuitem">LongMemEval (479Q / 19.7 µs) <span>03</span></a>
+        <a href="#benchmarks" data-open-tab="hotpot" role="menuitem">HotpotQA GraphRAG (91.3% R@5) <span>04</span></a>
+        <a href="#benchmarks" data-open-tab="fb15k" role="menuitem">FB15k-237 Graph DB (8.08 B) <span>05</span></a>
+        <a href="#examples" role="menuitem">Mini-Projects (Memory &amp; RAG) <span>06</span></a>
+      </div>
+
+      <div class="hero-hint" id="heroHint">Move to tear the sky</div>
+    </header>
+
+    <main>
+      <!-- ==================== 2. INTRO & REAL TECH STACK MARQUEE ==================== -->
+      <section class="intro">
+        <div class="proof-row" data-reveal>
+          <span class="proof-line"></span>
+          <div class="proof-inner">
+            <div class="avatars" aria-hidden="true">
+              <span class="avatar a1"></span>
+              <span class="avatar a2"></span>
+              <span class="avatar a3"></span>
+              <span class="avatar a4"></span>
+            </div>
+            <span class="proof-divider"></span>
+            <span class="proof-text">
+              <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="Hugging Face" />
+              RustMemoryPalace · 91.3% HotpotQA · 93.5% LongMemEval · 8.08 B/edge
+            </span>
+          </div>
+          <span class="proof-line right"></span>
+        </div>
+
+        <h1 class="intro-headline" data-reveal>
+          <span class="line-mask"><span class="line-inner">RustMemoryPalace</span></span>
+          <span class="line-mask"><span class="line-inner">at Microsecond Scale</span></span>
+        </h1>
+      </section>
+
+      <!-- Endless Logo Strip using Real Brand Icons -->
+      <div class="logo-strip" aria-label="Memless v0.4 Core Technology Stack">
+        <div class="logo-track">
+          <!-- Copy 1 -->
+          <div class="logo-set">
+            <div class="logo-cell wm-rust">
+              <img src="https://cdn.simpleicons.org/rust/DEA584" alt="Rust" />
+              <span>Rust Core</span>
+            </div>
+            <div class="logo-cell wm-python">
+              <img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" />
+              <span>Python 3.11+</span>
+            </div>
+            <div class="logo-cell wm-fastapi">
+              <img src="https://cdn.simpleicons.org/fastapi/009688" alt="FastAPI" />
+              <span>FastAPI</span>
+            </div>
+            <div class="logo-cell wm-hf">
+              <img src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="Hugging Face" />
+              <span>LongMemEval</span>
+            </div>
+            <div class="logo-cell wm-duckdb">
+              <img src="https://cdn.simpleicons.org/duckdb/EAB308" alt="DuckDB" />
+              <span>HOTPOTQA</span>
+            </div>
+            <div class="logo-cell wm-mcp">
+              <img src="https://cdn.simpleicons.org/modelcontextprotocol/14161C" alt="MCP" onerror="this.style.display='none'" />
+              <span>MCP STDIO</span>
+            </div>
+            <div class="logo-cell wm-pydantic">
+              <img src="https://cdn.simpleicons.org/pydantic/E92063" alt="Pydantic" />
+              <span>FB15k-237</span>
+            </div>
+          </div>
+          <!-- Copy 2 -->
+          <div class="logo-set" aria-hidden="true">
+            <div class="logo-cell wm-rust">
+              <img src="https://cdn.simpleicons.org/rust/DEA584" alt="" />
+              <span>Rust Core</span>
+            </div>
+            <div class="logo-cell wm-python">
+              <img src="https://cdn.simpleicons.org/python/3776AB" alt="" />
+              <span>Python 3.11+</span>
+            </div>
+            <div class="logo-cell wm-fastapi">
+              <img src="https://cdn.simpleicons.org/fastapi/009688" alt="" />
+              <span>FastAPI</span>
+            </div>
+            <div class="logo-cell wm-hf">
+              <img src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="" />
+              <span>LongMemEval</span>
+            </div>
+            <div class="logo-cell wm-duckdb">
+              <img src="https://cdn.simpleicons.org/duckdb/EAB308" alt="" />
+              <span>HOTPOTQA</span>
+            </div>
+            <div class="logo-cell wm-mcp">
+              <img src="https://cdn.simpleicons.org/modelcontextprotocol/14161C" alt="" onerror="this.style.display='none'" />
+              <span>MCP STDIO</span>
+            </div>
+            <div class="logo-cell wm-pydantic">
+              <img src="https://cdn.simpleicons.org/pydantic/E92063" alt="" />
+              <span>FB15k-237</span>
+            </div>
+          </div>
+          <!-- Copy 3 -->
+          <div class="logo-set" aria-hidden="true">
+            <div class="logo-cell wm-rust">
+              <img src="https://cdn.simpleicons.org/rust/DEA584" alt="" />
+              <span>Rust Core</span>
+            </div>
+            <div class="logo-cell wm-python">
+              <img src="https://cdn.simpleicons.org/python/3776AB" alt="" />
+              <span>Python 3.11+</span>
+            </div>
+            <div class="logo-cell wm-fastapi">
+              <img src="https://cdn.simpleicons.org/fastapi/009688" alt="" />
+              <span>FastAPI</span>
+            </div>
+            <div class="logo-cell wm-hf">
+              <img src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="" />
+              <span>LongMemEval</span>
+            </div>
+            <div class="logo-cell wm-duckdb">
+              <img src="https://cdn.simpleicons.org/duckdb/EAB308" alt="" />
+              <span>HOTPOTQA</span>
+            </div>
+            <div class="logo-cell wm-mcp">
+              <img src="https://cdn.simpleicons.org/modelcontextprotocol/14161C" alt="" onerror="this.style.display='none'" />
+              <span>MCP STDIO</span>
+            </div>
+            <div class="logo-cell wm-pydantic">
+              <img src="https://cdn.simpleicons.org/pydantic/E92063" alt="" />
+              <span>FB15k-237</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 3. FEATURES & INTERACTIVE GLASS CHART ==================== -->
+      <section class="features" id="features">
+        <div class="features-left">
+          <div>
+            <div class="tab-bar reveal" id="featureTabBar" role="tablist" aria-label="Memless v0.4 Capabilities">
+              <div class="tab-slab" id="tabSlab"></div>
+              <button class="tab-btn active" role="tab" aria-selected="true" data-tab="0">Palace RAG</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="1">LongMem</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="2">Rust CSR</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="3">Cluster</button>
+              <div class="tab-progress" id="tabProgress">
+                <div class="tab-progress-fill" id="tabProgressFill"></div>
+              </div>
+            </div>
+
+            <div class="feature-copy reveal" id="featureCopy" style="transition-delay: 70ms;">
+              <h2 class="feature-heading" id="featureHeading">91.3% Recall@5 on HotpotQA in 16.9 µs</h2>
+              <p class="feature-para" id="featurePara">RustMemoryPalace combines Root-Skeleton BM25+ with Loci Bridges to hit 83.8% Full Multi-Hop Bridge Hit@5 (2.12x Vector RAG) in 0.0169 ms p50 at $0 LLM cost.</p>
+            </div>
+          </div>
+
+          <div class="feature-grid reveal" id="featureGrid" style="transition-delay: 140ms;"></div>
+        </div>
+
+        <div class="features-right reveal" id="statuesStage" style="transition-delay: 100ms;">
+          <img
+            class="statues-img"
+            id="statuesImg"
+            crossorigin="anonymous"
+            src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094339_21b17037-cb1b-43e1-9e92-030a5e55fb67.png&w=1400&q=88"
+            alt="Classical sandstone statues against cloudy sky representing durable bi-temporal memory"
+          />
+
+          <div class="glass-chart-wrap" id="glassChartWrap">
+            <div class="glass-chart" id="glassChart">
+              <div class="chart-panel">
+                <div class="chart-header">
+                  <span id="chartHeaderLabel">HotpotQA (1,000Q)</span>
+                  <span class="chart-metric-val" id="chartHeaderVal">91.3% R@5</span>
+                </div>
+                <div class="chart-stage" id="chartStage">
+                  <div class="chart-guide" id="chartGuide">
+                    <span class="chart-pill" id="chartPill">2.12x Bridge</span>
+                  </div>
+                  <div class="bar-col"><div class="bar-fill"></div></div>
+                  <div class="bar-col"><div class="bar-fill"></div></div>
+                  <div class="bar-col"><div class="bar-fill"></div></div>
+                  <div class="bar-col"><div class="bar-fill"></div></div>
+                  <div class="bar-col"><div class="bar-fill"></div></div>
+                  <div class="bar-col"><div class="bar-fill"></div></div>
+                  <div class="bar-col"><div class="bar-fill"></div></div>
+                </div>
+                <div class="chart-labels" id="chartLabels">
+                  <span>V-B2</span><span>M-B2</span><span>V-B5</span><span>V-R5</span><span>M-R2</span><span>M-B5</span><span class="active">M-R5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. COMPREHENSIVE BENCHMARKS (BARS <-> REAL NUMBERS TABLE CONVERT MODE) ==================== -->
+      <section class="bench-section mode-bars" id="benchmarks" aria-labelledby="benchHeading">
+        <div class="section-eyebrow reveal">Official Benchmarks · DeepSeek E2E · RustMemoryPalace · Compressed CSR</div>
+        <div class="bench-head reveal" style="transition-delay: 60ms;">
+          <h2 class="bench-title" id="benchHeading">Measured live on 3 Hugging Face benchmarks + DeepSeek E2E</h2>
+          <p class="bench-sub">Switch anytime between <strong>Visual Bar Charts</strong> and <strong>Real Numbers Tables</strong>. Every figure is read verbatim from <span class="mono">hf_llm_e2e_results.json</span> (<span class="mono">deepseek-chat</span>), <span class="mono">hf_longmemeval_results.json</span>, <span class="mono">hf_hotpotqa_results.json</span>, and <span class="mono">hf_fb15k237_results.json</span>.</p>
+        </div>
+
+        <!-- Source dataset chips with real Hugging Face + DeepSeek icons -->
+        <div class="dataset-pill-bar reveal" style="transition-delay: 85ms;">
+          <div class="dataset-chip">
+            <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
+            <span>DeepSeek · <span class="mono">deepseek-chat</span></span>
+            <span class="muted">· Live E2E LLM-Judge on 1,479Q</span>
+          </div>
+          <div class="dataset-chip">
+            <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="Hugging Face" />
+            <span>xiaowu0162/longmemeval</span>
+            <span class="muted">· 479Q · 10,960 turns</span>
+          </div>
+          <div class="dataset-chip">
+            <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="Hugging Face" />
+            <span>hotpotqa/hotpot_qa</span>
+            <span class="muted">· 1,000 multi-hop Qs</span>
+          </div>
+          <div class="dataset-chip">
+            <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="Hugging Face" />
+            <span>KGraph/FB15k-237</span>
+            <span class="muted">· 310,116 triples · 8.08 B/edge</span>
+          </div>
+        </div>
+
+        <!-- 4-Column Headline KPI Strip -->
+        <div class="kpi-grid reveal" style="transition-delay: 110ms;">
+          <div class="kpi-cell">
+            <div class="kpi-top">
+              <div class="kpi-val">86.7<em>%</em></div>
+              <img class="tech-icon" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
+            </div>
+            <div class="kpi-label">DeepSeek E2E HotpotQA (1,000Q)</div>
+            <div class="kpi-note"><span class="mono">deepseek-chat</span> LLM-Judge: +18.6 pts over Vector RAG (68.1%) · 57.0% F1 · 0.0578 ms retrieval.</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-top">
+              <div class="kpi-val">91.3<em>%</em></div>
+              <img class="tech-icon" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="HotpotQA" />
+            </div>
+            <div class="kpi-label">HotpotQA Recall@5 (16.9 µs)</div>
+            <div class="kpi-note">83.8% Bridge Hit@5 (2.12x Vector RAG) · 0.0169 ms p50 (2.9x faster) · $0 LLM indexing.</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-top">
+              <div class="kpi-val">0.0197 <em>ms</em></div>
+              <img class="tech-icon" src="https://cdn.simpleicons.org/rust/DEA584" alt="LongMemEval" />
+            </div>
+            <div class="kpi-label">LongMemEval p50 (5.2x vs Vector)</div>
+            <div class="kpi-note">93.5% Hit@10 · 86.8% Hit@5 · 71.4% <span class="mono">deepseek-chat</span> E2E (98.4% User) across 479Q.</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-top">
+              <div class="kpi-val">8.08 <em>B</em></div>
+              <svg class="tech-icon" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+            </div>
+            <div class="kpi-label">Bytes/Edge on Real FB15k-237</div>
+            <div class="kpi-note">2.39 MB for 310,116 triples (3.35x smaller than DuckDB) · 0.006 ms 2-hop BFS (1,202x).</div>
+          </div>
+        </div>
+
+        <!-- Convert Mode Toolbar (Visual Bars <-> Real Numbers Table) -->
+        <div class="convert-toolbar reveal" style="transition-delay: 130ms;">
+          <div class="convert-meta">
+            <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
+            <span>View Mode: <strong id="convertModeLabel">Visual Bar Charts</strong> · Live E2E Judge: <strong class="mono">deepseek-chat</strong></span>
+          </div>
+          <div class="convert-switch" role="group" aria-label="Convert benchmark view between visual bars and real numbers table">
+            <button class="convert-btn active" id="btnModeBars" data-mode="bars" aria-pressed="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13V7M6 13V3M10 13V5M14 13V9"/></svg>
+              <span>Visual Bars</span>
+            </button>
+            <button class="convert-btn" id="btnModeTable" data-mode="table" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11"/><path d="M1.5 6.5h13M6 6.5v7M10.5 6.5v7"/></svg>
+              <span>Real Numbers Table</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Benchmark 5-Tab Switcher -->
+        <div class="bench-tabs reveal" role="tablist" aria-label="Benchmark Report Sections" style="transition-delay: 140ms;">
+          <button class="bench-tab active" role="tab" aria-selected="true" data-bpanel="deepseek">
+            <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="" />
+            <span>1. DeepSeek E2E</span>
+          </button>
+          <button class="bench-tab" role="tab" aria-selected="false" data-bpanel="longmem">
+            <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="" />
+            <span>2. LongMemEval</span>
+          </button>
+          <button class="bench-tab" role="tab" aria-selected="false" data-bpanel="hotpot">
+            <img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="" />
+            <span>3. HotpotQA RAG</span>
+          </button>
+          <button class="bench-tab" role="tab" aria-selected="false" data-bpanel="fb15k">
+            <img class="tech-icon-sm" src="https://cdn.simpleicons.org/rust/DEA584" alt="" />
+            <span>4. FB15k-237 DB</span>
+          </button>
+          <button class="bench-tab" role="tab" aria-selected="false" data-bpanel="landscape">
+            <img class="tech-icon-sm" src="https://cdn.simpleicons.org/neo4j/4581C3" alt="" />
+            <span>5. Market &amp; 1T Scale</span>
+          </button>
+        </div>
+
+        <!-- ==================== PANEL 1: DEEPSEEK E2E LLM-JUDGE (deepseek-chat, 1,479Q) ==================== -->
+        <div class="bench-panel active" id="bpanel-deepseek">
+          <!-- VISUAL BARS VIEW -->
+          <div data-view="bars">
+            <div class="bar-race-grid">
+              <div class="race-card">
+                <div class="race-head">
+                  <div class="race-title">HotpotQA E2E with DeepSeek (<span class="mono">deepseek-chat</span> · 1,000Q)</div>
+                  <img class="tech-icon" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
+                </div>
+                <div class="race-sub">End-to-end LLM-Judge accuracy, Answer F1 &amp; Exact Match on all 1,000 validation questions</div>
+
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless + deepseek-chat (LLM-Judge)</strong></span>
+                    <span class="mono"><strong>86.7%</strong><span class="viz-delta">+18.6</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 86.7%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Vector RAG + deepseek-chat (LLM-Judge)</span></span>
+                    <span class="mono">68.1%</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 68.1%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless Answer F1</strong></span>
+                    <span class="mono"><strong>57.0%</strong><span class="viz-delta">+14.0</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 57.0%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Vector RAG Answer F1</span></span>
+                    <span class="mono">43.0%</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 43.0%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless Exact Match (EM)</strong></span>
+                    <span class="mono"><strong>36.1%</strong><span class="viz-delta">+10.2</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 36.1%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Vector RAG Exact Match (EM)</span></span>
+                    <span class="mono">25.9%</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 25.9%;"></div></div>
+                </div>
+              </div>
+
+              <div class="race-card">
+                <div class="race-head">
+                  <div class="race-title">LongMemEval E2E with DeepSeek (<span class="mono">deepseek-chat</span> · 479Q)</div>
+                  <img class="tech-icon" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
+                </div>
+                <div class="race-sub">Per-category E2E LLM-Judge accuracy (Overall: 71.4% vs 70.8% · E2E p50: 676.8 ms vs 709.1 ms)</div>
+
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><strong>single-session-user (64Q)</strong></span>
+                    <span class="mono"><strong>98.4%</strong> vs 96.9%<span class="viz-delta">+1.5</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 98.4%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><strong>knowledge-update (72Q)</strong></span>
+                    <span class="mono"><strong>87.5%</strong> vs 86.1%<span class="viz-delta">+1.4</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 87.5%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><strong>single-session-assistant (56Q)</strong></span>
+                    <span class="mono"><strong>76.8%</strong> vs 73.2%<span class="viz-delta">+3.6</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 76.8%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><strong>temporal-reasoning (132Q)</strong></span>
+                    <span class="mono"><strong>72.0%</strong> vs 68.9%<span class="viz-delta">+3.1</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 72.0%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><strong>single-session-preference (30Q)</strong></span>
+                    <span class="mono"><strong>63.3%</strong> vs 46.7%<span class="viz-delta">+16.6</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 63.3%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><span>multi-session (125Q)</span></span>
+                    <span class="mono">47.2% vs 55.2%</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar accent" style="width: 47.2%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL NUMBERS TABLE VIEW -->
+          <div data-view="table">
+            <div class="table-wrap">
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Benchmark &amp; System</th>
+                    <th scope="col">LLM Model</th>
+                    <th scope="col">LLM-Judge Accuracy</th>
+                    <th scope="col">Answer F1 / EM</th>
+                    <th scope="col">Avg Prompt Tokens</th>
+                    <th scope="col">Retrieval p50</th>
+                    <th scope="col">E2E p50</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight">
+                    <td>
+                      <span class="engine-cell">
+                        <svg class="tech-icon" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+                        <strong>Memless E2E (HotpotQA · 1,000Q)</strong>
+                        <span class="badge-win">+18.6 pts</span>
+                      </span>
+                    </td>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
+                        <span class="mono">deepseek-chat</span>
+                      </span>
+                    </td>
+                    <td class="mono badge-pass"><strong>86.7%</strong></td>
+                    <td class="mono"><strong>57.0%</strong> F1 · <strong>36.1%</strong> EM</td>
+                    <td class="mono">775.9</td>
+                    <td class="mono"><strong>0.0578 ms</strong> (2.81x)</td>
+                    <td class="badge-muted">—</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" />
+                        <span>Vector RAG E2E (HotpotQA · 1,000Q)</span>
+                      </span>
+                    </td>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
+                        <span class="mono">deepseek-chat</span>
+                      </span>
+                    </td>
+                    <td class="mono">68.1%</td>
+                    <td class="mono">43.0% F1 · 25.9% EM</td>
+                    <td class="mono">750.8</td>
+                    <td class="mono">0.1623 ms</td>
+                    <td class="badge-muted">—</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>
+                      <span class="engine-cell">
+                        <svg class="tech-icon" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+                        <strong>Memless E2E (LongMemEval · 479Q)</strong>
+                        <span class="badge-win">4.52x Retr.</span>
+                      </span>
+                    </td>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
+                        <span class="mono">deepseek-chat</span>
+                      </span>
+                    </td>
+                    <td class="mono badge-pass"><strong>71.4%</strong></td>
+                    <td class="badge-muted">6 Categories</td>
+                    <td class="mono">1,090.3</td>
+                    <td class="mono"><strong>0.0280 ms</strong></td>
+                    <td class="mono"><strong>676.8 ms</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" />
+                        <span>Vector RAG E2E (LongMemEval · 479Q)</span>
+                      </span>
+                    </td>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon-sm" src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/deepseek-color.svg" onerror="this.src='https://cdn.simpleicons.org/deepseek/4D6BFE'" alt="DeepSeek" />
+                        <span class="mono">deepseek-chat</span>
+                      </span>
+                    </td>
+                    <td class="mono">70.8%</td>
+                    <td class="badge-muted">6 Categories</td>
+                    <td class="mono">975.6</td>
+                    <td class="mono">0.1266 ms</td>
+                    <td class="mono">709.1 ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="disclosure-note">
+            <strong>Live DeepSeek E2E Source:</strong> <span class="mono">benchmarks/hf_llm_e2e_results.json</span> — full end-to-end generation + LLM-Judge evaluation powered by <strong>DeepSeek (<span class="mono">deepseek-chat</span>)</strong> across all <strong>1,000 HotpotQA</strong> validation questions and all <strong>479 LongMemEval</strong> answerable conversations.
+          </p>
+        </div>
+
+        <!-- ==================== PANEL 2: LONGMEMEVAL (479Q / 10,960 TURNS) ==================== -->
+        <div class="bench-panel" id="bpanel-longmem">
+          <!-- VISUAL BARS VIEW -->
+          <div data-view="bars">
+            <div class="bar-race-grid">
+              <div class="race-card">
+                <div class="race-head">
+                  <div class="race-title">Evidence Hit@5 &amp; Turn Recall@5 (479 LongMemEval Qs)</div>
+                  <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="LongMemEval" />
+                </div>
+                <div class="race-sub">Root-Skeleton BM25+ + Loci Bridges vs Pure Vector RAG (10,960 real turns)</div>
+
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless RustMemoryPalace (Hit@5)</strong></span>
+                    <span class="mono"><strong>86.8%</strong><span class="viz-delta">+4.1</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 86.8%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Pure Vector RAG (Hit@5)</span></span>
+                    <span class="mono">82.7%</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 82.7%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless RustMemoryPalace (Recall@5)</strong></span>
+                    <span class="mono"><strong>73.9%</strong><span class="viz-delta">+4.5</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 73.9%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Pure Vector RAG (Recall@5)</span></span>
+                    <span class="mono">69.4%</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 69.4%;"></div></div>
+                </div>
+              </div>
+
+              <div class="race-card">
+                <div class="race-head">
+                  <div class="race-title">Retrieval Latency p50 (lower is faster)</div>
+                  <img class="tech-icon-sm" src="https://cdn.simpleicons.org/rust/DEA584" alt="Rust" />
+                </div>
+                <div class="race-sub">RustMemoryPalace is 5.2x faster than Pure Vector RAG &amp; 4,400x faster than Zep</div>
+
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless RustMemoryPalace</strong></span>
+                    <span class="mono"><strong>0.0197 ms</strong><span class="viz-tag-blue">5.2x faster</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 19.3%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Pure Vector RAG</span></span>
+                    <span class="mono">0.1018 ms (p95 0.2014 ms)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 100%;"></div></div>
+                </div>
+                <div style="margin-top: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  Ingestion throughput: <strong>4,685.6 turns/sec</strong> across 10,960 real multi-session turns with <strong>$0 LLM indexing cost</strong>.
+                </div>
+              </div>
+            </div>
+
+            <!-- Per-Category Recall@5 Visual Grid -->
+            <div style="margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em;">
+              Per-Category Recall@5 on Real LongMemEval (479Q · RustMemoryPalace vs Pure Vector RAG)
+            </div>
+            <div class="cat-grid">
+              <div class="cat-cell">
+                <div class="cat-name"><span>single-session-user</span><span>64Q</span></div>
+                <div class="cat-scores"><span class="cat-memless">95.3%</span><span class="cat-vec">vs 89.8% Vector (+5.5)</span></div>
+              </div>
+              <div class="cat-cell">
+                <div class="cat-name"><span>single-session-assistant</span><span>56Q</span></div>
+                <div class="cat-scores"><span class="cat-memless">92.9%</span><span class="cat-vec">vs 85.7% Vector (+7.2)</span></div>
+              </div>
+              <div class="cat-cell">
+                <div class="cat-name"><span>knowledge-update</span><span>72Q</span></div>
+                <div class="cat-scores"><span class="cat-memless">82.4%</span><span class="cat-vec">vs 81.2% Vector (+1.2)</span></div>
+              </div>
+              <div class="cat-cell">
+                <div class="cat-name"><span>single-session-preference</span><span>30Q</span></div>
+                <div class="cat-scores"><span class="cat-memless">76.7%</span><span class="cat-vec">vs 65.0% Vector (+11.7)</span></div>
+              </div>
+              <div class="cat-cell">
+                <div class="cat-name"><span>temporal-reasoning</span><span>132Q</span></div>
+                <div class="cat-scores"><span class="cat-memless">69.7%</span><span class="cat-vec">vs 67.0% Vector (+2.7)</span></div>
+              </div>
+              <div class="cat-cell">
+                <div class="cat-name"><span>multi-session</span><span>125Q</span></div>
+                <div class="cat-scores"><span class="cat-memless">53.4%</span><span class="cat-vec">vs 48.4% Vector (+5.0)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL NUMBERS TABLE VIEW -->
+          <div data-view="table">
+            <div class="table-wrap">
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Agent Memory System</th>
+                    <th scope="col">Core Architecture</th>
+                    <th scope="col">LongMemEval / LoCoMo Metric</th>
+                    <th scope="col">Retrieval Latency (p50)</th>
+                    <th scope="col">Bi-Temporal</th>
+                    <th scope="col">Branching</th>
+                    <th scope="col">Zero-API Offline</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight">
+                    <td>
+                      <span class="engine-cell">
+                        <svg class="tech-icon" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+                        <strong>Memless RustMemoryPalace</strong>
+                        <span class="badge-win">Measured</span>
+                      </span>
+                    </td>
+                    <td>Root-Skeleton BM25+ + Loci Bridges</td>
+                    <td class="mono"><strong>93.5%</strong> Hit@10 · <strong>86.8%</strong> Hit@5 · <strong>73.9%</strong> R@5</td>
+                    <td class="mono"><strong>0.0197 ms</strong> (5.2x faster)</td>
+                    <td class="badge-pass">Native (as_of)</td>
+                    <td class="badge-pass">fork / merge</td>
+                    <td class="badge-pass">$0 LLM tax</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="Pure Vector RAG" />
+                        <span>Pure Vector RAG</span>
+                        <span class="badge-pub">Measured</span>
+                      </span>
+                    </td>
+                    <td>Cosine Similarity Chunks</td>
+                    <td class="mono">93.3% Hit@10 · 82.7% Hit@5 · 69.4% R@5</td>
+                    <td class="mono">0.1018 ms (p95 0.201 ms)</td>
+                    <td class="badge-fail">No temporal graph</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-pass">Yes</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/neo4j/4581C3" alt="Zep Graphiti" />
+                        <span>Zep / Graphiti</span>
+                        <span class="badge-pub">Published</span>
+                      </span>
+                    </td>
+                    <td>Bi-Temporal KG (Requires Neo4j/Falkor)</td>
+                    <td class="mono">~94.7% LoCoMo / ~90.2% LongMemEval</td>
+                    <td class="mono">87–155 ms</td>
+                    <td class="badge-pass">Native</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">LLM required</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/openai/14161C" alt="Mem0" onerror="this.style.display='none'" />
+                        <span>Mem0</span>
+                        <span class="badge-pub">Published</span>
+                      </span>
+                    </td>
+                    <td>Fact Extraction + Vector/Graph</td>
+                    <td class="mono">~92.5% LoCoMo / ~94.4% LongMemEval</td>
+                    <td class="mono">1,000–1,400 ms</td>
+                    <td class="badge-warn">Overwrite</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">LLM required</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/git/F05032" alt="Letta MemGPT" />
+                        <span>Letta (MemGPT)</span>
+                        <span class="badge-pub">Published</span>
+                      </span>
+                    </td>
+                    <td>Agent-Managed OS Memory Blocks</td>
+                    <td class="mono">~93.4% DMR</td>
+                    <td class="badge-muted">Agent-loop bound</td>
+                    <td class="badge-warn">Self-edited</td>
+                    <td class="badge-warn">Git-context</td>
+                    <td class="badge-fail">No</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="disclosure-note">
+            <strong>Live Source:</strong> <span class="mono">benchmarks/hf_longmemeval_results.json</span> — evaluated across all <strong>479 questions</strong> and <strong>10,960 real conversation turns</strong> from <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval" target="_blank" rel="noopener">xiaowu0162/longmemeval (ICLR 2025 longmemeval_oracle)</a> at <strong>4,685.6 turns/sec</strong> ingestion throughput.
+          </p>
+        </div>
+
+        <!-- ==================== PANEL 3: HOTPOTQA GRAPHRAG (1,000 REAL QUESTIONS) ==================== -->
+        <div class="bench-panel" id="bpanel-hotpot">
+          <!-- VISUAL BARS VIEW -->
+          <div data-view="bars">
+            <div class="bar-race-grid">
+              <div class="race-card">
+                <div class="race-head">
+                  <div class="race-title">Full Multi-Hop Bridge Hit@5 &amp; Hit@2 (1,000 HotpotQA Qs)</div>
+                  <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="HotpotQA" />
+                </div>
+                <div class="race-sub">Both gold bridge documents retrieved together (higher is better)</div>
+
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless RustMemoryPalace (Bridge Hit@5)</strong></span>
+                    <span class="mono"><strong>83.8%</strong><span class="viz-tag-blue">2.12x</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 83.8%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Pure Vector RAG (Bridge Hit@5)</span></span>
+                    <span class="mono">39.5%</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 39.5%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless RustMemoryPalace (Bridge Hit@2)</strong></span>
+                    <span class="mono"><strong>34.8%</strong><span class="viz-tag-blue">2.72x</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 34.8%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Pure Vector RAG (Bridge Hit@2)</span></span>
+                    <span class="mono">12.8%</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 12.8%;"></div></div>
+                </div>
+              </div>
+
+              <div class="race-card">
+                <div class="race-head">
+                  <div class="race-title">Recall@5 &amp; Microsecond Latency (1,000 HotpotQA Qs)</div>
+                  <img class="tech-icon-sm" src="https://cdn.simpleicons.org/rust/DEA584" alt="Rust" />
+                </div>
+                <div class="race-sub">+27.3 pts higher Recall@5 AND 2.9x faster than Pure Vector RAG</div>
+
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless RustMemoryPalace RAG</strong></span>
+                    <span class="mono"><strong>91.3%</strong> R@5 · <strong>0.0169 ms</strong></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 91.3%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/pytorch/EE4C2C" alt="HippoRAG" /><span>HippoRAG / HippoRAG 2 (Published R@10)</span></span>
+                    <span class="mono">80–85% (tens of ms)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar accent" style="width: 82.5%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/microsoft/5E5E5E" alt="Microsoft GraphRAG" onerror="this.style.display='none'" /><span>Microsoft GraphRAG (Published R@10)</span></span>
+                    <span class="mono">82–84% (seconds)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar accent" style="width: 83%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Vector RAG" /><span>Pure Vector RAG Baseline</span></span>
+                    <span class="mono">64.0% R@5 · 0.0490 ms</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 64.0%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL NUMBERS TABLE VIEW -->
+          <div data-view="table">
+            <div class="table-wrap">
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th scope="col">GraphRAG System</th>
+                    <th scope="col">Retrieval Recall@5 / @10</th>
+                    <th scope="col">Full Multi-Hop Bridge Hit@5</th>
+                    <th scope="col">Retrieval Latency (p50)</th>
+                    <th scope="col">Indexing LLM Cost</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight">
+                    <td>
+                      <span class="engine-cell">
+                        <svg class="tech-icon" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+                        <strong>Memless RustMemoryPalace RAG</strong>
+                        <span class="badge-win">Measured</span>
+                      </span>
+                    </td>
+                    <td class="mono"><strong>91.3%</strong> R@5 (58.4% R@2)</td>
+                    <td class="mono badge-pass"><strong>83.8%</strong> (2.12x Vector)</td>
+                    <td class="mono"><strong>0.0169 ms</strong> (2.9x faster)</td>
+                    <td class="badge-pass">$0 (Zero-LLM offline)</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="Pure Vector RAG" />
+                        <span>Pure Vector RAG Baseline</span>
+                        <span class="badge-pub">Measured</span>
+                      </span>
+                    </td>
+                    <td class="mono">64.0% R@5 (41.2% R@2)</td>
+                    <td class="mono">39.5% (12.8% Hit@2)</td>
+                    <td class="mono">0.0490 ms (p95 0.0596 ms)</td>
+                    <td class="badge-pass">$0</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/microsoft/5E5E5E" alt="Microsoft GraphRAG" onerror="this.style.display='none'" />
+                        <span>Microsoft GraphRAG</span>
+                        <span class="badge-pub">Published</span>
+                      </span>
+                    </td>
+                    <td class="mono">82–84% (R@10, F1 ~80%)</td>
+                    <td>High</td>
+                    <td class="badge-muted">Seconds (Community query)</td>
+                    <td class="badge-fail">Very High (LLM summaries)</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/pytorch/EE4C2C" alt="HippoRAG" />
+                        <span>HippoRAG / HippoRAG 2</span>
+                        <span class="badge-pub">Published</span>
+                      </span>
+                    </td>
+                    <td class="mono">80–85% (R@10, F1 ~74–76%)</td>
+                    <td>High (+5–7% over dense)</td>
+                    <td class="mono">Tens of ms (PPR)</td>
+                    <td class="badge-warn">Medium (OpenIE LLM)</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/langchain/1C3C3C" alt="LightRAG" onerror="this.style.display='none'" />
+                        <span>LightRAG</span>
+                        <span class="badge-pub">Published</span>
+                      </span>
+                    </td>
+                    <td class="mono">~77% (Answer F1)</td>
+                    <td>Medium-High</td>
+                    <td class="mono">Hundreds of ms</td>
+                    <td class="badge-warn">Medium (Dual-view LLM)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="disclosure-note">
+            <strong>Live Source:</strong> <span class="mono">benchmarks/hf_hotpotqa_results.json</span> — reproduce with <span class="mono">uv run python -m benchmarks.hf_hotpotqa_rag_benchmark</span> on 1,000 real distractor validation questions from <a href="https://huggingface.co/datasets/hotpotqa/hotpot_qa" target="_blank" rel="noopener">hotpotqa/hotpot_qa</a> (p95 latency: <strong>0.0255 ms</strong> vs 0.0596 ms Vector RAG).
+          </p>
+        </div>
+
+        <!-- ==================== PANEL 4: FB15k-237 GRAPH DB (310,116 REAL TRIPLES) ==================== -->
+        <div class="bench-panel" id="bpanel-fb15k">
+          <!-- VISUAL BARS VIEW -->
+          <div data-view="bars">
+            <div class="bar-race-grid">
+              <div class="race-card">
+                <div class="race-head">
+                  <div class="race-title">2-Hop BFS Latency on FB15k-237 (p50, lower is faster)</div>
+                  <img class="tech-icon-sm" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="FB15k-237" />
+                </div>
+                <div class="race-sub">310,116 real Freebase triples · 14,541 real entities · 237 relations</div>
+
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless 16-Shard Rust</strong></span>
+                    <span class="mono"><strong>0.006 ms</strong><span class="viz-tag-blue">1,202x</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 1.5%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless Compressed CSR</strong></span>
+                    <span class="mono"><strong>0.007 ms</strong><span class="viz-tag-blue">1,030x</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 2%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="NetworkX" /><span>NetworkX (RAM-only)</span></span>
+                    <span class="mono">0.195 ms</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 6%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/duckdb/EAB308" alt="DuckDB" /><span>DuckDB (On-Disk SQL)</span></span>
+                    <span class="mono">7.213 ms</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 100%;"></div></div>
+                </div>
+              </div>
+
+              <div class="race-card">
+                <div class="race-head">
+                  <div class="race-title">Ingestion Speed &amp; Disk Footprint (FB15k-237)</div>
+                  <img class="tech-icon-sm" src="https://cdn.simpleicons.org/rust/DEA584" alt="Rust" />
+                </div>
+                <div class="race-sub">Ingesting all 310,116 triples + writing compressed index to disk</div>
+
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless Compressed CSR</strong></span>
+                    <span class="mono"><strong>7.43M/s</strong> · 2.39 MB (8.08 B)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 100%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless 16-Shard Rust</strong></span>
+                    <span class="mono"><strong>6.79M/s</strong> · 11.94 MB (40.38 B)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 91%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/duckdb/EAB308" alt="DuckDB" /><span>DuckDB (On-Disk SQL)</span></span>
+                    <span class="mono">2.68M/s · 8.01 MB (27.09 B)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar accent" style="width: 36%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="NetworkX" /><span>NetworkX (RAM-only)</span></span>
+                    <span class="mono">470K/s · 0 MB (Volatile)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 6.3%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL NUMBERS TABLE VIEW -->
+          <div data-view="table">
+            <div class="table-wrap">
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Engine</th>
+                    <th scope="col">Ingestion (310,116 triples)</th>
+                    <th scope="col">Disk Size (B/edge)</th>
+                    <th scope="col">2-Hop BFS (p50)</th>
+                    <th scope="col">Shortest Path (p50)</th>
+                    <th scope="col">Time-Travel as_of (p50)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight">
+                    <td>
+                      <span class="engine-cell">
+                        <svg class="tech-icon" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+                        <strong>Memless Compressed CSR</strong>
+                        <span class="badge-win">8.08 B</span>
+                      </span>
+                    </td>
+                    <td class="mono"><strong>41.73 ms</strong> (7.43M/s)</td>
+                    <td class="mono"><strong>2.39 MB</strong> (8.08 B)</td>
+                    <td class="mono"><strong>0.007 ms</strong></td>
+                    <td class="mono">0.721 ms</td>
+                    <td class="mono"><strong>0.029 ms</strong> (Direct Disk)</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>
+                      <span class="engine-cell">
+                        <svg class="tech-icon" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+                        <strong>Memless 16-Shard Rust</strong>
+                      </span>
+                    </td>
+                    <td class="mono"><strong>45.68 ms</strong> (6.79M/s)</td>
+                    <td class="mono">11.94 MB (40.38 B)</td>
+                    <td class="mono"><strong>0.006 ms</strong></td>
+                    <td class="mono"><strong>0.427 ms</strong></td>
+                    <td class="mono"><strong>0.0005 ms</strong> (500 ns RAM)</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/duckdb/EAB308" alt="DuckDB" />
+                        <span>DuckDB (On-Disk SQL)</span>
+                      </span>
+                    </td>
+                    <td class="mono">115.53 ms (2.68M/s)</td>
+                    <td class="mono">8.01 MB (27.09 B)</td>
+                    <td class="mono">7.213 ms</td>
+                    <td class="mono">11.199 ms</td>
+                    <td class="mono">1.222 ms</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="NetworkX" />
+                        <span>NetworkX (RAM-Only)</span>
+                      </span>
+                    </td>
+                    <td class="mono">659.53 ms (470K/s)</td>
+                    <td class="badge-fail">0 MB (Volatile)</td>
+                    <td class="mono">0.195 ms</td>
+                    <td class="mono">0.072 ms</td>
+                    <td class="mono">0.0124 ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="disclosure-note">
+            <strong>Live Source:</strong> <span class="mono">benchmarks/hf_fb15k237_results.json</span> — also includes <strong>1-Bit POPCNT Vectors</strong> on 14,541 real entities (<strong>0.19 ms</strong> build, <strong>0.55 MB</strong> RAM, <strong>0.045 ms</strong> Top-10 search), <strong>Agentic NL QA</strong> (<strong>8/8 = 100.0%</strong> in <strong>2.73 ms</strong> avg vs Vector RAG <strong>1/8 = 12.5%</strong>), and a live <strong>3-Node RF=2 TCP Cluster</strong> run (<strong>8,065 ops/s</strong> across 16,000 RPCs in 1,983.97 ms on a 1T virtual agent ID space).
+          </p>
+        </div>
+
+        <!-- ==================== PANEL 5: MARKET LANDSCAPE & PLANET-SCALE COMPRESSION ==================== -->
+        <div class="bench-panel" id="bpanel-landscape">
+          <div class="scale-grid">
+            <div class="scale-cell">
+              <div class="scale-num">1 Billion Real Edges</div>
+              <div class="scale-size">7.52 GB</div>
+              <div class="scale-desc">Fits on a laptop SSD at measured 8.08 B/edge real FB15k-237 density.</div>
+            </div>
+            <div class="scale-cell">
+              <div class="scale-num">100 Billion Real Edges</div>
+              <div class="scale-size">0.73 TB</div>
+              <div class="scale-desc">Fits comfortably on a single 2 TB NVMe SSD with O(1) disk seek.</div>
+            </div>
+            <div class="scale-cell">
+              <div class="scale-num">1 Trillion Real Edges</div>
+              <div class="scale-size">7.35 TB</div>
+              <div class="scale-desc">4–8 NVMe cluster nodes via Consistent Hash Ring (RF=2/3).</div>
+            </div>
+            <div class="scale-cell">
+              <div class="scale-num">1B Vectors (256d)</div>
+              <div class="scale-size">37.25 GB</div>
+              <div class="scale-desc">1-Bit POPCNT quantization (25.6x–32x smaller than float32).</div>
+            </div>
+          </div>
+
+          <!-- VISUAL BARS VIEW -->
+          <div data-view="bars">
+            <div class="bar-race-grid">
+              <div class="race-card">
+                <div class="race-head">
+                  <div class="race-title">Native Agentic Capabilities Coverage (out of 5)</div>
+                  <svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+                </div>
+                <div class="race-sub">Native NL (AR/EN) · Bi-Temporal · Branching · Provenance · Native MCP Server</div>
+
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless v0.4 (Rust Core)</strong></span>
+                    <span class="mono"><strong>5 / 5 Native</strong></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 100%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/cloudflare/F38020" alt="HydraDB" /><span>HydraDB (Managed SaaS)</span></span>
+                    <span class="mono">2.5 / 5 (Cloud API)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar accent" style="width: 50%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/cplusplus/00599C" alt="Memgraph" /><span>Memgraph (C++ In-Memory)</span></span>
+                    <span class="mono">1.5 / 5 (MCP Native)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 30%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/neo4j/4581C3" alt="Neo4j" /><span>Neo4j / FalkorDB</span></span>
+                    <span class="mono">1 / 5 (External wrappers)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 20%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/arangodb/687523" alt="ArangoDB" /><span>ArangoDB / Dgraph / Neptune / TigerGraph</span></span>
+                    <span class="mono">0 / 5 Native Agentic</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 4%;"></div></div>
+                </div>
+              </div>
+
+              <div class="race-card">
+                <div class="race-head">
+                  <div class="race-title">Storage Footprint per Edge (lower is better)</div>
+                  <img class="tech-icon-sm" src="https://cdn.simpleicons.org/rust/DEA584" alt="Rust" />
+                </div>
+                <div class="race-sub">Real FB15k-237 bytes/edge vs DuckDB &amp; traditional JVM property graph stores</div>
+
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg><strong>Memless Compressed CSR</strong></span>
+                    <span class="mono"><strong>8.08 B/edge</strong><span class="viz-tag-blue">3.35x smaller</span></span>
+                  </div>
+                  <div class="race-track"><div class="race-bar primary" style="width: 12%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/duckdb/EAB308" alt="DuckDB" /><span>DuckDB (On-Disk SQL)</span></span>
+                    <span class="mono">27.09 B/edge</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar accent" style="width: 40%;"></div></div>
+                </div>
+                <div class="race-row">
+                  <div class="race-meta">
+                    <span class="race-meta-left"><img class="tech-icon-sm" src="https://cdn.simpleicons.org/neo4j/4581C3" alt="Neo4j" /><span>Neo4j (JVM Property Store)</span></span>
+                    <span class="mono">~34–100+ B/edge</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar" style="width: 100%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL NUMBERS TABLE VIEW -->
+          <div data-view="table">
+            <div class="table-wrap">
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Database</th>
+                    <th scope="col">Deployment</th>
+                    <th scope="col">Storage / Edge</th>
+                    <th scope="col">Native NL Query</th>
+                    <th scope="col">Bi-Temporal</th>
+                    <th scope="col">Branching</th>
+                    <th scope="col">Provenance</th>
+                    <th scope="col">MCP Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight">
+                    <td>
+                      <span class="engine-cell">
+                        <svg class="tech-icon" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+                        <strong>Memless</strong>
+                        <span class="badge-win">v0.4</span>
+                      </span>
+                    </td>
+                    <td>Embedded Rust + HTTP + MCP + Cluster</td>
+                    <td class="mono"><strong>8.08 B/edge</strong></td>
+                    <td class="badge-pass">Yes (AR/EN)</td>
+                    <td class="badge-pass">Native</td>
+                    <td class="badge-pass">Native</td>
+                    <td class="badge-pass">Native</td>
+                    <td class="badge-pass">Native</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/neo4j/4581C3" alt="Neo4j" />
+                        <span>Neo4j</span>
+                      </span>
+                    </td>
+                    <td>JVM Server</td>
+                    <td class="mono">~34–100+ B</td>
+                    <td class="badge-warn">External</td>
+                    <td class="badge-fail">Manual</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-warn">External</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/redis/FF4438" alt="FalkorDB" />
+                        <span>FalkorDB</span>
+                      </span>
+                    </td>
+                    <td>Redis Module</td>
+                    <td class="badge-muted">Sparse Matrices</td>
+                    <td class="badge-warn">SDK</td>
+                    <td class="badge-fail">Manual</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-warn">External</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/arangodb/687523" alt="ArangoDB" />
+                        <span>ArangoDB</span>
+                      </span>
+                    </td>
+                    <td>C++ Server</td>
+                    <td class="badge-muted">RocksDB</td>
+                    <td class="badge-fail">AQL</td>
+                    <td class="badge-fail">Manual</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/dgraph/E50695" alt="Dgraph" />
+                        <span>Dgraph</span>
+                      </span>
+                    </td>
+                    <td>Go Distributed</td>
+                    <td class="badge-muted">BadgerDB</td>
+                    <td class="badge-fail">DQL/GQL</td>
+                    <td class="badge-fail">Manual</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="Amazon Neptune" />
+                        <span>Amazon Neptune</span>
+                      </span>
+                    </td>
+                    <td>AWS Managed</td>
+                    <td class="badge-muted">AWS Cloud</td>
+                    <td class="badge-fail">Cypher</td>
+                    <td class="badge-fail">Manual</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/cplusplus/00599C" alt="Memgraph" />
+                        <span>Memgraph</span>
+                      </span>
+                    </td>
+                    <td>C++ In-Memory</td>
+                    <td class="badge-muted">RAM</td>
+                    <td class="badge-warn">External</td>
+                    <td class="badge-fail">Manual</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-pass">Yes</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/docker/2496ED" alt="TigerGraph" />
+                        <span>TigerGraph</span>
+                      </span>
+                    </td>
+                    <td>C++ MPP Cluster</td>
+                    <td class="badge-muted">Compressed MPP</td>
+                    <td class="badge-fail">GSQL</td>
+                    <td class="badge-fail">Manual</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                    <td class="badge-fail">No</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="engine-cell">
+                        <img class="tech-icon" src="https://cdn.simpleicons.org/cloudflare/F38020" alt="HydraDB" />
+                        <span>HydraDB</span>
+                      </span>
+                    </td>
+                    <td>Managed SaaS</td>
+                    <td class="badge-muted">Cloud</td>
+                    <td class="badge-warn">API</td>
+                    <td class="badge-pass">Yes</td>
+                    <td class="badge-warn">Partial</td>
+                    <td class="badge-warn">Partial</td>
+                    <td class="badge-warn">Partial</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="disclosure-note">
+            <strong>Trillion-Agent Concurrency:</strong> Zero-State Virtual Tenant Hashing (<strong>0 bytes</strong> per idle agent) + Consistent Hash Ring (<span class="mono">RF=2/3</span>) + Live 3-Node TCP Cluster. Spin up Docker peers locally via <span class="mono">docker compose -f benchmarks/docker-compose.yml up -d</span>.
+          </p>
+        </div>
+
+        <!-- Core Tech Stack 4-Column Summary with Real Icons -->
+        <div class="stack-grid reveal" style="transition-delay: 160ms;">
+          <div class="stack-card">
+            <div class="stack-card-head">
+              <img class="tech-icon" src="https://cdn.simpleicons.org/rust/DEA584" alt="Rust" />
+              <div class="stack-card-title">Storage &amp; Graph Core</div>
+            </div>
+            <div class="stack-card-tech">Rust (PyO3 + abi3)</div>
+            <div class="stack-card-desc">RustMemoryPalace (Root-Skeleton BM25+ + Loci Bridges), Compressed CSR (8.08 B/edge), 16-Shard Parallel Engine, 1-Bit POPCNT Vectors, TCP Cluster.</div>
+          </div>
+          <div class="stack-card">
+            <div class="stack-card-head">
+              <img class="tech-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="Python" />
+              <div class="stack-card-title">Agentic SDK &amp; NL Engine</div>
+            </div>
+            <div class="stack-card-tech">Python 3.11+ &amp; Pydantic</div>
+            <div class="stack-card-desc">Hybrid + GraphDSL + Multi-Hop Query Router, Temporal Conflict Resolution, Memory Branching, Bilingual (Arabic &amp; English).</div>
+          </div>
+          <div class="stack-card">
+            <div class="stack-card-head">
+              <img class="tech-icon" src="https://cdn.simpleicons.org/fastapi/009688" alt="FastAPI" />
+              <div class="stack-card-title">Serving &amp; Agents</div>
+            </div>
+            <div class="stack-card-tech">FastAPI + MCP (JSON-RPC 2.0)</div>
+            <div class="stack-card-desc">Embedded in-process library, REST API, Native MCP stdio Server for Claude/Cursor/Antigravity, and CLI.</div>
+          </div>
+          <div class="stack-card">
+            <div class="stack-card-head">
+              <img class="tech-icon" src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="Hugging Face" />
+              <div class="stack-card-title">Real Benchmark Datasets</div>
+            </div>
+            <div class="stack-card-tech">LongMemEval · HotpotQA · FB15k-237</div>
+            <div class="stack-card-desc">Verified live on 479 multi-session conversations (10,960 turns), 1,000 multi-hop QA pairs, and 310,116 real KG triples.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4B. TIERED MINI-PROJECTS (MEMORY & RAG) ==================== -->
+      <section class="examples-section" id="examples">
+        <div class="reveal">
+          <div class="section-eyebrow">Mini-Projects · Memory &amp; RAG at Every Level</div>
+          <h2 class="bench-title">Build with Memless in minutes</h2>
+          <p class="bench-sub">Runnable examples inside <span class="mono">examples/</span> covering Bilingual Agent Memory, Multi-Hop GraphRAG, and Multi-Agent Branching + Provenance.</p>
+        </div>
+        <div class="examples-grid reveal" style="transition-delay: 80ms;">
+          <article class="ex-card">
+            <div class="ex-head">
+              <div class="ex-level">Level 1 · Agent Memory</div>
+              <div class="ex-title">Bilingual Memory &amp; Time-Travel</div>
+              <div class="ex-desc">Automatic contradiction resolution in English &amp; Arabic with historical <code>as_of</code> queries.</div>
+            </div>
+            <pre class="ex-code">from datetime import datetime, timezone
+from memless import MemlessDB
+
+with MemlessDB(":memory:") as db:
+  t1 = datetime(2026, 1, 15, tzinfo=timezone.utc)
+  t2 = datetime(2026, 5, 10, tzinfo=timezone.utc)
+  db.remember("أحمد يعمل في شركة النيل.", valid_from=t1)
+  db.remember("أحمد يعمل في شركة المستقبل.", valid_from=t2)
+  print(db.ask("أحمد يعمل في أي شركة؟").answer)</pre>
+            <div class="ex-foot">uv run python examples/01_memory_bilingual_timetravel.py</div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-head">
+              <div class="ex-level">Level 2 · Multi-Hop GraphRAG</div>
+              <div class="ex-title">RustMemoryPalace (0.017 ms)</div>
+              <div class="ex-desc">Auto-discovers cross-document entity bridges and solves multi-hop queries without LLM indexing.</div>
+            </div>
+            <pre class="ex-code">from memless._core import RustMemoryPalace
+
+p = RustMemoryPalace()
+p.add_locus("American History X", "Directed by Tony Kaye.", 1.0, False)
+p.add_locus("Tony Kaye", "Born in London, UK.", 2.0, False)
+p.build_entity_bridges()
+hits = p.query("Where was the director born?", top_k=2)
+print(hits)</pre>
+            <div class="ex-foot">uv run python examples/02_multihop_graphrag.py</div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-head">
+              <div class="ex-level">Level 3 · Multi-Agent Workflow</div>
+              <div class="ex-title">Branching, Scopes &amp; Provenance</div>
+              <div class="ex-desc">Team/Private ACLs, <code>fork_branch()</code> safe sandboxes, and <code>Run→Step→Tool→Decision</code> audit trails.</div>
+            </div>
+            <pre class="ex-code">from memless import AgentContext, MemlessDB
+
+with MemlessDB("agent.wal") as db:
+  ctx = AgentContext(agent_id="coder", namespaces=["team"])
+  db.fork_branch("exp_cache", context=ctx)
+  db.remember("Auth uses SQLiteCache.", context=ctx, branch_id="exp_cache")
+  db.discard_branch("exp_cache")</pre>
+            <div class="ex-foot">uv run python examples/03_multiagent_branching_provenance.py</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 5. AEO FAQ & QUICKSTART ==================== -->
+      <section class="aeo-section" id="faq">
+        <div class="reveal">
+          <div class="section-eyebrow">Answer Engine Ready · Technical Reference</div>
+          <h2 class="aeo-title">Direct answers for engineers &amp; AI agents</h2>
+          <div class="faq-list" id="faqList">
+            <div class="faq-item open">
+              <button class="faq-q" aria-expanded="true">
+                <span>How does Memless RustMemoryPalace perform on LongMemEval vs Zep, Mem0 &amp; Vector RAG?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a" style="max-height: 280px;">
+                <div class="faq-a-inner">Across all 479 official ICLR 2025 LongMemEval conversations (10,960 real turns ingested at 4,685.6 turns/s), Memless RustMemoryPalace achieves <strong>93.5% Evidence Hit@10</strong>, <strong>86.8% Hit@5</strong>, and <strong>73.9% Recall@5</strong> in <strong>0.0197 ms p50</strong> (5.2x faster than Pure Vector RAG's 0.1018 ms) with <strong>$0 LLM tax</strong> — beating Vector RAG in all 6 categories.</div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                <span>How does Memless RustMemoryPalace RAG perform on HotpotQA?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner">On 1,000 real HotpotQA distractor validation questions, Memless RustMemoryPalace RAG achieves <strong>91.3% Recall@5</strong> (+27.3 pts over Pure Vector RAG's 64.0%), <strong>83.8% Full Multi-Hop Bridge Hit@5</strong> (<strong>2.12x</strong> Vector RAG's 39.5%), and <strong>34.8% Bridge Hit@2</strong> (<strong>2.72x</strong> Vector RAG) in <strong>0.0169 ms p50</strong> (2.9x faster than Vector RAG) with $0 offline indexing cost.</div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                <span>How does Memless compare to DuckDB &amp; NetworkX on FB15k-237?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner">On all 310,116 real Freebase triples (14,541 entities, 237 relations), Memless Compressed CSR ingests in 41.73 ms (7.43M/s) into 2.39 MB (8.08 B/edge — 3.35x smaller than DuckDB's 8.01 MB) and runs 2-hop BFS in 0.007 ms p50 (1,030x faster than DuckDB's 7.213 ms). Memless 16-Shard Rust reaches 0.006 ms 2-hop BFS (1,202x faster) and 0.0005 ms (500 ns) RAM time-travel.</div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                <span>How much storage do 1B, 100B, or 1T real KG edges require?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner">At the verified 8.08 B/edge real FB15k-237 compression rate, 1 billion edges require <strong>7.52 GB</strong> (fits on a laptop SSD), 100 billion edges require <strong>0.73 TB</strong> (fits on one 2 TB NVMe SSD), and 1 trillion edges require <strong>7.35 TB</strong>. One billion 256d 1-bit POPCNT vectors require <strong>37.25 GB</strong> of RAM.</div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                <span>Can I connect Memless directly to Claude, Cursor, or Antigravity via MCP?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner">Yes. Run <code>uv run memless --db agent.wal mcp</code> for a zero-config JSON-RPC 2.0 MCP Server over stdio, or <code>uv run memless --db agent.wal serve --port 8080</code> for FastAPI REST endpoints.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quickstart-box reveal" id="quickstart" style="transition-delay: 90ms;">
+          <div class="qs-head">
+            <span class="qs-head-title">
+              <svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+              Quickstart · Memless v0.4
+            </span>
+            <button class="qs-copy" id="copyCodeBtn">Copy snippet</button>
+          </div>
+          <pre class="qs-code" id="quickstartCode"><span class="c-muted"># 1. Install &amp; compile Rust Core (--release)</span>
+uv sync --extra dev --extra bench
+uv run maturin develop --release
+uv run pytest -v
+
+<span class="c-muted"># 2. Run all 3 live Hugging Face benchmarks</span>
+uv run python -m benchmarks.hf_longmemeval_benchmark
+uv run python -m benchmarks.hf_hotpotqa_rag_benchmark
+uv run python -m benchmarks.hf_fb15k237_benchmark
+
+<span class="c-muted"># 3. Embedded Python SDK (Bi-Temporal + Branching)</span>
+<span class="c-blue">from</span> datetime <span class="c-blue">import</span> datetime, timezone
+<span class="c-blue">from</span> memless <span class="c-blue">import</span> MemlessDB
+
+<span class="c-blue">with</span> MemlessDB(<span class="c-blue">"agent.wal"</span>) <span class="c-blue">as</span> db:
+    t1 = datetime(2026, 1, 10, tzinfo=timezone.utc)
+    t2 = datetime(2026, 4, 20, tzinfo=timezone.utc)
+    db.remember(<span class="c-blue">"OrderService uses Redis."</span>, valid_from=t1)
+    db.remember(<span class="c-blue">"OrderService switched from Redis to Dragonfly."</span>, valid_from=t2)
+
+    res = db.ask(<span class="c-blue">"What changed for OrderService and why?"</span>)
+    past = db.ask(<span class="c-blue">"What does OrderService use?"</span>, as_of=datetime(2026, 2, 1, tzinfo=timezone.utc))
+
+<span class="c-muted"># 4. FastAPI REST or Native MCP Server</span>
+uv run memless --db agent.wal serve --port 8080
+uv run memless --db agent.wal mcp</pre>
+          <div class="qs-foot">
+            <span class="engine-cell">
+              <img class="tech-icon-sm" src="https://cdn.simpleicons.org/rust/DEA584" alt="Rust" />
+              <img class="tech-icon-sm" src="https://cdn.simpleicons.org/python/3776AB" alt="Python" />
+              <span>MIT License · Rust + Python ≥3.11</span>
+            </span>
+            <span class="mono">v0.4.0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. NIGHT BAND (SECOND TORN-PAPER SHADER) ==================== -->
+      <section class="night-band" aria-label="Closing call to action with interactive torn night sky">
+        <canvas class="night-canvas" id="nightCanvas" aria-label="Interactive torn paper sky revealing a starry night"></canvas>
+        <div class="night-overlay">
+          <h2 class="night-headline" data-reveal>
+            <span class="line-mask"><span class="line-inner">Turn Memory Into</span></span>
+            <span class="line-mask"><span class="line-inner">Deterministic Truth</span></span>
+          </h2>
+          <div class="night-bottom">
+            <p class="night-copy">91.3% HotpotQA Recall@5 in 16.9 µs, 93.5% LongMemEval Hit@10 in 19.7 µs, and 8.08 B/edge on FB15k-237 — zero external database ops.</p>
+            <a href="#quickstart" class="btn-white">Start with Memless</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-brand">
+        <svg class="tech-icon-sm" aria-hidden="true"><use href="#memless-real-logo" /></svg>
+        <span>© 2026 Memless Labs · MIT Open Source · RustMemoryPalace v0.4</span>
+      </div>
+      <div class="footer-links">
+        <a href="docs.html">/docs</a>
+        <span>·</span>
+        <a href="#features">Architecture</a>
+        <span>·</span>
+        <a href="#benchmarks">Benchmarks</a>
+        <span>·</span>
+        <a href="#examples">Examples</a>
+        <span>·</span>
+        <a href="#quickstart">MCP &amp; SDK</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ==================== NAV DRAWER ==================== */
+      const menuBtn = document.getElementById("menuBtn");
+      const navDrawer = document.getElementById("navDrawer");
+      if (menuBtn && navDrawer) {
+        menuBtn.addEventListener("click", () => {
+          const open = navDrawer.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+        });
+        navDrawer.querySelectorAll("a").forEach((a) => {
+          a.addEventListener("click", () => {
+            navDrawer.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+            const tabKey = a.getAttribute("data-open-tab");
+            if (tabKey) activateBenchTab(tabKey);
+          });
+        });
+        document.addEventListener("click", (e) => {
+          if (!navDrawer.contains(e.target) && !menuBtn.contains(e.target)) {
+            navDrawer.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      /* ==================== SCROLL REVEALS ==================== */
+      const revealEls = document.querySelectorAll("[data-reveal], .reveal");
+      if (REDUCED_MOTION) {
+        revealEls.forEach((el) => el.classList.add("in"));
+      } else {
+        const revObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                revObs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+        revealEls.forEach((el) => revObs.observe(el));
+      }
+
+      /* ==================== FEATURES TABS + FLOATING GLASS CHART (100% NEW METRICS) ==================== */
+      const FEATURE_TABS = [
+        {
+          heading: "91.3% Recall@5 on HotpotQA in 16.9 µs",
+          para: "RustMemoryPalace combines Root-Skeleton BM25+ with Loci Bridges to hit 83.8% Full Multi-Hop Bridge Hit@5 (2.12x Vector RAG) in 0.0169 ms p50 at $0 LLM cost.",
+          items: [
+            { title: "91.3% Recall@5", desc: "+27.3 pts over Pure Vector RAG (64.0%)", icon: "M9 3a6 6 0 1 0 4.2 10.2L17 17" },
+            { title: "83.8% Bridge Hit@5", desc: "2.12x Vector RAG · 34.8% Hit@2 (2.72x)", icon: "M4 6h4v4H4zM12 10h4v4h-4zM8 8h4v4" },
+            { title: "0.0169 ms p50 Latency", desc: "2.9x faster than Vector RAG (0.0490 ms)", icon: "M3 5h14M3 10h10M3 15h6" },
+            { title: "$0 Indexing Cost", desc: "Zero-LLM offline RustMemoryPalace RAG", icon: "M10 3l7 3v5c0 4-3 6-7 7-4-1-7-3-7-7V6l7-3z" }
+          ],
+          headerLabel: "HotpotQA (1,000Q)",
+          headerVal: "91.3% R@5",
+          tag: "2.12x Bridge",
+          bars: [13, 35, 40, 64, 58, 84, 91],
+          labels: ["V-B2", "M-B2", "V-B5", "V-R5", "M-R2", "M-B5", "M-R5"],
+          activeIdx: 6,
+          guidePct: 64
+        },
+        {
+          heading: "93.5% Hit@10 on LongMemEval in 19.7 µs",
+          para: "Across all 479 official ICLR 2025 LongMemEval conversations (10,960 turns ingested at 4,685.6 turns/s), RustMemoryPalace runs 5.2x faster than Vector RAG and wins all 6 categories.",
+          items: [
+            { title: "86.8% Evidence Hit@5", desc: "93.5% Hit@10 · 73.9% Turn Recall@5", icon: "M3 13l4-4 3 3 7-7" },
+            { title: "0.0197 ms p50 Latency", desc: "5.2x faster than Vector RAG (0.1018 ms)", icon: "M10 4v6l4 2M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" },
+            { title: "95.3% User Recall@5", desc: "92.9% Assistant · 76.7% Preference (+11.7)", icon: "M4 6h12M4 10h12M4 14h8" },
+            { title: "Bi-Temporal & Branches", desc: "Native as_of time-travel + fork/merge", icon: "M6 4v12M14 6a2 2 0 1 1-4 0M6 12c4 0 8-2 8-6" }
+          ],
+          headerLabel: "LongMemEval (479Q)",
+          headerVal: "0.0197 ms",
+          tag: "5.2x faster",
+          bars: [53, 70, 77, 82, 93, 95, 94],
+          labels: ["Multi", "Temp", "Pref", "Upd", "Asst", "User", "Hit10"],
+          activeIdx: 5,
+          guidePct: 72
+        },
+        {
+          heading: "8.08 bytes per edge on real Freebase graphs",
+          para: "Delta + LEB128 Varint CSR compresses all 310,116 real KGraph/FB15k-237 triples into 2.39 MB — 3.35x smaller than DuckDB with 0.006 ms 2-hop BFS (1,202x faster).",
+          items: [
+            { title: "8.08 B/edge Real KG", desc: "2.39 MB vs DuckDB 8.01 MB (3.35x)", icon: "M10 3L3 7v6l7 4 7-4V7l-7-4z" },
+            { title: "0.006 ms 2-Hop BFS", desc: "1,202x faster than DuckDB (7.213 ms)", icon: "M3 13l4-4 3 3 7-7" },
+            { title: "500 ns Time-Travel", desc: "0.0005 ms RAM · 0.029 ms Direct Disk", icon: "M10 4v6l4 2M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" },
+            { title: "0.045 ms 1-Bit POPCNT", desc: "0.55 MB for 14,541 real entities", icon: "M4 4h4v4H4zM12 4h4v4h-4zM4 12h4v4H4zM12 12h4v4h-4z" }
+          ],
+          headerLabel: "FB15k-237 (310K)",
+          headerVal: "8.08 B/edge",
+          tag: "3.35x smaller",
+          bars: [16, 40, 62, 100, 86, 74, 58],
+          labels: ["NX", "16Sh", "Duck", "CSR", "BFS", "500ns", "1-Bit"],
+          activeIdx: 3,
+          guidePct: 60
+        },
+        {
+          heading: "From single WAL file to 1-trillion edge scale",
+          para: "Zero-State Virtual Tenant Hashing (0 bytes per idle agent), Consistent Hash Ring (RF=2/3), native MCP stdio server, and 7.35 TB capacity for 1 trillion real KG edges.",
+          items: [
+            { title: "1B Edges = 7.52 GB", desc: "100B edges fit on one 2 TB NVMe SSD", icon: "M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM2 10h16" },
+            { title: "3-Node TCP Cluster", desc: "8,065 ops/s RF=2 · 1T agent ID space", icon: "M10 3a7 7 0 1 0 7 7M10 3v4M17 10h-4" },
+            { title: "100% Agentic NL QA", desc: "8/8 (AR & EN) vs 1/8 Pure Vector RAG", icon: "M3 5h8M7 3v2c0 4-2 7-4 9M11 16l3-8 3 8" },
+            { title: "Native MCP + FastAPI", desc: "JSON-RPC 2.0 stdio + REST + CLI", icon: "M3 10h14M10 3l7 7-7 7" }
+          ],
+          headerLabel: "Planet-Scale Rust",
+          headerVal: "7.35 TB / 1T",
+          tag: "RF=2 Cluster",
+          bars: [52, 92, 68, 60, 82, 48, 56],
+          labels: ["1B", "100B", "1T", "1B-V", "RF=2", "MCP", "REST"],
+          activeIdx: 1,
+          guidePct: 40
+        }
+      ];
+
+      const tabBar = document.getElementById("featureTabBar");
+      const tabBtns = Array.from(tabBar.querySelectorAll(".tab-btn"));
+      const tabSlab = document.getElementById("tabSlab");
+      const tabProgress = document.getElementById("tabProgress");
+      const tabProgressFill = document.getElementById("tabProgressFill");
+      const featureCopy = document.getElementById("featureCopy");
+      const featureHeading = document.getElementById("featureHeading");
+      const featurePara = document.getElementById("featurePara");
+      const featureGrid = document.getElementById("featureGrid");
+      const chartHeaderLabel = document.getElementById("chartHeaderLabel");
+      const chartHeaderVal = document.getElementById("chartHeaderVal");
+      const chartGuide = document.getElementById("chartGuide");
+      const chartPill = document.getElementById("chartPill");
+      const chartBars = Array.from(document.querySelectorAll("#chartStage .bar-fill"));
+      const chartLabelsWrap = document.getElementById("chartLabels");
+
+      let currentTab = 0;
+      let autoAdvance = !REDUCED_MOTION;
+      let autoPaused = false;
+      let progressStart = performance.now();
+      const AUTO_DURATION = 4200;
+
+      function renderFeatureItems(items) {
+        featureGrid.innerHTML = items
+          .map(
+            (it) => `
+          <div class="feature-item">
+            <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+              <path d="${it.icon}" />
+            </svg>
+            <div>
+              <div class="feature-item-title">${it.title}</div>
+              <div class="feature-item-desc">${it.desc}</div>
+            </div>
+          </div>`
+          )
+          .join("");
+      }
+
+      function updateChart(data) {
+        chartHeaderLabel.textContent = data.headerLabel;
+        chartHeaderVal.textContent = data.headerVal;
+        chartPill.textContent = data.tag;
+        chartGuide.style.bottom = data.guidePct + "%";
+
+        chartBars.forEach((bar, idx) => {
+          bar.classList.toggle("active", idx === data.activeIdx);
+          bar.style.transitionDelay = idx * 45 + "ms";
+          bar.style.height = data.bars[idx] + "%";
+        });
+
+        chartLabelsWrap.innerHTML = data.labels
+          .map((lbl, idx) => `<span class="${idx === data.activeIdx ? "active" : ""}">${lbl}</span>`)
+          .join("");
+      }
+
+      function setFeatureTab(index, immediate) {
+        currentTab = index;
+        tabBtns.forEach((btn, i) => {
+          btn.classList.toggle("active", i === index);
+          btn.setAttribute("aria-selected", String(i === index));
+        });
+        tabSlab.style.transform = `translateX(${index * 100}%)`;
+        tabProgress.style.transform = `translateX(${index * 100}%)`;
+
+        const data = FEATURE_TABS[index];
+        if (immediate || REDUCED_MOTION) {
+          featureHeading.textContent = data.heading;
+          featurePara.textContent = data.para;
+          renderFeatureItems(data.items);
+          updateChart(data);
+        } else {
+          featureCopy.classList.add("swapping");
+          featureGrid.classList.add("swapping");
+          setTimeout(() => {
+            featureHeading.textContent = data.heading;
+            featurePara.textContent = data.para;
+            renderFeatureItems(data.items);
+            featureCopy.classList.remove("swapping");
+            featureGrid.classList.remove("swapping");
+          }, 220);
+          updateChart(data);
+        }
+        progressStart = performance.now();
+      }
+
+      tabBtns.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          autoAdvance = false;
+          tabProgressFill.style.transform = "scaleX(0)";
+          setFeatureTab(idx, false);
+        });
+      });
+
+      tabBar.addEventListener("mouseenter", () => { autoPaused = true; });
+      tabBar.addEventListener("mouseleave", () => {
+        autoPaused = false;
+        progressStart = performance.now();
+      });
+
+      setFeatureTab(0, true);
+
+      function tickTabProgress(now) {
+        if (autoAdvance) {
+          if (!autoPaused) {
+            const elapsed = now - progressStart;
+            const frac = Math.min(elapsed / AUTO_DURATION, 1);
+            tabProgressFill.style.transform = `scaleX(${frac})`;
+            if (frac >= 1) {
+              setFeatureTab((currentTab + 1) % FEATURE_TABS.length, false);
+            }
+          }
+          requestAnimationFrame(tickTabProgress);
+        }
+      }
+      if (autoAdvance) requestAnimationFrame(tickTabProgress);
+
+      /* Statues + Glass Chart pointer parallax & 3D tilt */
+      const statuesStage = document.getElementById("statuesStage");
+      const statuesImg = document.getElementById("statuesImg");
+      const glassChart = document.getElementById("glassChart");
+
+      if (!REDUCED_MOTION && statuesStage) {
+        statuesStage.addEventListener("pointermove", (e) => {
+          const r = statuesStage.getBoundingClientRect();
+          const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          statuesImg.style.transform = `translate3d(${(-nx * 10).toFixed(2)}px, ${(-ny * 10).toFixed(2)}px, 0)`;
+          glassChart.style.transform = `translate3d(${(nx * 14).toFixed(2)}px, ${(ny * 14).toFixed(2)}px, 0) rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg)`;
+        });
+        statuesStage.addEventListener("pointerleave", () => {
+          statuesImg.style.transform = "translate3d(0,0,0)";
+          glassChart.style.transform = "translate3d(0,0,0) rotateY(0deg) rotateX(0deg)";
+        });
+      }
+
+      /* ==================== BENCHMARK TABS & CONVERT MODE (BARS <-> TABLE) ==================== */
+      const benchSection = document.getElementById("benchmarks");
+      const benchTabs = Array.from(document.querySelectorAll(".bench-tab"));
+      const benchPanels = Array.from(document.querySelectorAll(".bench-panel"));
+      const btnModeBars = document.getElementById("btnModeBars");
+      const btnModeTable = document.getElementById("btnModeTable");
+      const convertModeLabel = document.getElementById("convertModeLabel");
+
+      function setBenchViewMode(mode) {
+        if (!benchSection) return;
+        const isTable = mode === "table";
+        benchSection.classList.toggle("mode-table", isTable);
+        benchSection.classList.toggle("mode-bars", !isTable);
+        if (btnModeBars && btnModeTable) {
+          btnModeBars.classList.toggle("active", !isTable);
+          btnModeBars.setAttribute("aria-pressed", String(!isTable));
+          btnModeTable.classList.toggle("active", isTable);
+          btnModeTable.setAttribute("aria-pressed", String(isTable));
+        }
+        if (convertModeLabel) {
+          convertModeLabel.textContent = isTable ? "Real Numbers Table" : "Visual Bar Charts";
+        }
+      }
+
+      if (btnModeBars) btnModeBars.addEventListener("click", () => setBenchViewMode("bars"));
+      if (btnModeTable) btnModeTable.addEventListener("click", () => setBenchViewMode("table"));
+
+      function activateBenchTab(key) {
+        benchTabs.forEach((t) => {
+          const active = t.getAttribute("data-bpanel") === key;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        benchPanels.forEach((p) => {
+          p.classList.toggle("active", p.id === "bpanel-" + key);
+        });
+      }
+
+      benchTabs.forEach((tab) => {
+        tab.addEventListener("click", () => activateBenchTab(tab.getAttribute("data-bpanel")));
+      });
+
+      /* ==================== FAQ ACCORDION & COPY CODE ==================== */
+      document.querySelectorAll("#faqList .faq-item").forEach((item) => {
+        const btn = item.querySelector(".faq-q");
+        const ans = item.querySelector(".faq-a");
+        btn.addEventListener("click", () => {
+          const isOpen = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          ans.style.maxHeight = isOpen ? ans.scrollHeight + "px" : "0px";
+        });
+      });
+
+      const copyBtn = document.getElementById("copyCodeBtn");
+      const qsCode = document.getElementById("quickstartCode");
+      if (copyBtn && qsCode) {
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(qsCode.textContent || "").then(() => {
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = "Copy snippet"; }, 1800);
+          });
+        });
+      }
+
+      /* ==================== WEBGL TORN-PAPER SKY SHADER ==================== */
+      const ASSETS = {
+        sky: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=2400&q=88",
+        painting: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093759_e422d95f-ccf0-42a4-ad64-da55c989689a.png&w=2400&q=88",
+        hand: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094238_0cb8b41c-6868-49d6-b48c-0012d95b2932.png&w=900&q=90",
+        night: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094037_b5fcf34f-3245-4e3e-9e1d-9d2a2d441bf9.png&w=2400&q=88"
+      };
+
+      const VS_SRC = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const FS_SRC = `
+        precision highp float;
+        varying vec2 vUv;
+
+        uniform sampler2D uSky;
+        uniform sampler2D uUnder;
+        uniform sampler2D uHand;
+        uniform float uAspect;
+        uniform float uTime;
+        uniform float uOpen;
+        uniform float uMode;
+        uniform vec2 uPointer;
+        uniform float uPointerActive;
+        uniform vec4 uTears[18];
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float vnoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float a = hash21(i);
+          float b = hash21(i + vec2(1.0, 0.0));
+          float c = hash21(i + vec2(0.0, 1.0));
+          float d = hash21(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          mat2 m = mat2(0.8, 0.6, -0.6, 0.8);
+          for (int i = 0; i < 4; i++) {
+            v += a * vnoise(p);
+            p = m * p * 2.02 + 13.7;
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        float smax(float a, float b, float k) {
+          float h = max(k - abs(a - b), 0.0) / k;
+          return max(a, b) + h * h * k * 0.25;
+        }
+
+        vec2 coverUv(vec2 uv, float canvasAspect, float imgAspect, float zoom, vec2 offset) {
+          vec2 s = vec2(1.0);
+          if (canvasAspect > imgAspect) {
+            s.y = imgAspect / canvasAspect;
+          } else {
+            s.x = canvasAspect / imgAspect;
+          }
+          return (uv - 0.5) * (s / zoom) + 0.5 + offset;
+        }
+
+        void main() {
+          vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);
+
+          float field = -1.0;
+          if (uMode < 0.5) {
+            vec2 hc = vec2(0.0, -0.03);
+            vec2 d = (p - hc) * vec2(1.14, 1.0);
+            float baseNoise = (fbm(d * 3.8 + vec2(2.3, 1.1)) - 0.5) * 0.16;
+            float baseR = 0.235 * uOpen;
+            float openGate = smoothstep(0.0, 0.18, uOpen);
+            float baseField = (baseR - length(d) + baseNoise * openGate);
+            field = mix(-1.0, baseField, openGate);
+          } else {
+            float targetX = 0.10 * uAspect;
+            float splitX = mix(uAspect * 0.68, targetX, uOpen);
+            float slant = -0.065 * p.y;
+            float splitNoise = (fbm(vec2(p.y * 2.9 + 1.4, 3.7)) - 0.5) * 0.34;
+            field = (p.x - (splitX + slant + splitNoise));
+          }
+
+          for (int i = 0; i < 18; i++) {
+            float r = uTears[i].z;
+            if (r > 0.001) {
+              float td = r - length(p - uTears[i].xy);
+              field = smax(field, td, 0.045);
+            }
+          }
+          if (uPointerActive > 0.01) {
+            float liveR = 0.075 * uPointerActive;
+            float lp = liveR - length(p - uPointer);
+            field = smax(field, lp, 0.045);
+          }
+
+          float eNoise =
+            0.05  * (vnoise(p * 13.0 + 1.2) - 0.5) +
+            0.022 * (vnoise(p * 42.0 + 7.1) - 0.5) +
+            0.006 * (vnoise(p * 120.0 + 19.3) - 0.5);
+          field += eNoise;
+
+          float driftX = sin(uTime * 0.0523599) * 0.012;
+          vec2 flow = vec2(
+            fbm(vUv * 2.6 + vec2(uTime * 0.018, 0.0)) - 0.5,
+            fbm(vUv * 2.6 + vec2(0.0, uTime * 0.018) + 5.2) - 0.5
+          ) * 0.006;
+          vec2 ptrNorm = uPointer / vec2(max(uAspect, 0.001), 1.0);
+          vec2 skyUv = coverUv(vUv, uAspect, 16.0 / 9.0, 1.06, vec2(driftX, 0.0) + flow + ptrNorm * 0.006);
+          vec3 skyCol = texture2D(uSky, clamp(skyUv, 0.0, 1.0)).rgb;
+
+          vec2 underUv = coverUv(vUv, uAspect, 16.0 / 9.0, 1.10, -ptrNorm * 0.016);
+          vec3 underCol = texture2D(uUnder, clamp(underUv, 0.0, 1.0)).rgb;
+
+          float rimShade = mix(0.42, 1.0, smoothstep(0.0, 0.075, field));
+          vec3 insideCol = underCol * rimShade;
+
+          float coreW = mix(0.007, 0.023, fbm(p * 28.0 + 4.2));
+          float fibre = (vnoise(p * 190.0) - 0.5) * 0.06;
+          vec3 coreCol = vec3(0.984, 0.980, 0.965) + fibre;
+          float coreEdgeDark = mix(0.86, 1.0, smoothstep(0.0, -coreW * 0.45, field));
+          coreCol *= coreEdgeDark;
+
+          float lipDist = max(-field - coreW, 0.0);
+          float lipShadow = 1.0 - 0.13 * smoothstep(0.05, 0.0, lipDist);
+          float lipHi = 0.055 * smoothstep(0.009, 0.0, lipDist);
+          vec3 paperCol = skyCol * lipShadow + lipHi;
+
+          float inHole = smoothstep(-0.002, 0.002, field);
+          float inCore = smoothstep(-coreW - 0.002, -coreW + 0.002, field) * (1.0 - inHole);
+          vec3 col = mix(paperCol, coreCol, inCore);
+          col = mix(col, insideCol, inHole);
+
+          if (uMode < 0.5 && uOpen > 0.48) {
+            float handVis = smoothstep(0.48, 0.98, uOpen);
+            float drop = (1.0 - handVis) * 0.05;
+            vec2 handCenter = vec2(0.045, -0.03 - 0.165 + drop);
+            vec2 huv = (p - handCenter) / 0.5 + 0.5;
+
+            vec2 shUv = huv + vec2(-0.024, 0.028);
+            if (shUv.x >= 0.0 && shUv.x <= 1.0 && shUv.y >= 0.0 && shUv.y <= 1.0) {
+              float shA = texture2D(uHand, shUv).a;
+              float wristFadeSh = 1.0 - smoothstep(0.50, 0.96, (shUv.x + shUv.y) * 0.5);
+              shA *= wristFadeSh * handVis * (1.0 - inHole);
+              col *= (1.0 - 0.42 * shA);
+            }
+
+            if (huv.x >= 0.0 && huv.x <= 1.0 && huv.y >= 0.0 && huv.y <= 1.0) {
+              vec4 hTex = texture2D(uHand, huv);
+              float wristFade = 1.0 - smoothstep(0.50, 0.96, (huv.x + huv.y) * 0.5);
+              float hAlpha = hTex.a * wristFade * handVis;
+              float handShade = mix(1.0, 0.62, inHole);
+              col = mix(col, hTex.rgb * handShade, hAlpha);
+            }
+          }
+
+          float grain = (hash21(gl_FragCoord.xy + fract(uTime * 13.7) * 97.0) - 0.5) * 0.018;
+          col = clamp(col + grain, 0.0, 1.0);
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      function loadImage(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = url;
+        });
+      }
+
+      function createTexture(gl, img) {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        return tex;
+      }
+
+      function createEmptyTex(gl) {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+        return tex;
+      }
+
+      function compileShader(gl, type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(s));
+          return null;
+        }
+        return s;
+      }
+
+      function initTearCanvas(canvas, opts) {
+        const gl = canvas.getContext("webgl", { alpha: false, antialias: false, preserveDrawingBuffer: false });
+        if (!gl) return;
+
+        const vs = compileShader(gl, gl.VERTEX_SHADER, VS_SRC);
+        const fs = compileShader(gl, gl.FRAGMENT_SHADER, FS_SRC);
+        if (!vs || !fs) return;
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const locPos = gl.getAttribLocation(prog, "aPos");
+        gl.enableVertexAttribArray(locPos);
+        gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+        const U = {
+          sky: gl.getUniformLocation(prog, "uSky"),
+          under: gl.getUniformLocation(prog, "uUnder"),
+          hand: gl.getUniformLocation(prog, "uHand"),
+          aspect: gl.getUniformLocation(prog, "uAspect"),
+          time: gl.getUniformLocation(prog, "uTime"),
+          open: gl.getUniformLocation(prog, "uOpen"),
+          mode: gl.getUniformLocation(prog, "uMode"),
+          pointer: gl.getUniformLocation(prog, "uPointer"),
+          pointerActive: gl.getUniformLocation(prog, "uPointerActive"),
+          tears: gl.getUniformLocation(prog, "uTears")
+        };
+
+        gl.uniform1i(U.sky, 0);
+        gl.uniform1i(U.under, 1);
+        gl.uniform1i(U.hand, 2);
+        gl.uniform1f(U.mode, opts.mode);
+
+        let aspect = 1.6;
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+          const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+          }
+          aspect = w / h;
+          gl.viewport(0, 0, w, h);
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        const MAX_TEARS = 18;
+        const tears = [];
+        const tearUniform = new Float32Array(MAX_TEARS * 4);
+        let ptrX = 0, ptrY = 0, ptrTargetActive = 0, ptrActive = 0;
+        let lastSpawnX = 999, lastSpawnY = 999;
+        let hintHidden = false;
+        const hintEl = opts.hintEl || null;
+
+        function toAspectCoords(clientX, clientY) {
+          const r = canvas.getBoundingClientRect();
+          const u = (clientX - r.left) / r.width;
+          const v = 1.0 - (clientY - r.top) / r.height;
+          return [(u - 0.5) * aspect, v - 0.5];
+        }
+
+        function spawnTear(x, y, maxR, duration) {
+          if (tears.length >= MAX_TEARS) tears.shift();
+          tears.push({ x, y, maxR, duration, birth: performance.now() });
+        }
+
+        function onMove(clientX, clientY) {
+          const [x, y] = toAspectCoords(clientX, clientY);
+          ptrX = x; ptrY = y; ptrTargetActive = 1;
+          if (!hintHidden && hintEl) {
+            hintHidden = true;
+            hintEl.classList.add("hidden");
+          }
+          const dist = Math.hypot(x - lastSpawnX, y - lastSpawnY);
+          if (dist >= 0.055) {
+            lastSpawnX = x; lastSpawnY = y;
+            const r = 0.085 + Math.random() * 0.03;
+            spawnTear(x, y, r, opts.tearDuration);
+          }
+        }
+
+        canvas.addEventListener("pointermove", (e) => onMove(e.clientX, e.clientY));
+        canvas.addEventListener("pointerleave", () => { ptrTargetActive = 0; });
+        canvas.addEventListener("pointerdown", (e) => {
+          const [x, y] = toAspectCoords(e.clientX, e.clientY);
+          ptrX = x; ptrY = y; ptrTargetActive = 1;
+          spawnTear(x, y, 0.17, 4200);
+        });
+
+        let ready = false;
+        let loadTime = 0;
+        let onScreen = true;
+        let rafId = 0;
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            onScreen = entries[0].isIntersecting;
+            if (onScreen && ready && !rafId) {
+              rafId = requestAnimationFrame(render);
+            }
+          },
+          { threshold: 0.01 }
+        );
+        io.observe(canvas);
+
+        function openEase(t) {
+          if (t <= 0) return 0;
+          if (t >= 1) return 1;
+          const inv = 1 - t;
+          const quart = 1 - inv * inv * inv * inv;
+          const overshoot = Math.sin(t * Math.PI) * 0.045 * (1 - t * 0.4);
+          return quart + overshoot;
+        }
+
+        function render(now) {
+          rafId = 0;
+          if (!onScreen || !ready) return;
+
+          resize();
+          const tSec = (now - loadTime) * 0.001;
+
+          let openVal = 1.0;
+          if (!REDUCED_MOTION) {
+            const elapsed = Math.max(0, tSec - 0.35);
+            openVal = openEase(Math.min(elapsed / 1.5, 1.0));
+          }
+
+          ptrActive += (ptrTargetActive - ptrActive) * 0.14;
+
+          tearUniform.fill(0);
+          let writeIdx = 0;
+          for (let i = tears.length - 1; i >= 0; i--) {
+            const tr = tears[i];
+            const age = (now - tr.birth) / tr.duration;
+            if (age >= 1) {
+              tears.splice(i, 1);
+              continue;
+            }
+            let r = tr.maxR;
+            if (age < 0.07) {
+              r *= age / 0.07;
+            } else {
+              const s = (age - 0.07) / 0.93;
+              const smooth = s * s * (3 - 2 * s);
+              r *= 1 - smooth;
+            }
+            if (writeIdx < MAX_TEARS) {
+              tearUniform[writeIdx * 4 + 0] = tr.x;
+              tearUniform[writeIdx * 4 + 1] = tr.y;
+              tearUniform[writeIdx * 4 + 2] = r;
+              writeIdx++;
+            }
+          }
+
+          gl.uniform1f(U.aspect, aspect);
+          gl.uniform1f(U.time, REDUCED_MOTION ? 0 : tSec);
+          gl.uniform1f(U.open, openVal);
+          gl.uniform2f(U.pointer, ptrX, ptrY);
+          gl.uniform1f(U.pointerActive, REDUCED_MOTION ? 0 : ptrActive);
+          gl.uniform4fv(U.tears, tearUniform);
+
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+          if (!REDUCED_MOTION) {
+            rafId = requestAnimationFrame(render);
+          }
+        }
+
+        const loaders = [loadImage(opts.skyUrl), loadImage(opts.underUrl)];
+        if (opts.handUrl) loaders.push(loadImage(opts.handUrl));
+
+        Promise.all(loaders)
+          .then((imgs) => {
+            const tSky = createTexture(gl, imgs[0]);
+            const tUnder = createTexture(gl, imgs[1]);
+            const tHand = imgs[2] ? createTexture(gl, imgs[2]) : createEmptyTex(gl);
+
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, tSky);
+            gl.activeTexture(gl.TEXTURE1);
+            gl.bindTexture(gl.TEXTURE_2D, tUnder);
+            gl.activeTexture(gl.TEXTURE2);
+            gl.bindTexture(gl.TEXTURE_2D, tHand);
+
+            ready = true;
+            loadTime = performance.now();
+            if (onScreen) rafId = requestAnimationFrame(render);
+          })
+          .catch((err) => {
+            console.warn("WebGL textures fallback:", err);
+          });
+      }
+
+      initTearCanvas(document.getElementById("heroCanvas"), {
+        mode: 0.0,
+        skyUrl: ASSETS.sky,
+        underUrl: ASSETS.painting,
+        handUrl: ASSETS.hand,
+        tearDuration: 2800,
+        hintEl: document.getElementById("heroHint")
+      });
+
+      initTearCanvas(document.getElementById("nightCanvas"), {
+        mode: 1.0,
+        skyUrl: ASSETS.sky,
+        underUrl: ASSETS.night,
+        handUrl: null,
+        tearDuration: 3600
+      });
+
+      /* ==================== VERTICAL BAR CHART + TOP-3 MEDALS + INSPECT ==================== */
+      document.querySelectorAll(".race-card").forEach((card) => {
+        const rows = Array.from(card.querySelectorAll(".race-row"));
+        if (!rows.length) return;
+
+        const items = rows.map((row) => {
+          const leftEl = row.querySelector(".race-meta-left");
+          const valEl = row.querySelector(".race-meta .mono, .race-meta > span:last-child");
+          const barEl = row.querySelector(".race-bar");
+          const wPct = parseFloat((barEl && barEl.style.width) || "50") || 50;
+          const isPrimary = barEl ? barEl.classList.contains("primary") : false;
+          const isAccent = barEl ? barEl.classList.contains("accent") : false;
+          const iconEl = leftEl ? leftEl.querySelector("img, svg") : null;
+          const iconHtml = iconEl ? iconEl.outerHTML : "";
+          const labelText = (leftEl ? leftEl.textContent : "").trim();
+          const valHtml = valEl ? valEl.innerHTML : "";
+          const valText = (valEl ? valEl.textContent : "").trim();
+          return { wPct, isPrimary, isAccent, iconHtml, labelText, valHtml, valText };
+        });
+
+        // Rank top 3 by bar height percentage (primary/highest first)
+        const ranked = items
+          .map((it, idx) => ({ idx, score: it.wPct + (it.isPrimary ? 0.01 : 0) }))
+          .sort((a, b) => b.score - a.score);
+        const rankMap = {};
+        ranked.slice(0, 3).forEach((r, pos) => { rankMap[r.idx] = pos + 1; });
+
+        const medalText = (r) => (r === 1 ? "🥇 #1" : r === 2 ? "🥈 #2" : r === 3 ? "🥉 #3" : "");
+
+        const vGrid = document.createElement("div");
+        vGrid.className = "vbar-grid";
+        const vLabels = document.createElement("div");
+        vLabels.className = "vbar-labels";
+        const inspectBox = document.createElement("div");
+        inspectBox.className = "vbar-inspect";
+
+        const selectBar = (activeIdx) => {
+          vGrid.querySelectorAll(".vbar-col").forEach((c, i) => c.classList.toggle("is-active", i === activeIdx));
+          vLabels.querySelectorAll(".vbar-lbl").forEach((l, i) => l.classList.toggle("is-active", i === activeIdx));
+          const sel = items[activeIdx];
+          const r = rankMap[activeIdx] || 0;
+          inspectBox.innerHTML = `
+            <span class="engine-cell">${r ? `<strong>${medalText(r)}</strong>` : ""}${sel.iconHtml}<strong>${sel.labelText}</strong></span>
+            <span class="mono">${sel.valHtml}</span>
+          `;
+        };
+
+        items.forEach((it, idx) => {
+          const r = rankMap[idx] || 0;
+          const col = document.createElement("div");
+          col.className = `vbar-col ${r ? `rank-${r}` : ""}`;
+          col.innerHTML = `
+            ${r ? `<span class="vbar-medal m${r}">${medalText(r)}</span>` : ""}
+            <span class="vbar-val">${it.valText.split(" ")[0]}</span>
+            <div class="vbar-stick ${it.isPrimary ? "primary" : it.isAccent ? "accent" : ""}" style="height:${Math.max(8, Math.min(100, it.wPct))}%"></div>
+          `;
+          const lbl = document.createElement("div");
+          lbl.className = "vbar-lbl";
+          const shortName = it.labelText.length > 24 ? it.labelText.slice(0, 22) + "…" : it.labelText;
+          lbl.innerHTML = `${it.iconHtml}<span>${shortName}</span>`;
+
+          col.addEventListener("mouseenter", () => selectBar(idx));
+          col.addEventListener("click", () => selectBar(idx));
+          lbl.addEventListener("mouseenter", () => selectBar(idx));
+          lbl.addEventListener("click", () => selectBar(idx));
+          vGrid.appendChild(col);
+          vLabels.appendChild(lbl);
+        });
+
+        rows.forEach((r) => (r.style.display = "none"));
+        card.appendChild(vGrid);
+        card.appendChild(vLabels);
+        card.appendChild(inspectBox);
+        selectBar(ranked[0] ? ranked[0].idx : 0);
+      });
+    })();
+  </script>
+</body>
+</html>

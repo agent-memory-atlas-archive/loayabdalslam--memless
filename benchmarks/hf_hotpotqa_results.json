@@ -1,0 +1,23 @@
+{
+  "dataset": {
+    "source": "Hugging Face — hotpotqa/hotpot_qa (distractor validation)",
+    "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa",
+    "questions_evaluated": 1000
+  },
+  "memless_rust_palace_rag": {
+    "recall_at_2_pct": 58.4,
+    "recall_at_5_pct": 91.3,
+    "full_multihop_bridge_hit_at_2_pct": 34.8,
+    "full_multihop_bridge_hit_at_5_pct": 83.8,
+    "latency_p50_ms": 0.0169,
+    "latency_p95_ms": 0.0255
+  },
+  "pure_vector_rag_baseline": {
+    "recall_at_2_pct": 41.2,
+    "recall_at_5_pct": 64.0,
+    "full_multihop_bridge_hit_at_2_pct": 12.8,
+    "full_multihop_bridge_hit_at_5_pct": 39.5,
+    "latency_p50_ms": 0.049,
+    "latency_p95_ms": 0.0596
+  }
+}
