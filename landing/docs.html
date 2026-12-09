@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Memless /docs — Architecture, Pros &amp; Cons, Mini-Projects &amp; API</title>
+  <title>Memless /docs — Full Tutorials, Multi-Domain Projects, Architecture &amp; API</title>
+  <link rel="canonical" href="https://memless.racore.xyz/docs.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet" />
@@ -39,14 +40,7 @@
       top: 0;
       z-index: 40;
     }
-    .brand-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-    }
+    .brand-box { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; }
     .brand-logo-svg { width: 26px; height: 26px; }
     .brand-version { font-family: var(--mono); font-size: 11px; color: var(--blue); background: rgba(43,139,242,0.1); padding: 2px 7px; }
     .nav-actions { display: flex; align-items: center; gap: 18px; }
@@ -54,16 +48,9 @@
     .nav-link:hover, .nav-link.active { color: var(--ink); }
     .nav-link.active { color: var(--blue); }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 42px;
-      padding: 0 22px;
-      background: var(--blue);
-      color: var(--paper);
-      font-size: 14px;
-      font-weight: 500;
-      transition: background 0.2s var(--ease);
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 42px; padding: 0 22px; background: var(--blue); color: var(--paper);
+      font-size: 14px; font-weight: 500; transition: background 0.2s var(--ease);
     }
     .btn-primary:hover { background: var(--blue-hover); }
 
@@ -89,39 +76,43 @@
       font-size: clamp(36px, 4.4vw, 60px);
       line-height: 1.05;
       letter-spacing: -0.035em;
-      max-width: 18ch;
+      max-width: 19ch;
       margin-bottom: 16px;
     }
-    .docs-hero p { max-width: 66ch; color: var(--muted); font-size: 16.5px; margin-bottom: 24px; }
+    .docs-hero p { max-width: 68ch; color: var(--muted); font-size: 16.5px; margin-bottom: 24px; }
     .pill-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .pill-link {
-      border: 1px solid var(--hairline);
-      background: var(--paper);
-      padding: 8px 14px;
-      font-size: 13.5px;
-      font-weight: 500;
-      transition: border-color 0.2s, color 0.2s;
-    }
+    .pill-link { border: 1px solid var(--hairline); background: var(--paper); padding: 8px 14px; font-size: 13.5px; font-weight: 500; transition: border-color 0.2s, color 0.2s; }
     .pill-link:hover { border-color: var(--blue); color: var(--blue); }
 
     /* Sections */
     .doc-sec { padding: 48px 24px; border-bottom: 1px solid var(--hairline); }
-    .doc-sec h2 {
-      font-family: var(--serif);
-      font-weight: 380;
-      font-size: clamp(26px, 2.8vw, 38px);
-      letter-spacing: -0.03em;
-      margin-bottom: 8px;
+    .doc-sec h2 { font-family: var(--serif); font-weight: 380; font-size: clamp(26px, 2.8vw, 38px); letter-spacing: -0.03em; margin-bottom: 8px; }
+    .doc-sub { color: var(--muted); font-size: 15.5px; max-width: 72ch; margin-bottom: 24px; }
+
+    /* Step-by-Step Tutorial Grid */
+    .tut-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .tut-card { border: 1px solid var(--hairline); background: var(--paper); display: flex; flex-direction: column; }
+    .tut-head { padding: 16px 18px; border-bottom: 1px solid var(--hairline); background: #fafbfc; }
+    .tut-num { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; }
+    .tut-title { font-size: 17px; font-weight: 600; margin-top: 4px; }
+    .tut-desc { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Domain Projects Filter + Grid */
+    .domain-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .dom-btn {
+      border: 1px solid var(--hairline); background: var(--paper); color: var(--muted);
+      padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all 0.15s;
     }
-    .doc-sub { color: var(--muted); font-size: 15.5px; max-width: 68ch; margin-bottom: 26px; }
+    .dom-btn.active, .dom-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .dom-btn.active { background: var(--blue); color: var(--paper); }
+
+    .proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .proj-card { border: 1px solid var(--hairline); background: var(--paper); display: flex; flex-direction: column; }
+    .proj-card.hidden { display: none; }
 
     /* Architecture Diagram Box */
-    .arch-box {
-      border: 1px solid var(--hairline);
-      background: #fafbfc;
-      padding: 24px;
-      overflow-x: auto;
-    }
+    .arch-box { border: 1px solid var(--hairline); background: #fafbfc; padding: 24px; overflow-x: auto; }
     .arch-svg { width: 100%; min-width: 780px; height: auto; display: block; }
 
     /* Pros & Cons Visual Diagram */
@@ -140,23 +131,17 @@
     .pc-meter > div { height: 100%; background: var(--blue); }
     .pc-card.cons .pc-meter > div { background: #d97706; }
 
-    /* Tech Spec Grid */
-    .spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hairline); border-left: 1px solid var(--hairline); }
-    .spec-cell { padding: 22px; border-right: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
-    .spec-k { font-family: var(--mono); font-size: 11.5px; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
-    .spec-t { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
-    .spec-d { font-size: 13.5px; color: var(--muted); }
-
     /* Code Blocks */
-    .code-card { border: 1px solid var(--hairline); margin-top: 18px; }
-    .code-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #fafbfc; border-bottom: 1px solid var(--hairline); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .code-card { border: 1px solid var(--hairline); margin-top: 14px; }
+    .tut-card .code-card, .proj-card .code-card { margin-top: 0; border: 0; flex: 1; display: flex; flex-direction: column; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 16px; background: #fafbfc; border-bottom: 1px solid var(--hairline); font-family: var(--mono); font-size: 12px; color: var(--muted); }
     .copy-btn { border: 1px solid var(--hairline); background: var(--paper); padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: var(--sans); }
     .copy-btn:hover { border-color: var(--blue); color: var(--blue); }
-    pre.code-body { padding: 18px; font-family: var(--mono); font-size: 13px; line-height: 1.6; overflow-x: auto; background: var(--paper); color: var(--ink); }
+    pre.code-body { padding: 16px; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; overflow-x: auto; background: var(--paper); color: var(--ink); flex: 1; }
 
     .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 20px 24px; font-size: 13.5px; color: var(--muted); }
-    @media (max-width: 900px) {
-      .pc-grid, .spec-grid { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .tut-steps, .proj-grid, .pc-grid { grid-template-columns: 1fr; }
       .nav-actions .nav-link { display: none; }
     }
   </style>
@@ -180,26 +165,397 @@
         <a href="index.html" class="nav-link">Landing</a>
         <a href="docs.html" class="nav-link active">/docs</a>
         <a href="index.html#benchmarks" class="nav-link">Benchmarks</a>
-        <a href="index.html#examples" class="nav-link">Mini-Projects</a>
-        <a href="#cli-pypi" class="btn-primary">1-Command CLI</a>
+        <a href="#projects" class="nav-link">Projects (8 Domains)</a>
+        <a href="#tutorial" class="btn-primary">Full Tutorial</a>
       </div>
     </nav>
 
     <header class="docs-hero">
-      <div class="eyebrow">Technical Reference · Architecture · Pros &amp; Cons · PyPI &amp; CLI</div>
-      <h1>Inside the Memless Rust Engine</h1>
-      <p>Complete technical documentation for Memless v0.4: how <strong>RustMemoryPalace</strong>, <strong>Delta+Varint Compressed CSR</strong>, <strong>1-Bit POPCNT Vectors</strong>, and <strong>Zero-State Trillion-Agent Sharding</strong> work under the hood.</p>
+      <div class="eyebrow">Complete System Tutorial · 8 Domain Projects · Architecture · Pros &amp; Cons</div>
+      <h1>Build Anything With Memless</h1>
+      <p>Step-by-step guide to using Memless as an <strong>Agentic Memory</strong>, <strong>Multi-Hop GraphRAG</strong>, <strong>Bi-Temporal Store</strong>, <strong>100B+ Compressed Cluster</strong>, and <strong>MCP Server</strong> — with ready-to-run code blocks across 8 real-world industries.</p>
       <div class="pill-links">
-        <a class="pill-link" href="#architecture">1. System Architecture Diagram</a>
-        <a class="pill-link" href="#pros-cons">2. Pros &amp; Cons Diagram</a>
-        <a class="pill-link" href="#internals">3. Core Internals</a>
-        <a class="pill-link" href="#cli-pypi">4. PyPI Wheels &amp; 1-Command CLI</a>
+        <a class="pill-link" href="#tutorial">1. Complete System Tutorial</a>
+        <a class="pill-link" href="#projects">2. Real-World Projects (8 Domains)</a>
+        <a class="pill-link" href="#architecture">3. Architecture Diagram</a>
+        <a class="pill-link" href="#pros-cons">4. Pros &amp; Cons Diagram</a>
+        <a class="pill-link" href="#cli-pypi">5. PyPI, CLI, REST &amp; MCP</a>
       </div>
     </header>
 
-    <!-- 1. ARCHITECTURE DIAGRAM -->
+    <!-- 1. COMPLETE STEP-BY-STEP SYSTEM TUTORIAL -->
+    <section class="doc-sec" id="tutorial">
+      <div class="eyebrow">01 · Step-by-Step System Tutorial</div>
+      <h2>Learn the Entire Memless System in 6 Steps</h2>
+      <p class="doc-sub">Every core primitive with copyable code blocks — from one-command installation to trillion-agent clustering.</p>
+
+      <div class="tut-steps">
+        <article class="tut-card">
+          <div class="tut-head">
+            <div class="tut-num">Step 01 · Install &amp; Open Embedded DB</div>
+            <div class="tut-title">Zero-Ops Embedded WAL Database</div>
+            <div class="tut-desc">No Docker, no JVM, no external servers. Pre-compiled Rust binary wheels install in one command.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>bash + python</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body"># Install pre-compiled Rust binary wheel from PyPI
+pip install memless
+
+# Open or create a durable WAL database in Python
+from memless import MemlessDB
+
+with MemlessDB("agent_memory.wal") as db:
+    print(db.stats())  # {'nodes': 0, 'edges': 0, 'branches': 1, 'engine': 'rust'}</pre>
+          </div>
+        </article>
+
+        <article class="tut-card">
+          <div class="tut-head">
+            <div class="tut-num">Step 02 · Remember &amp; Bi-Temporal Updates</div>
+            <div class="tut-title">Automatic Contradiction &amp; Time-Travel</div>
+            <div class="tut-desc"><code>remember()</code> extracts entities/facts and closes superseded edges non-destructively using <code>valid_from</code> / <code>valid_to</code>.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>python</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from datetime import datetime, timezone
+from memless import MemlessDB
+
+with MemlessDB("agent.wal") as db:
+    t1 = datetime(2026, 1, 10, tzinfo=timezone.utc)
+    t2 = datetime(2026, 5, 1, tzinfo=timezone.utc)
+
+    db.remember("OrderService uses Redis.", valid_from=t1)
+    res = db.remember("OrderService switched from Redis to Dragonfly.", valid_from=t2)
+    print("Superseded old edges:", len(res.edges_superseded))  # 1
+
+    # Query current state vs February 2026 time-travel!
+    print(db.ask("What does OrderService use now?").answer)
+    print(db.ask("What does OrderService use?", as_of=datetime(2026, 2, 1, tzinfo=timezone.utc)).answer)</pre>
+          </div>
+        </article>
+
+        <article class="tut-card">
+          <div class="tut-head">
+            <div class="tut-num">Step 03 · Natural Language Query Router (AR &amp; EN)</div>
+            <div class="tut-title">Hybrid, GraphDSL &amp; Multi-Hop Strategies</div>
+            <div class="tut-desc"><code>db.ask()</code> automatically chooses Hybrid RRF, deterministic GraphDSL, or Multi-Hop Planner — or force a strategy explicitly.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>python</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from memless import MemlessDB, QueryStrategy, GraphQueryPlan
+
+with MemlessDB("agent.wal") as db:
+    db.remember("أحمد يعمل في شركة المستقبل.")
+    print(db.ask("أحمد يعمل في أي شركة؟").answer)
+
+    # Force specific NL query strategies
+    r1 = db.ask("How many tools were called?", strategy=QueryStrategy.DSL)
+    r2 = db.ask("What changed for OrderService and why?", strategy=QueryStrategy.MULTIHOP)
+
+    # Or execute a deterministic GraphDSL plan directly
+    path = db.query_dsl(GraphQueryPlan(
+        operation="shortest_path",
+        seed_entities=["OrderService", "Postgres"],
+        max_hops=4,
+    ))</pre>
+          </div>
+        </article>
+
+        <article class="tut-card">
+          <div class="tut-head">
+            <div class="tut-num">Step 04 · RustMemoryPalace (0.017 ms RAG)</div>
+            <div class="tut-title">Root-Skeleton &amp; Session-Diverse Retrieval</div>
+            <div class="tut-desc">Use <code>RustMemoryPalace</code> directly for sub-20-microsecond Multi-Hop GraphRAG and Long-Context Agent Memory.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>python</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from memless._core import RustMemoryPalace
+
+palace = RustMemoryPalace()
+palace.add_locus("Doc A", "Inception was directed by Christopher Nolan.", 1.0, False, session_id=0)
+palace.add_locus("Doc B", "Christopher Nolan was born in London, England.", 2.0, False, session_id=1)
+palace.build_entity_bridges()  # Auto-links rare-entity bridges in Rust!
+
+# Retrieve both multi-hop bridge loci in ~0.017 ms
+hits = palace.query(
+    "Where was the director of Inception born?",
+    top_k=5,
+    enable_spreading=True,
+    temporal_bias=True,
+    max_per_session=2,
+)</pre>
+          </div>
+        </article>
+
+        <article class="tut-card">
+          <div class="tut-head">
+            <div class="tut-num">Step 05 · Branching, Scopes &amp; Provenance</div>
+            <div class="tut-title">Git-Like Memory Forks &amp; Audit Trails</div>
+            <div class="tut-desc">Isolate risky agent plans on branches, enforce <code>private/team/global</code> ACLs, and record <code>Run→Step→Tool→Decision</code>.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>python</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from memless import MemlessDB, AgentContext, Visibility
+
+with MemlessDB("team.wal") as db:
+    ctx = AgentContext(agent_id="planner", namespaces=["core_eng"])
+    run = db.start_run("Migrate cache", context=ctx)
+    step = db.record_step(run.id, "Benchmark", "Tested Dragonfly", context=ctx)
+    tool = db.record_tool_call(step.id, "mem_probe", {"svc": "api"}, {"gb": 4.1}, context=ctx)
+    db.record_decision(step.id, "Adopt Dragonfly", "60% less RAM", context=ctx, influenced_by_node_ids=[tool.id])
+
+    db.fork_branch("risky_test", from_branch="main", context=ctx)
+    db.remember("API uses ExperimentalDB.", context=ctx, branch_id="risky_test", visibility=Visibility.PRIVATE)
+    db.discard_branch("risky_test")  # Clean rollback!</pre>
+          </div>
+        </article>
+
+        <article class="tut-card">
+          <div class="tut-head">
+            <div class="tut-num">Step 06 · 100B+ Scale &amp; LLM Integration</div>
+            <div class="tut-title">Compressed CSR + OpenAI / Gemini / Ollama</div>
+            <div class="tut-desc">Plug any OpenAI-compatible LLM/Embedder into <code>MemlessDB</code>, or scale to billions of edges with 8.08 B/edge CSR &amp; TCP Clusters.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>python</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from memless import MemlessDB
+from memless.providers import OpenAICompatLLMProvider, OpenAICompatEmbeddingProvider
+
+# Connect any LLM (OpenAI, DeepSeek, Ollama, vLLM, OpenRouter)
+llm = OpenAICompatLLMProvider(model="deepseek-chat", base_url="https://api.deepseek.com/v1")
+emb = OpenAICompatEmbeddingProvider(model="text-embedding-3-small")
+db = MemlessDB("prod.wal", embedder=emb, llm=llm)
+
+# Or run billion-scale compressed CSR + 3-node TCP cluster
+from memless._core import RustCompressedEngine, RustClusterNode, RustClusterClient
+eng = RustCompressedEngine()
+eng.build_synthetic(num_nodes=100_000, num_edges=1_000_000)
+eng.save_to_file("prod.ccsr")  # ~8.08 bytes/edge on disk!</pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. REAL-WORLD PROJECTS ACROSS 8 DOMAINS -->
+    <section class="doc-sec" id="projects">
+      <div class="eyebrow">02 · Real-World Mini-Projects Across Every Domain</div>
+      <h2>8 Production-Style Projects You Can Copy &amp; Run</h2>
+      <p class="doc-sub">Filter by category or explore how Memless powers Agents, RAG, FinTech, Healthcare, Legal, DevOps, E-Commerce, and Multi-Agent Swarms.</p>
+
+      <div class="domain-tabs" role="group" aria-label="Filter projects by domain">
+        <button class="dom-btn active" data-filter="all">All (8 Projects)</button>
+        <button class="dom-btn" data-filter="memory">Agent Memory</button>
+        <button class="dom-btn" data-filter="rag">Multi-Hop RAG</button>
+        <button class="dom-btn" data-filter="enterprise">Enterprise &amp; Scale</button>
+      </div>
+
+      <div class="proj-grid">
+        <!-- Project 1: CRM / Customer Support -->
+        <article class="proj-card" data-cat="memory">
+          <div class="tut-head">
+            <div class="tut-num">Project 01 · Customer Support &amp; CRM Memory</div>
+            <div class="tut-title">Bilingual Support Agent With Plan Upgrades</div>
+            <div class="tut-desc">Tracks changing customer tiers, preferences, and Arabic/English tickets without forgetting past subscriptions.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>support_crm_agent.py</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from datetime import datetime, timezone
+from memless import MemlessDB, AgentContext
+
+with MemlessDB("crm.wal") as db:
+    cust = AgentContext(agent_id="support_bot", namespaces=["cust_8842"])
+    db.remember("Nadia subscribed to BasicPlan.", context=cust,
+                valid_from=datetime(2026, 1, 5, tzinfo=timezone.utc))
+    db.remember("Nadia upgraded to EnterprisePlan.", context=cust,
+                valid_from=datetime(2026, 6, 1, tzinfo=timezone.utc))
+    db.remember("نادية تفضل التواصل عبر واتساب.", context=cust)
+
+    print(db.ask("What plan is Nadia on now?", context=cust).answer)
+    print(db.ask("نادية تفضل التواصل عبر أي قناة؟", context=cust).answer)</pre>
+          </div>
+        </article>
+
+        <!-- Project 2: DevOps & Autonomous Coding -->
+        <article class="proj-card" data-cat="memory">
+          <div class="tut-head">
+            <div class="tut-num">Project 02 · Autonomous Coding &amp; DevOps</div>
+            <div class="tut-title">Safe Refactoring Branches &amp; Incident Provenance</div>
+            <div class="tut-desc">Records every diagnostic tool call and decision rationale, and tests risky fixes inside isolated branches.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>devops_incident_agent.py</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from memless import MemlessDB, AgentContext
+
+with MemlessDB("devops.wal") as db:
+    sre = AgentContext(agent_id="sre_agent", namespaces=["prod_k8s"])
+    run = db.start_run("Diagnose Checkout 502 spike", context=sre)
+    step = db.record_step(run.id, "Inspect Logs", "Checked pod OOMKills", context=sre)
+    tl = db.record_tool_call(step.id, "kubectl_top", {"ns": "checkout"}, {"mem": "99%"}, context=sre)
+    db.record_decision(step.id, "Scale RAM to 4Gi", "OOMKill detected by kubectl_top",
+                       context=sre, influenced_by_node_ids=[tl.id])
+
+    print(db.ask("Why did sre_agent decide to Scale RAM to 4Gi?", context=sre).answer)</pre>
+          </div>
+        </article>
+
+        <!-- Project 3: Healthcare Longitudinal Memory -->
+        <article class="proj-card" data-cat="memory">
+          <div class="tut-head">
+            <div class="tut-num">Project 03 · Healthcare &amp; Clinical AI</div>
+            <div class="tut-title">Bi-Temporal Patient Medication Audit</div>
+            <div class="tut-desc">Tracks dosage and prescription changes over months so doctors can query exact prescriptions at any past visit date.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>clinical_timeline.py</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from datetime import datetime, timezone
+from memless import MemlessDB, AgentContext, ExtractedFact
+
+with MemlessDB("clinic.wal") as db:
+    med = AgentContext(agent_id="clinical_copilot", namespaces=["patient_401"])
+    db.remember("Patient_401 prescribed Metformin_500mg.", context=med,
+                valid_from=datetime(2026, 1, 1, tzinfo=timezone.utc),
+                explicit_facts=[ExtractedFact(subject="Patient_401", relation="PRESCRIBED",
+                                              object="Metformin_500mg", exclusive_relation=True)])
+    db.remember("Patient_401 switched to Metformin_1000mg.", context=med,
+                valid_from=datetime(2026, 4, 1, tzinfo=timezone.utc),
+                explicit_facts=[ExtractedFact(subject="Patient_401", relation="PRESCRIBED",
+                                              object="Metformin_1000mg", exclusive_relation=True)])
+
+    print("Now:", db.ask("What is Patient_401 prescribed?", context=med).answer)
+    print("Feb 2026:", db.ask("What is Patient_401 prescribed?", context=med,
+                              as_of=datetime(2026, 2, 15, tzinfo=timezone.utc)).answer)</pre>
+          </div>
+        </article>
+
+        <!-- Project 4: Legal Multi-Hop Contract RAG -->
+        <article class="proj-card" data-cat="rag">
+          <div class="tut-head">
+            <div class="tut-num">Project 04 · Legal &amp; Compliance GraphRAG</div>
+            <div class="tut-title">Cross-Clause Contract Multi-Hop Retrieval</div>
+            <div class="tut-desc">Links definitions, addendums, and liability clauses automatically via <code>RustMemoryPalace</code> in 0.017 ms.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>legal_multihop_rag.py</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from memless._core import RustMemoryPalace
+
+palace = RustMemoryPalace()
+clauses = [
+    ("Clause 4.2 Liability", "All disputes under ServicePack_X are governed by Addendum_7."),
+    ("Addendum_7 Jurisdiction", "Addendum_7 specifies arbitration in Dubai DIFC Courts."),
+    ("Clause 9.1 Billing", "Invoices are net-30 in USD."),
+]
+for i, (title, body) in enumerate(clauses):
+    palace.add_locus(title, body, float(i), False, session_id=i)
+
+palace.build_entity_bridges()
+hits = palace.query("Which court governs disputes for ServicePack_X?", top_k=2, enable_spreading=True)
+for doc_id, score in hits:
+    print(f"[{clauses[doc_id][0]}] -> {clauses[doc_id][1]}")</pre>
+          </div>
+        </article>
+
+        <!-- Project 5: FinTech Fraud Shortest-Path -->
+        <article class="proj-card" data-cat="enterprise">
+          <div class="tut-head">
+            <div class="tut-num">Project 05 · FinTech Fraud &amp; AML Graph</div>
+            <div class="tut-title">Compressed CSR Money-Trail Detection (8.08 B/edge)</div>
+            <div class="tut-desc">Detects multi-hop account-to-account paths across millions of transactions using <code>RustShardedEngine</code>.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>fintech_aml_graph.py</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from memless._core import RustShardedEngine
+
+eng = RustShardedEngine(num_shards=8, vec_dim=64)
+active = (1 &lt;&lt; 63) - 1
+ts = 1_767_225_600_000_000
+# Account 101 -> ShellCo 505 -> Offshore 909
+eng.ingest_edges_batch([
+    (101, 505, 1, ts, active),
+    (505, 909, 1, ts, active),
+    (909, 404, 1, ts, active),
+])
+eng.compact_all("aml_shards")
+print("Money trail:", eng.shortest_path(101, 404, max_hops=5))  # [101, 505, 909, 404]</pre>
+          </div>
+        </article>
+
+        <!-- Project 6: E-Commerce 1-Bit POPCNT + Preferences -->
+        <article class="proj-card" data-cat="rag">
+          <div class="tut-head">
+            <div class="tut-num">Project 06 · E-Commerce Personalization</div>
+            <div class="tut-title">1-Bit POPCNT Catalog Search + User Preferences</div>
+            <div class="tut-desc">Compresses 1M product vectors 32× into 38 MB and searches Top-10 in milliseconds via CPU <code>POPCNT</code>.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>ecommerce_popcnt.py</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from memless._core import RustBinaryVectorIndex, embed_local_rs
+
+catalog = RustBinaryVectorIndex()
+products = [
+    (1001, "Mechanical keyboard wireless aluminum RGB"),
+    (1002, "Running shoes lightweight marathon carbon"),
+    (1003, "Noise cancelling studio headphones"),
+]
+for pid, desc in products:
+    catalog.insert(pid, embed_local_rs(desc, 256))
+
+q = embed_local_rs("wireless aluminum mechanical keyboard", 256)
+print("Top matches:", catalog.search(q, top_k=2))</pre>
+          </div>
+        </article>
+
+        <!-- Project 7: Multi-Agent Research Swarm -->
+        <article class="proj-card" data-cat="enterprise">
+          <div class="tut-head">
+            <div class="tut-num">Project 07 · Multi-Agent Swarm &amp; ACLs</div>
+            <div class="tut-title">Isolated Private Scratchpads + Shared Team Graph</div>
+            <div class="tut-desc">Enforces <code>Visibility.PRIVATE</code> vs <code>TEAM</code> vs <code>GLOBAL</code> across concurrent agents in one WAL file.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>multi_agent_swarm.py</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">from memless import MemlessDB, AgentContext, Visibility
+
+with MemlessDB("swarm.wal") as db:
+    researcher = AgentContext(agent_id="researcher", namespaces=["ai_lab"])
+    writer = AgentContext(agent_id="writer", namespaces=["ai_lab"])
+
+    db.remember("DraftSecret uses UnverifiedSource.", context=researcher, visibility=Visibility.PRIVATE)
+    db.remember("VerifiedFinding uses RustCSR.", context=researcher, visibility=Visibility.TEAM)
+
+    # Writer sees VerifiedFinding, but NEVER researcher's private draft!
+    print([n.name for n in db.list_nodes(context=writer)])</pre>
+          </div>
+        </article>
+
+        <!-- Project 8: MCP Server for Claude / Cursor / Antigravity -->
+        <article class="proj-card" data-cat="enterprise">
+          <div class="tut-head">
+            <div class="tut-num">Project 08 · Native MCP Integration</div>
+            <div class="tut-title">Connect Memless to Claude, Cursor &amp; Antigravity</div>
+            <div class="tut-desc">Drop this JSON config into your IDE/Agent client to give it persistent bi-temporal graph memory via <code>stdio</code>.</div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>mcp_config.json</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body">{
+  "mcpServers": {
+    "memless": {
+      "command": "memless",
+      "args": ["--db", "agent_memory.wal", "mcp"]
+    }
+  }
+}
+// Exposed MCP Tools:
+// - memless_remember   - memless_ask
+// - memless_fork_branch - memless_merge_branch
+// - memless_stats</pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. ARCHITECTURE DIAGRAM -->
     <section class="doc-sec" id="architecture">
-      <div class="eyebrow">01 · System Architecture</div>
+      <div class="eyebrow">03 · System Architecture</div>
       <h2>End-to-End Architecture Diagram</h2>
       <p class="doc-sub">Zero external database daemons in embedded mode. Python handles ergonomic Agentic APIs &amp; LLM routing, while all graph storage, compression, vector search, and clustering run in compiled Rust (<span class="mono">PyO3 abi3</span>).</p>
       <div class="arch-box">
@@ -209,7 +565,6 @@
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b8bf2" />
             </marker>
           </defs>
-          <!-- Layer 1: Interfaces -->
           <rect x="20" y="20" width="1020" height="74" fill="#ffffff" stroke="#e6e7ea" stroke-width="1.5" />
           <text x="40" y="46" font-size="11" font-weight="600" fill="#2b8bf2">INTERFACE LAYER (1-COMMAND CLI · EMBEDDED SDK · REST · MCP)</text>
           <rect x="40" y="56" width="220" height="28" fill="#f2f7fd" stroke="#2b8bf2" />
@@ -221,11 +576,9 @@
           <rect x="795" y="56" width="225" height="28" fill="#f2f7fd" stroke="#2b8bf2" />
           <text x="907" y="75" text-anchor="middle" font-size="12.5" font-weight="600" fill="#14161c">CLI (memless demo/ask/serve)</text>
 
-          <!-- Arrows Down -->
           <line x1="280" y1="94" x2="280" y2="128" stroke="#2b8bf2" stroke-width="1.8" marker-end="url(#arrow)" />
           <line x1="780" y1="94" x2="780" y2="128" stroke="#2b8bf2" stroke-width="1.8" marker-end="url(#arrow)" />
 
-          <!-- Layer 2: Agentic Intelligence & NL Router -->
           <rect x="20" y="130" width="1020" height="106" fill="#fafbfc" stroke="#e6e7ea" stroke-width="1.5" />
           <text x="40" y="154" font-size="11" font-weight="600" fill="#2b8bf2">AGENTIC INTELLIGENCE &amp; NATURAL LANGUAGE QUERY ROUTER (AR / EN)</text>
           <rect x="40" y="168" width="230" height="54" fill="#ffffff" stroke="#e6e7ea" />
@@ -244,10 +597,8 @@
           <text x="905" y="191" text-anchor="middle" font-size="13" font-weight="600" fill="#14161c">Multi-Hop &amp; Branching</text>
           <text x="905" y="210" text-anchor="middle" font-size="11" fill="#7b7f8a">fork/merge + Run→Step→Tool</text>
 
-          <!-- Arrows Down to Rust Core -->
           <line x1="530" y1="236" x2="530" y2="270" stroke="#2b8bf2" stroke-width="2.2" marker-end="url(#arrow)" />
 
-          <!-- Layer 3: Compiled Rust Core (PyO3 abi3) -->
           <rect x="20" y="272" width="1020" height="128" fill="#14161c" stroke="#14161c" />
           <text x="40" y="298" font-size="11" font-weight="600" fill="#38bdf8">COMPILED RUST CORE ENGINE (PyO3 abi3 · ZERO-COPY · MULTI-THREADED)</text>
 
@@ -270,11 +621,11 @@
       </div>
     </section>
 
-    <!-- 2. PROS & CONS DIAGRAM -->
+    <!-- 4. PROS & CONS DIAGRAM -->
     <section class="doc-sec" id="pros-cons">
-      <div class="eyebrow">02 · Honest Engineering Trade-offs</div>
+      <div class="eyebrow">04 · Honest Engineering Trade-offs</div>
       <h2>Strengths vs. Trade-offs (Pros &amp; Cons Diagram)</h2>
-      <p class="doc-sub">Clear, transparent engineering assessment so you know exactly when Memless is the optimal choice and where external components help.</p>
+      <p class="doc-sub">Clear, transparent engineering assessment so you know exactly when Memless shines and where optional LLM/embedding plugins help.</p>
       <div class="pc-grid">
         <div class="pc-card pros">
           <div class="pc-title"><span>Where Memless Excels (Pros)</span><span>★★★★★</span></div>
@@ -304,17 +655,17 @@
           <div class="pc-title"><span>Honest Trade-offs &amp; Limits (Cons)</span><span>Know Before Deploying</span></div>
           <div class="pc-item">
             <strong>Pure Synonym Recall Without Neural Embeddings</strong>
-            <span>Offline Root-Skeleton indexing excels on entities &amp; stems, but pure paraphrases (e.g. "vehicle" vs "sedan") benefit from plugging in an embedding model.</span>
+            <span>Offline Root-Skeleton indexing excels on entities &amp; stems, while pure paraphrases benefit from plugging in an embedding provider.</span>
             <div class="pc-meter"><div style="width:45%;"></div></div>
           </div>
           <div class="pc-item">
             <strong>Cluster Raft Consensus Maturity</strong>
-            <span>The 3-Node TCP Cluster + Consistent Hash Ring + RF=2 replication is live-tested, whereas Neo4j/TigerGraph have years of multi-DC auto-rebalancing.</span>
+            <span>3-Node TCP Cluster + Consistent Hash Ring + RF=2 replication is live-tested; Neo4j/TigerGraph have years of multi-DC auto-rebalancing.</span>
             <div class="pc-meter"><div style="width:52%;"></div></div>
           </div>
           <div class="pc-item">
             <strong>Complex Arithmetic Temporal Reasoning</strong>
-            <span>Fast retrieval surfaces exact dated turns, while date-diff math still relies on the downstream reader LLM (e.g., Gemini 4 Hydrogen / DeepSeek).</span>
+            <span>Fast retrieval surfaces exact dated turns, while date-diff math relies on the downstream reader LLM.</span>
             <div class="pc-meter"><div style="width:38%;"></div></div>
           </div>
           <div class="pc-item">
@@ -326,55 +677,34 @@
       </div>
     </section>
 
-    <!-- 3. CORE INTERNALS -->
-    <section class="doc-sec" id="internals">
-      <div class="eyebrow">03 · Technical Deep Dive</div>
-      <h2>How Each Engine Module Works</h2>
-      <div class="spec-grid">
-        <div class="spec-cell">
-          <div class="spec-k">src/palace.rs</div>
-          <div class="spec-t">RustMemoryPalace</div>
-          <div class="spec-d">Morphological stemming (AR/EN), Abjad consonant skeletons, bigram phrases, rare-entity bridge graph, spreading activation, and session-diverse round-robin retrieval.</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-k">src/compressed_csr.rs</div>
-          <div class="spec-t">Delta+Varint CSR (8.08 B)</div>
-          <div class="spec-d">Omits <code>src</code> IDs, sorts targets, encodes LEB128 varint gaps + 1-bit active flag (0 bytes for active <code>valid_to</code>), supporting O(1) out-of-core disk seeks.</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-k">src/cluster.rs</div>
-          <div class="spec-t">Trillion-Agent TCP Cluster</div>
-          <div class="spec-d">64-bit virtual tenant hashing (0 bytes for idle agents), 128-vnode Consistent Hash Ring, RF=2/3 replication, and automatic read failover.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. PYPI WHEELS & 1-COMMAND CLI -->
+    <!-- 5. PYPI, CLI, REST & MCP -->
     <section class="doc-sec" id="cli-pypi">
-      <div class="eyebrow">04 · PyPI Pre-Compiled Wheels &amp; 1-Command CLI</div>
-      <h2>Install &amp; Run in One Command (No Rust Required for End Users)</h2>
-      <p class="doc-sub">Configured with <span class="mono">maturin</span> + <span class="mono">PyO3 abi3-py311</span> and GitHub Actions (<span class="mono">.github/workflows/release.yml</span>) to publish pre-compiled binary wheels for Linux, macOS, and Windows directly to PyPI.</p>
-
+      <div class="eyebrow">05 · PyPI Binary Wheels, 1-Command CLI &amp; REST API</div>
+      <h2>Ship Anywhere in One Command</h2>
+      <p class="doc-sub">Pre-compiled Rust wheels via <span class="mono">maturin</span> + <span class="mono">PyO3 abi3-py311</span> mean end users install with <span class="mono">pip install memless</span> without needing Rust installed.</p>
       <div class="code-card">
-        <div class="code-head"><span>bash / powershell — One-Command User Experience</span><button class="copy-btn">Copy</button></div>
-<pre class="code-body"># End-user install from PyPI (pre-compiled Rust binary wheel — zero Rust toolchain needed!)
-pip install memless
+        <div class="code-head"><span>bash / powershell — CLI &amp; REST API Endpoints</span><button class="copy-btn">Copy</button></div>
+<pre class="code-body"># One-command launch options
+uvx memless demo                  # Interactive bilingual + time-travel + provenance demo
+uvx memless docs --port 8000      # Serve Landing &amp; /docs UI locally
+uvx memless serve --port 8080     # Start FastAPI REST Server (/remember, /ask, /dsl, /branches/*, /runs)
+uvx memless mcp                   # Start Native MCP stdio Server
 
-# Or run instantly with uvx in a single command:
-uvx memless demo      # Run live bilingual + time-travel + provenance demo
-uvx memless docs      # Launch this Landing Page &amp; /docs UI locally at :8000
-uvx memless serve     # Start FastAPI REST server at :8080
-uvx memless mcp       # Start native MCP stdio server for Claude / Cursor / Antigravity</pre>
+# CLI direct operations
+memless --db agent.wal remember "Alice works at NovaAI."
+memless --db agent.wal ask "Where does Alice work?"
+memless --db agent.wal stats</pre>
       </div>
     </section>
 
     <footer class="footer">
       <div>© 2026 Memless Labs · MIT License · <a href="index.html" style="color:var(--blue);">← Back to Landing Page</a></div>
-      <div class="mono">v0.4.0 · Rust + Python</div>
+      <div class="mono">v0.4.0 · memless.racore.xyz</div>
     </footer>
   </div>
 
   <script>
+    // Copy buttons
     document.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const text = btn.closest(".code-card").querySelector("pre").innerText;
@@ -384,6 +714,18 @@ uvx memless mcp       # Start native MCP stdio server for Claude / Cursor / Anti
           btn.textContent = "Copied!";
           setTimeout(() => (btn.textContent = orig), 1400);
         } catch {}
+      });
+    });
+
+    // Domain project filter tabs
+    document.querySelectorAll(".dom-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".dom-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".proj-card").forEach((card) => {
+          card.classList.toggle("hidden", filter !== "all" && card.getAttribute("data-cat") !== filter);
+        });
       });
     });
   </script>
