@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Memless v0.4 — RustMemoryPalace &amp; DeepSeek E2E Verified Agentic Graph Database</title>
-  <meta name="description" content="Memless v0.4 with RustMemoryPalace &amp; Compressed CSR: verified live end-to-end with DeepSeek (deepseek-chat) at 86.7% HotpotQA LLM-Judge accuracy (+18.6 pts vs Vector RAG) and 71.4% LongMemEval E2E (98.4% single-session-user), plus 91.3% HotpotQA R@5 in 16.9 µs, 93.5% LongMemEval Hit@10 in 19.7 µs, and 8.08 B/edge on FB15k-237." />
-  <meta name="keywords" content="Memless, Memless v0.4, RustMemoryPalace, DeepSeek, deepseek-chat, LLM-Judge Benchmark, Agentic Graph Database, LongMemEval, HotpotQA GraphRAG, FB15k-237, Rust Graph Database, Compressed CSR, 1-Bit POPCNT Vectors, Bi-Temporal Memory, MCP Server" />
+  <title>Memless v0.4 — RustMemoryPalace Agentic Graph Database</title>
+  <meta name="description" content="Memless v0.4 with RustMemoryPalace &amp; Compressed CSR: 93.5% LongMemEval Hit@10 in 19.7 µs (5.2x faster than Vector RAG), 91.3% HotpotQA R@5 in 16.9 µs (83.8% Bridge Hit@5), and 8.08 B/edge on FB15k-237 with Arabic &amp; English NL querying." />
+  <meta name="keywords" content="Memless, Memless v0.4, RustMemoryPalace, Agentic Graph Database, LongMemEval, HotpotQA GraphRAG, FB15k-237, Rust Graph Database, Compressed CSR, 1-Bit POPCNT Vectors, Bi-Temporal Memory, Memory Branching, MCP Server, Racore Labs" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-  <meta name="author" content="Memless Labs" />
+  <meta name="author" content="Loaii abdalslam — Racore Labs" />
   <meta name="theme-color" content="#2b8bf2" />
   <link rel="canonical" href="https://memless.racore.xyz/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="text/plain" title="LLMs Context (AEO)" href="https://memless.racore.xyz/llms.txt" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
@@ -17,13 +20,17 @@
   <meta property="og:title" content="Memless v0.4 — RustMemoryPalace Agentic Graph Database" />
   <meta property="og:description" content="91.3% Recall@5 &amp; 83.8% Bridge Hit@5 on HotpotQA in 16.9 µs (2.12x Vector RAG), 93.5% Hit@10 &amp; 86.8% Hit@5 on LongMemEval in 19.7 µs (5.2x faster than Vector RAG), and 8.08 B/edge on FB15k-237." />
   <meta property="og:url" content="https://memless.racore.xyz/" />
-  <meta property="og:image" content="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=2400&q=88" />
+  <meta property="og:image" content="https://memless.racore.xyz/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Memless v0.4 — RustMemoryPalace at Microsecond Scale (93.5% LongMemEval, 91.3% HotpotQA, 8.08 B/edge)" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Memless v0.4 — RustMemoryPalace Agentic Graph Database" />
   <meta name="twitter:description" content="91.3% HotpotQA R@5 (16.9 µs), 93.5% LongMemEval Hit@10 (19.7 µs, 5.2x faster than Vector RAG), and 8.08 B/edge on FB15k-237." />
-  <meta name="twitter:image" content="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=2400&q=88" />
+  <meta name="twitter:image" content="https://memless.racore.xyz/og-preview.png" />
 
   <!-- Fonts: Inter Tight (400, 500, 600) & Newsreader variable (opsz 6..72, wght 300..500) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -74,11 +81,10 @@
         ],
         "creator": {
           "@type": "Organization",
-          "name": "Memless Labs"
+          "name": "Racore Labs",
+          "founder": { "@type": "Person", "name": "Loaii abdalslam", "email": "hi@racore.xyz" }
         },
         "variableMeasured": [
-          "DeepSeek (deepseek-chat) E2E HotpotQA (1,000Q): Memless 86.7% LLM-Judge accuracy, 57.0% Answer F1, 36.1% Exact Match, 775.9 avg prompt tokens, 0.0578 ms retrieval p50 vs Pure Vector RAG 68.1% LLM-Judge, 43.0% F1, 25.9% EM, 0.1623 ms retrieval p50",
-          "DeepSeek (deepseek-chat) E2E LongMemEval (479Q): Memless 71.4% LLM-Judge accuracy (98.4% single-session-user, 87.5% knowledge-update, 76.8% assistant, 72.0% temporal, 63.3% preference), 0.028 ms retrieval p50, 676.8 ms E2E p50 vs Vector RAG 70.8% accuracy, 0.1266 ms retrieval p50, 709.1 ms E2E p50",
           "LongMemEval (479Q / 10,960 turns, 4,685.6 turns/s ingest): RustMemoryPalace 93.5% Hit@10, 86.8% Hit@5, 84.8% R@10, 73.9% R@5, 0.0197 ms p50 (0.0303 ms p95) vs Pure Vector RAG 93.3% Hit@10, 82.7% Hit@5, 69.4% R@5, 0.1018 ms p50",
           "HotpotQA (1,000Q): RustMemoryPalace RAG 91.3% R@5, 58.4% R@2, 83.8% Full Bridge Hit@5, 34.8% Full Bridge Hit@2, 0.0169 ms p50 (0.0255 ms p95) vs Pure Vector RAG 64.0% R@5, 41.2% R@2, 39.5% Bridge Hit@5, 12.8% Bridge Hit@2, 0.0490 ms p50",
           "FB15k-237 (310,116 triples): Memless Compressed CSR 41.73 ms ingest (7.43M/s), 2.39 MB (8.08 B/edge), 0.007 ms 2-hop BFS, 0.029 ms disk time-travel vs DuckDB 115.53 ms, 8.01 MB (27.09 B/edge), 7.213 ms 2-hop BFS, 1.222 ms time-travel",

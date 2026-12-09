@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2F7FE"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#DCE4F0"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect x="28" y="28" width="1144" height="574" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="2"/>
+  <rect x="28" y="28" width="1144" height="6" fill="#2B8BF2"/>
+
+  <!-- Header Brand -->
+  <g transform="translate(76, 76)">
+    <rect width="58" height="58" rx="14" fill="#0B0D12"/>
+    <path d="M16 21 Q29 12 42 21" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round"/>
+    <circle cx="16" cy="21" r="5" fill="#818CF8"/>
+    <circle cx="42" cy="21" r="5" fill="#C084FC"/>
+    <circle cx="29" cy="31" r="6" fill="#FFFFFF" stroke="#818CF8" stroke-width="2.5"/>
+    <circle cx="16" cy="42" r="4.5" fill="#38BDF8"/>
+    <circle cx="42" cy="42" r="4.5" fill="#38BDF8"/>
+    <text x="76" y="38" fill="#0B0D12" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">Memless</text>
+    <rect x="232" y="14" width="66" height="28" rx="4" fill="#EBF4FF"/>
+    <text x="265" y="33" text-anchor="middle" fill="#2B8BF2" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="600">v0.4.0</text>
+  </g>
+
+  <!-- Right Pill -->
+  <rect x="860" y="88" width="264" height="36" rx="18" fill="#FAFBFC" stroke="#E4E7EC"/>
+  <text x="992" y="111" text-anchor="middle" fill="#5A6170" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">RUST CORE · PYTHON 3.11+ · MCP</text>
+
+  <!-- Main Headline -->
+  <text x="76" y="218" fill="#0B0D12" font-family="Georgia, Times New Roman, serif" font-size="56" font-weight="400" letter-spacing="-1.5">RustMemoryPalace</text>
+  <text x="76" y="280" fill="#0B0D12" font-family="Georgia, Times New Roman, serif" font-size="56" font-weight="400" letter-spacing="-1.5">at Microsecond Scale</text>
+  <text x="76" y="326" fill="#5A6170" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21">Hyper-compressed Agentic Graph Database with Arabic &amp; English NL Querying, Bi-Temporal Memory &amp; Branching.</text>
+
+  <!-- 3 KPI Cards -->
+  <g transform="translate(76, 366)">
+    <rect width="330" height="146" fill="#FAFBFC" stroke="#E4E7EC"/>
+    <rect width="330" height="3" fill="#2B8BF2"/>
+    <text x="24" y="64" fill="#0B0D12" font-family="Georgia, serif" font-size="48">93.5<tspan fill="#2B8BF2">%</tspan></text>
+    <text x="24" y="96" fill="#0B0D12" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600">LongMemEval Hit@10 (479Q)</text>
+    <text x="24" y="122" fill="#5A6170" font-family="JetBrains Mono, monospace" font-size="13">0.0197 ms p50 · 5.2x vs Vector RAG</text>
+  </g>
+
+  <g transform="translate(435, 366)">
+    <rect width="330" height="146" fill="#FAFBFC" stroke="#E4E7EC"/>
+    <rect width="330" height="3" fill="#2B8BF2"/>
+    <text x="24" y="64" fill="#0B0D12" font-family="Georgia, serif" font-size="48">91.3<tspan fill="#2B8BF2">%</tspan></text>
+    <text x="24" y="96" fill="#0B0D12" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600">HotpotQA Recall@5 (1,000Q)</text>
+    <text x="24" y="122" fill="#5A6170" font-family="JetBrains Mono, monospace" font-size="13">83.8% Bridge Hit@5 · 0.0169 ms p50</text>
+  </g>
+
+  <g transform="translate(794, 366)">
+    <rect width="330" height="146" fill="#FAFBFC" stroke="#E4E7EC"/>
+    <rect width="330" height="3" fill="#2B8BF2"/>
+    <text x="24" y="64" fill="#0B0D12" font-family="Georgia, serif" font-size="48">8.08 <tspan fill="#2B8BF2" font-size="34">B</tspan></text>
+    <text x="24" y="96" fill="#0B0D12" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600">Bytes/Edge on FB15k-237</text>
+    <text x="24" y="122" fill="#5A6170" font-family="JetBrains Mono, monospace" font-size="13">2.39 MB / 310K triples · 1,202x BFS</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="76" y1="546" x2="1124" y2="546" stroke="#E4E7EC"/>
+  <text x="76" y="576" fill="#5A6170" font-family="Inter, Arial, sans-serif" font-size="15">Built by <tspan fill="#0B0D12" font-weight="600">Loaii abdalslam</tspan> at <tspan fill="#0B0D12" font-weight="600">Racore Labs</tspan></text>
+  <text x="1124" y="576" text-anchor="end" fill="#2B8BF2" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">https://memless.racore.xyz</text>
+</svg>

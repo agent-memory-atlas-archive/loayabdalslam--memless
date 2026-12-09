@@ -4,7 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Memless /docs — Full Tutorials, Multi-Domain Projects, Architecture &amp; API</title>
+  <meta name="description" content="Complete Memless v0.4 documentation: 6-step RustMemoryPalace tutorial, 8 real-world domain projects, Architecture &amp; Pros/Cons diagrams, CLI, FastAPI REST, and MCP server." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="Loaii abdalslam — Racore Labs" />
+  <meta name="theme-color" content="#2b8bf2" />
   <link rel="canonical" href="https://memless.racore.xyz/docs.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="text/plain" title="LLMs Context (AEO)" href="https://memless.racore.xyz/llms.txt" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Memless" />
+  <meta property="og:title" content="Memless /docs — Architecture, Tutorials &amp; 8 Domain Projects" />
+  <meta property="og:description" content="Build with Memless: Agentic Memory, Multi-Hop GraphRAG, Bi-Temporal Time-Travel, 100B+ Clusters, and MCP Server." />
+  <meta property="og:url" content="https://memless.racore.xyz/docs.html" />
+  <meta property="og:image" content="https://memless.racore.xyz/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://memless.racore.xyz/og-preview.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Memless v0.4 Documentation — Tutorials, Architecture & Multi-Domain Projects",
+    "url": "https://memless.racore.xyz/docs.html",
+    "image": "https://memless.racore.xyz/og-preview.png",
+    "author": { "@type": "Person", "name": "Loaii abdalslam", "email": "hi@racore.xyz" },
+    "publisher": { "@type": "Organization", "name": "Racore Labs" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet" />
@@ -331,8 +357,8 @@ with MemlessDB("team.wal") as db:
 <pre class="code-body">from memless import MemlessDB
 from memless.providers import OpenAICompatLLMProvider, OpenAICompatEmbeddingProvider
 
-# Connect any LLM (OpenAI, DeepSeek, Ollama, vLLM, OpenRouter)
-llm = OpenAICompatLLMProvider(model="deepseek-chat", base_url="https://api.deepseek.com/v1")
+# Connect any OpenAI-compatible LLM (OpenAI, Ollama, vLLM, OpenRouter)
+llm = OpenAICompatLLMProvider(model="gpt-4o-mini", base_url="https://api.openai.com/v1")
 emb = OpenAICompatEmbeddingProvider(model="text-embedding-3-small")
 db = MemlessDB("prod.wal", embedder=emb, llm=llm)
 

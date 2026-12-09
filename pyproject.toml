@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "memless"
-version = "0.2.0"
+version = "0.4.0"
 description = "Hyper-compressed, Rust-powered Agentic Graph Database with Natural Language Querying (Arabic & English), bi-temporal memory, branching, and MCP server."
 readme = "README.md"
 requires-python = ">=3.11"

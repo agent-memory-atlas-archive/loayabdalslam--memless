@@ -84,18 +84,16 @@ uv run pytest -v
 | 🥇 | <img src="assets/memless-logo.svg" width="18" valign="middle" /> **Memless** + <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" width="16" valign="middle" /> **Gemini 4 Hydrogen** | **`92.1%` E2E** (`479/479`, `2,886` toks) · `98.6%` updates · `93.2%` temporal | **`0.0201 ms`** | **`$0`** |
 | 🥈 | **Mem0** *(Published)* | `~94.4%` LongMemEval / `~92.5%` LoCoMo | `1,000–1,400 ms` | High (LLM per turn) |
 | 🥉 | **Zep / Graphiti** *(Published)* | `~90.2%` LongMemEval / `~94.7%` LoCoMo | `87–155 ms` | High (LLM per turn) |
-| — | <img src="assets/memless-logo.svg" width="18" valign="middle" /> **Memless** + <img src="https://cdn.simpleicons.org/deepseek/4D6BFE" width="16" valign="middle" /> **DeepSeek** | `71.4%` E2E (`1,090` toks top-8) · `98.4%` user · `87.5%` updates | **`0.028 ms`** | **`$0`** |
-| — | **Pure Vector RAG** + DeepSeek | `70.8%` E2E (`976` toks top-8) | `0.127 ms` | `$0` |
+| — | **Pure Vector RAG** | `93.3%` Hit@10 · `82.7%` Hit@5 · `69.4%` R@5 | `0.1018 ms` | `$0` |
 
 ### 2. Multi-Hop GraphRAG — `hotpotqa/hotpot_qa` (1,000 Validation Questions)
 
 | Rank | System | Recall / E2E Accuracy | Full Bridge Hit@5 | Retrieval Latency (p50) | Indexing Cost |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 🥇 | <img src="assets/memless-logo.svg" width="18" valign="middle" /> **Memless RustMemoryPalace** | **`91.3%` Recall@5** *(Offline Rust)* | **`83.8%`** *(2.12× Vector!)* | **`0.0169 ms`** | **`$0`** |
-| 🥈 | <img src="assets/memless-logo.svg" width="18" valign="middle" /> **Memless** + **DeepSeek** | **`86.7%` E2E** (`57.0%` F1 · `36.1%` EM) | **`83.8%`** | **`0.0578 ms`** | **`$0`** |
-| 🥉 | **Microsoft GraphRAG** *(Published)* | `82–84%` Recall@10 *(F1 ~80%)* | High | Seconds | Very High |
-| — | **HippoRAG 2** *(Published)* | `80–85%` Recall@10 | High | Tens of ms | Medium |
-| — | **Pure Vector RAG** + DeepSeek | `68.1%` E2E (`64.0%` R@5) | `39.5%` | `0.049–0.162 ms` | `$0` |
+| 🥈 | **Microsoft GraphRAG** *(Published)* | `82–84%` Recall@10 *(F1 ~80%)* | High | Seconds | Very High |
+| 🥉 | **HippoRAG 2** *(Published)* | `80–85%` Recall@10 | High | Tens of ms | Medium |
+| — | **Pure Vector RAG** | `64.0%` Recall@5 (`41.2%` R@2) | `39.5%` | `0.049 ms` | `$0` |
 
 ### 3. Graph Database & Compression — `KGraph/FB15k-237` (310,116 Real Triples)
 
